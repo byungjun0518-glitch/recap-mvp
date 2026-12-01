@@ -1,0 +1,9 @@
+/* 2-1단계에서 추가한 블록의 최소 스타일. 시각 디자인은 Manus가 덮어써도 됩니다. */
+.field-source { display: inline-block; margin-top: 2px; }
+.story-steps { padding-left: 1.25rem; }
+.vision-card { max-width: 32rem; padding: var(--rc-space-4); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-lg); background: var(--rc-color-surface); }
+.badge.field-source { border-radius: var(--rc-radius-sm); }
+/* Reroute 지명 라벨: 각 점 바로 아래. 위치(left/top)는 HTML에 있습니다. 지우면 라벨이 한 줄로 붙습니다. */
+.map-label { position: absolute; transform: translate(-50%, 8px); font-size: var(--rc-text-sm); font-weight: 700; white-space: nowrap; }
+/* 어두운 히어로 안의 흰 안내 상자는 어두운 글자로. */
+.context-head p.empty-state { color: var(--rc-color-text); }

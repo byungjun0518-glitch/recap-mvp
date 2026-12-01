@@ -10,11 +10,16 @@
   <meta property="og:description" content="실제 게시되지 않는 공간 등록 미리보기입니다.">
   <title>ReCap 공급자 — 공간 등록 미리보기</title>
   <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/pages/provider.css">
   <script src="../assets/js/config.js" defer></script>
   <script src="../assets/js/common.js" defer></script>
+  <script src="../assets/js/data.js" defer></script>
   <script src="../assets/js/provider.js" defer></script>
 </head>
 <body class="page-provider">
@@ -43,7 +48,7 @@
       <p class="container" data-js="provider-save-status" aria-live="polite"></p>
     </div>
     <section class="container banner">
-      <div><h1>Turn Idle into Income.</h1><p>비어 있는 공간을 필요한 기업과 연결하세요. 실제 게시가 아닌 등록 미리보기입니다. <span class="badge">저장·제출 없음</span></p></div>
+      <div><h1>Turn Idle into Income.</h1><p>비어 있는 공간을 필요한 기업과 연결하세요. <span class="badge">등록 미리보기 · 제출 없음</span></p></div>
       <img src="../assets/img/provider-banner.webp" width="2400" height="600" alt="랙이 있는 창고 내부 예시 이미지">
     </section>
     <div class="container provider-layout">
@@ -61,7 +66,7 @@
           <section data-js="wizard-step" data-step="2" tabindex="-1" hidden>
             <h2>어디에 있나요?</h2>
             <div class="form-grid">
-              <div class="field"><label for="provider-region">지역 (시·군 수준)</label><input id="provider-region" data-js="provider-region" placeholder="예: 전북 정읍"></div>
+              <div class="field"><label for="provider-region">지역 (시·군 수준)</label><input id="provider-region" data-js="provider-region" placeholder="예: 경기 가평"></div>
               <div class="field"><label for="provider-industrial">산업단지 여부</label><select id="provider-industrial" data-js="provider-industrial"><option>확인 전</option><option>아님</option><option>해당 여부 검토 필요</option></select></div>
             </div>
           </section>
@@ -69,7 +74,7 @@
             <h2>공간 정보를 알려 주세요.</h2>
             <div class="form-grid">
               <div class="field"><label for="provider-area">사용 가능 면적 (㎡)</label><input id="provider-area" data-js="provider-area" type="number" min="0" placeholder="예: 120"></div>
-              <div class="field"><label for="provider-pallet">팔레트 칸 (선택)</label><input id="provider-pallet" data-js="provider-pallet" type="number" min="0" placeholder="예: 24"></div>
+              <div class="field"><label for="provider-pallet">팔레트 칸 (선택)</label><input id="provider-pallet" data-js="provider-pallet" type="number" min="0" step="1" placeholder="예: 24"></div>
               <fieldset class="full-width"><legend>보유 설비·조건 (선택)</legend><label class="check"><input type="checkbox" data-js="provider-feature" value="지게차"> 지게차</label><label class="check"><input type="checkbox" data-js="provider-feature" value="도크"> 상하차 도크</label><label class="check"><input type="checkbox" data-js="provider-feature" value="CCTV"> CCTV</label><label class="check"><input type="checkbox" data-js="provider-feature" value="화물보험"> 화물보험</label></fieldset>
             </div>
           </section>
@@ -78,9 +83,14 @@
             <div class="field"><label for="provider-availability">가용 기간</label><input id="provider-availability" data-js="provider-availability" placeholder="예: 2026년 12월부터"></div>
           </section>
           <section data-js="wizard-step" data-step="5" tabindex="-1" hidden>
-            <h2>등록 미리보기 · 시연 · 실제 게시되지 않음</h2>
+            <h2>등록 미리보기 · 실제 게시되지 않음</h2>
             <dl class="summary-table"><dt>자원</dt><dd data-js="preview-type"></dd><dt>지역·면적</dt><dd data-js="preview-location"></dd><dt>팔레트</dt><dd data-js="preview-pallet"></dd><dt>가용 기간</dt><dd data-js="preview-availability"></dd><dt>산업단지</dt><dd data-js="preview-industrial"></dd><dt>설비</dt><dd data-js="preview-features"></dd><dt>상태</dt><dd>검토 대기 (시연)</dd></dl>
-            <p>입력값은 서버 저장·외부 제출되지 않습니다.</p>
+            <div class="income" aria-labelledby="income-title">
+              <h3 id="income-title">예상 월 수익(시연 가정)</h3>
+              <p><b class="income-total numeric" data-js="preview-income"></b></p>
+              <p class="numeric" data-js="preview-formula"></p>
+              <p><small>산식: 예시 단가 × 팔레트 × 가동일. 시장 요율이 아니며 수수료·비용 차감 전이고 수익을 보장하지 않습니다.</small></p>
+            </div>
           </section>
           <div class="actions"><button class="button button--outline" type="button" data-js="wizard-prev">이전</button><button class="button" type="submit" data-js="wizard-next">계속 →</button></div>
         </form>
@@ -96,9 +106,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
-      <p>남는 역량, 새로운 가치.<br>이 웹사이트는 제품 흐름 검토를 위한 시연이며 실제 서비스가 아닙니다.</p>
+      <p>남는 역량, 새로운 가치.</p>
       <nav aria-label="바닥글 메뉴"><a href="../space/">공간 찾기</a><a href="../move/">Move 계산</a><a href="../provider/">공간 등록</a></nav>
-      <small>© ReCap · 시연 전용 · 예약·결제·외부 발송 없음</small>
+      <small>© ReCap</small>
     </div>
   </footer>
 </body>

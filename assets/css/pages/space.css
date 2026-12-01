@@ -7,6 +7,10 @@
 .listing-list { display: grid; gap: var(--rc-space-3); margin-bottom: var(--rc-space-3); }
 .listing-card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--rc-space-4); background: var(--rc-color-surface); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-lg); padding: var(--rc-space-3); }
 .price { font-size: var(--rc-heading-sm); }
+.map-pin[data-side="top-left"] { transform: translate(-100%, -100%); }
+.map-pin[data-side="top-right"] { transform: translate(0, -100%); }
+.map-pin[data-side="bottom-left"] { transform: translate(-100%, 0); }
+.map-pin[data-side="bottom-right"] { transform: translate(0, 0); }
 .map-pin { position: absolute; transform: translate(-50%, -100%); min-height: 44px; padding: var(--rc-space-1) var(--rc-space-2); background: var(--rc-color-brand-950); color: #fff; border: 0; border-radius: var(--rc-radius-sm); font-size: var(--rc-text-sm); cursor: pointer; }
 .confirm-dialog { width: min(32rem, calc(100% - 2rem)); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-lg); }
 @media (max-width: 1023px) {

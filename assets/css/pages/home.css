@@ -63,3 +63,7 @@
  .page-home .trust-strip ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .page-home .story-steps li{min-height:0}
 }
+
+/* main에서 병합: 에이전트 실행 기록 */
+.agent-list { display: grid; gap: var(--rc-space-2); padding: 0; list-style: none; }
+.agent-run { display: flex; flex-wrap: wrap; gap: var(--rc-space-3); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); padding: var(--rc-space-3); }

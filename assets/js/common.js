@@ -11,6 +11,15 @@
   const drop = (key) => { try { sessionStorage.removeItem(`recap-${key}`); } catch { /* 저장소를 사용할 수 없는 환경 */ } };
   window.ReCap = { q, qa, closest, clone, set, fmt, save, load, drop };
 
+  // 사전신청 링크: 주소가 없으면 비활성 상태로 둡니다.
+  qa('form-link').forEach((link) => {
+    const url = window.RECAP_CONFIG?.[link.dataset.form] || '';
+    if (url.startsWith('https://')) { link.href = url; return; }
+    link.setAttribute('aria-disabled', 'true');
+    const note = q('form-pending');
+    if (note) note.hidden = false;
+  });
+
   const toggle = q('menu-toggle');
   const nav = q('primary-nav');
   if (!toggle || !nav) return;

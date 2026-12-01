@@ -1,3 +1,12 @@
+/* main에서 병합: 기본 규칙. 겉모습은 아래 .page-reroute 규칙(design/manus)이 우선합니다. */
+.candidate-list { display: grid; gap: var(--rc-space-3); }
+.candidate-card { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--rc-space-3); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); padding: var(--rc-space-3); }
+.candidate-card:has([aria-pressed="true"]) { border: 2px solid var(--rc-color-brand-950); }
+.candidate-card [aria-pressed="true"] { background: var(--rc-color-border); }
+.approval-item { border-bottom: 1px solid var(--rc-color-border); padding-bottom: var(--rc-space-3); }
+.final-review { background: var(--rc-color-surface-subtle); padding: var(--rc-space-3); border-radius: var(--rc-radius-md); }
+.page-reroute .candidate-card { display: block; padding: 0; gap: normal; } /* 넓은 화면은 Manus의 세로 카드 */
+
 .page-reroute .demo-ribbon { background: #513516; }
 .page-reroute .context-head { border-bottom: 5px solid var(--rc-move-fill); }
 .page-reroute .context-head h1 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
@@ -70,3 +79,7 @@
  .page-reroute .approval-item{grid-template-columns:1fr}.page-reroute .approval-item .actions{justify-content:flex-start}
  .page-reroute .approval-item .button{flex:1}.page-reroute .summary-table{grid-template-columns:7rem minmax(0,1fr)}
 }
+
+/* main에서 병합: 시연 컨트롤 패널 */
+.demo-control { border: 2px dashed var(--rc-color-border-strong); background: var(--rc-color-surface-subtle); border-radius: var(--rc-radius-lg); padding: var(--rc-space-4); }
+.demo-control h2 { font-size: var(--rc-text-lg); }

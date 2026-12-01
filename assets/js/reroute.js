@@ -2,16 +2,17 @@
   'use strict';
   const { q, closest, clone, set, spaces } = window.ReCap;
   const LABELS = { space: '공간 공급자', carrier: '운송사 경로·운임' };
-  let selected = 'a';
+  const candidates = spaces.filter((space) => space.reroute);
+  let selected = candidates[0].id;
   let approvals = { space: '대기', carrier: '대기' };
 
   function render() {
-    q('reroute-candidates').replaceChildren(...spaces.map((space) => {
+    q('reroute-candidates').replaceChildren(...candidates.map((space) => {
       const card = clone('tpl-candidate-card');
       q('candidate-image', card).src = `../assets/img/${space.image}`;
       q('candidate-image', card).alt = `${space.name} 예시 이미지`;
       set(card, 'candidate-name', space.name);
-      set(card, 'candidate-meta', `${space.region} · 예시 용량 ${space.cbm} CBM · 거리/ETA/운임은 시연 가정`);
+      set(card, 'candidate-meta', `${space.region} · 최대 ${space.pallets} 팔레트 · 예시 용량 ${space.cbm ?? '—'} CBM · 시연용 예시 · 거리·도착 시간·운임은 확인 전`);
       const button = q('candidate-select', card);
       button.dataset.candidate = space.id;
       button.setAttribute('aria-pressed', String(selected === space.id));
@@ -23,12 +24,6 @@
       set(row, 'approval-note', `응답 상태: ${approvals[key]} (시연)`);
       set(row, 'approval-pill', approvals[key]);
       row.dataset.state = approvals[key];
-      for (const [name, value] of [['approve', '승인'], ['decline', '거절']]) {
-        const button = q(`approval-${name}`, row);
-        button.textContent = `${LABELS[key]} ${value} 응답 시연`;
-        button.dataset.response = key;
-        button.dataset.value = value;
-      }
       return row;
     }));
     const approved = approvals.space === '승인' && approvals.carrier === '승인';
@@ -37,7 +32,8 @@
     if (approved) {
       set(final, 'final-space', spaces.find((space) => space.id === selected).name);
     } else {
-      set(final, 'final-state', declined ? '한쪽 이상 거절 · 변경 미완료' : '양측 확인 대기 · 변경 미완료');
+      const partial = approvals.space === '승인' || approvals.carrier === '승인';
+      set(final, 'final-state', declined ? '한쪽 이상 거절 · 변경 미완료' : partial ? '부분 승인·변경 미완료' : '양측 확인 대기 · 변경 미완료');
       set(final, 'final-parties', `${LABELS.space}: ${approvals.space} · ${LABELS.carrier}: ${approvals.carrier}`);
     }
     q('reroute-final').replaceChildren(final);
@@ -50,8 +46,8 @@
     approvals = { space: '대기', carrier: '대기' };
     render();
   });
-  q('approval-statuses').addEventListener('click', (event) => {
-    const button = event.target.closest('[data-response]');
+  q('demo-control').addEventListener('click', (event) => {
+    const button = closest(event.target, 'demo-response');
     if (!button) return;
     approvals[button.dataset.response] = button.dataset.value;
     render();
@@ -62,5 +58,5 @@
   q('reroute-final').addEventListener('click', (event) => {
     if (closest(event.target, 'finalize')) set(document, 'reroute-result', '최종 검토 완료 (시연) · 실제 목적지 변경·예약·운송사 요청·기사 메시지 발송 없음');
   });
-  render();
+  window.ReCap.units.then(render, render);
 })();

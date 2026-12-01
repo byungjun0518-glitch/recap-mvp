@@ -27,6 +27,10 @@ fieldset { min-width: 0; margin: 0; }
 .wordmark img { display: block; width: 120px; height: 32px; object-fit: contain; }
 .header-tagline { color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); border-left: 1px solid var(--rc-color-border); padding-left: var(--rc-space-4); }
 .primary-nav { margin-left: auto; display: flex; align-items: center; gap: clamp(.7rem, 1.5vw, 1.5rem); }
+/* main에서 병합. 버튼 높이는 Manus 값을 유지합니다. */
+.primary-nav > a { min-height: 44px; display: inline-flex; align-items: center; }
+.primary-nav > a.button { min-height: 48px; }
+@media (max-width: 767px) { .primary-nav > a.button { min-height: 52px; } }
 .primary-nav > a:not(.button) { min-height: 44px; display: inline-flex; align-items: center; color: var(--rc-color-text); text-decoration: none; font-size: var(--rc-text-sm); font-weight: 600; }
 .primary-nav > a:not(.button):hover, .primary-nav a[aria-current="page"] { color: var(--rc-color-brand-700); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45rem; }
 .menu-toggle { display: none; margin-left: auto; width: 44px; height: 44px; border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-sm); background: var(--rc-color-surface); color: var(--rc-color-brand-950); font-size: 1.3rem; }
@@ -96,3 +100,7 @@ input::placeholder, textarea::placeholder { color: #7C8781; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+a.button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.field-error, .inline-status { overflow-wrap: anywhere; }
+input[aria-invalid="true"] { border: 2px solid var(--rc-color-danger) !important; background: var(--rc-color-danger-bg); }

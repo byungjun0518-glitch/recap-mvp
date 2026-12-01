@@ -8,6 +8,7 @@
   const error = q('space-error');
   const dialog = q('confirm-dialog');
   let pending = false;
+  let palletCbm = null; // units.json을 읽은 뒤에만 검색합니다.
 
   const iso = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const today = new Date();
@@ -22,13 +23,15 @@
     return { from, to, days };
   };
   const capacity = () => Number(q('space-cbm').value) || 0;
+  const palletsFor = (cbm) => Math.ceil(cbm / palletCbm);
   const quote = (space) => {
-    const pallets = capacity() ? Math.ceil(capacity() / 2) : 1;
+    const pallets = capacity() ? palletsFor(capacity()) : 1;
     const { days } = period();
     return { pallets, days, total: space.rate * pallets * days };
   };
 
   function find() {
+    if (!palletCbm) return null;
     const region = q('space-region').value;
     const raw = q('space-cbm').value.trim();
     const need = raw === '' ? 0 : Number(raw);
@@ -40,10 +43,38 @@
     error.textContent = message;
     if (message) return null;
     return spaces.filter((space) => (!region || region === space.region)
-      && space.cbm >= need
+      && space.pallets >= (need ? palletsFor(need) : 0)
       && (!from || from >= space.from)
       && (!(to || from) || (to || from) <= space.to)
       && [...filters].every((filter) => space.features.includes(filter)));
+  }
+
+  // 가까운 지역의 가격 핀이 겹치면 가장 가까운 빈자리로 비켜 놓습니다(위치는 개략).
+  function arrangePins() {
+    const stage = q('map-pins').parentElement.getBoundingClientRect();
+    if (!stage.width) return;
+    const GAP = 4;
+    const STEP = 4;
+    // 원래 자리에서 가까운 순서의 이동 후보
+    const offsets = [];
+    for (let x = -40; x <= 40; x += 1) for (let y = -40; y <= 40; y += 1) offsets.push([x * STEP, y * STEP]);
+    offsets.sort((m, n) => Math.hypot(...m) - Math.hypot(...n));
+    const placed = [];
+    qa('map-pin').forEach((pin) => {
+      pin.style.marginLeft = pin.style.marginTop = '0px';
+      const base = pin.getBoundingClientRect();
+      const free = offsets.find(([dx, dy]) => {
+        const left = base.left + dx;
+        const top = base.top + dy;
+        return left >= stage.left && left + base.width <= stage.right && top >= stage.top && top + base.height <= stage.bottom
+          && placed.every((other) => left >= other.right + GAP || left + base.width + GAP <= other.left
+            || top >= other.bottom + GAP || top + base.height + GAP <= other.top);
+      }) || [0, 0];
+      pin.style.marginLeft = `${free[0]}px`;
+      pin.style.marginTop = `${free[1]}px`;
+      const [dx, dy] = free;
+      placed.push({ left: base.left + dx, right: base.right + dx, top: base.top + dy, bottom: base.bottom + dy });
+    });
   }
 
   function render() {
@@ -74,11 +105,13 @@
       const pin = clone('tpl-map-pin');
       pin.style.left = `${space.map.x}%`;
       pin.style.top = `${space.map.y}%`;
+      pin.dataset.side = space.map.side;
       pin.dataset.space = space.id;
       pin.setAttribute('aria-label', `${space.name} 상세 보기`);
       set(pin, 'pin-price', `₩${fmt(quote(space).total)}`);
       return pin;
     }));
+    arrangePins();
   }
 
   function openDetail(id) {
@@ -92,6 +125,7 @@
     set(body, 'detail-days', `${days}일`);
     set(body, 'detail-features', space.features.join(' · '));
     set(body, 'detail-total', `₩${fmt(total)} · ${pallets}팔레트×${days}일 · 실제 견적 아님`);
+    set(body, 'detail-insurance', space.features.includes('화물보험') ? '공급자 가입 표시 · 보장 범위는 계약 전 확인' : '미포함 · 필요하면 이용자가 별도 확인');
     q('detail-review', body).addEventListener('click', () => {
       pending = true;
       set(document, 'dialog-space', `${space.name} · ${space.region}`);
@@ -131,5 +165,14 @@
     q('space-cbm').value = passed.toFixed(2);
     q('space-passed').hidden = false;
   }
-  render();
+  new ResizeObserver(arrangePins).observe(q('map-pins').parentElement);
+  document.fonts?.ready.then(arrangePins); // 웹폰트가 늦게 오면 핀 너비가 달라집니다.
+  window.ReCap.units.then((units) => {
+    palletCbm = units.pallet_cbm;
+    set(document, 'pallet-basis', `팔레트 수 = CBM ÷ ${palletCbm} (가정) 올림`);
+    render();
+  }).catch(() => {
+    error.hidden = false;
+    error.textContent = '팔레트 환산 기준을 불러오지 못했습니다. 새로고침해 주세요.';
+  });
 })();
