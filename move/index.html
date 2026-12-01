@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A2B25">
+  <meta name="description" content="상자 규격으로 CBM·무게와 차종 후보를 계산하는 ReCap 시연 화면입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReCap Move — 부피·차종 계산">
+  <meta property="og:description" content="상자 규격으로 CBM·무게와 차종 후보를 계산하는 ReCap 시연 화면입니다.">
+  <title>ReCap Move — 부피·차종 계산</title>
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/move.css">
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/common.js" defer></script>
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/move.js" defer></script>
+</head>
+<body class="page-move context-move">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="demo-ribbon">데모 모드 · 모든 공간·가격·위치·상태는 예시 또는 시연 응답입니다 · 실제 실행 없음</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <span class="header-tagline">Reimagine Capacity.</span>
+      <button class="menu-toggle" type="button" data-js="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">☰</button>
+      <nav class="primary-nav" id="primary-nav" data-js="primary-nav" aria-label="주 메뉴">
+        <a href="../space/">공간 찾기</a>
+        <a href="../move/" aria-current="page">운송 · Move</a>
+        <a href="../dispatch/">배차 요청</a>
+        <a href="../reroute/">목적지 변경</a>
+        <a class="button button--outline" href="../provider/">공간 등록</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="context-head">
+      <div class="container">
+        <img src="../assets/brand/wordmark-move.svg" width="120" height="32" alt="recap">
+        <p class="context-tagline">Easy call. Easy move.</p>
+        <h1>짐의 수치를 입력하면, 부피와 차종 후보를 계산합니다.</h1>
+        <p>사진 분석은 연결되어 있지 않습니다. 아래 값은 시연용 입력이며 자유롭게 수정할 수 있습니다.</p>
+      </div>
+    </section>
+    <div class="container">
+      <ol class="stepper" aria-label="진행 단계"><li data-js="move-step" data-step="1">1 짐 정보</li><li data-js="move-step" data-step="2">2 추천</li><li data-js="move-step" data-step="3">3 요청</li></ol>
+      <div class="move-layout">
+        <section class="panel" aria-labelledby="load-title">
+          <div class="panel-heading"><h2 id="load-title">짐 정보</h2><button class="button button--outline" type="button" data-js="add-box">+ 짐 항목 추가</button></div>
+          <p><span class="badge">사용자 입력</span> 부피(CBM) = 가로 × 세로 × 높이(cm) × 수량 ÷ 1,000,000</p>
+          <div class="box-list" data-js="load-rows"></div>
+          <div class="field-error" data-js="calc-error" role="alert" hidden></div>
+          <button class="button button--block" type="button" data-js="calculate-load">부피 계산하기</button>
+        </section>
+        <section class="panel" aria-labelledby="result-title">
+          <div class="panel-heading"><h2 id="result-title">계산 결과</h2><span class="badge">시연 계산</span></div>
+          <div class="metric-row">
+            <p>총 부피<br><b class="metric numeric" data-js="total-cbm">—</b> CBM</p>
+            <p>총 무게<br><b class="metric numeric" data-js="total-kg">—</b> kg</p>
+          </div>
+          <p data-js="load-summary">규격을 입력하고 계산해 주세요.</p>
+          <h3>차종 비교</h3>
+          <div class="field"><label for="efficiency">적재 효율 가정</label><select id="efficiency" data-js="efficiency"><option value="0.6">60%</option><option value="0.7" selected>70%</option><option value="0.8">80%</option></select></div>
+          <p data-js="vehicle-empty">계산 후 비교 결과가 표시됩니다.</p>
+          <div class="vehicle-list" data-js="vehicle-list"></div>
+          <p><small>차량 제원·적재 효율은 시연 가정이며 실제 차량의 적재 가능량이나 운임을 확정하지 않습니다.</small></p>
+          <div class="action-stack">
+            <button class="button button--block" type="button" data-js="to-dispatch">배차 요청서 만들기</button>
+            <button class="button button--outline button--block" type="button" data-js="move-to-space">이 짐 보관할 공간 찾기 →</button>
+            <button class="text-button" type="button" data-js="save-move">계산 결과만 저장하기</button>
+          </div>
+          <p class="inline-status" data-js="move-status" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+
+    <template data-js="tpl-box-card">
+      <fieldset class="box-card">
+        <img src="../assets/img/box-illustration.svg" width="64" height="64" alt="">
+        <label class="box-name">품목 이름<input data-js="box-field" data-field="0" type="text"></label>
+        <button class="text-button" type="button" data-js="box-remove">삭제</button>
+        <div class="box-dims">
+          <label>가로 cm<input data-js="box-field" data-field="1" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>세로 cm<input data-js="box-field" data-field="2" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>높이 cm<input data-js="box-field" data-field="3" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>수량<input data-js="box-field" data-field="4" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>개당 kg<input data-js="box-field" data-field="5" type="number" min="0" step="any" inputmode="decimal"></label>
+        </div>
+      </fieldset>
+    </template>
+    <template data-js="tpl-vehicle-card">
+      <article class="vehicle-card">
+        <img data-js="vehicle-image" src="" width="800" height="500" alt="">
+        <div>
+          <span class="badge" data-js="vehicle-badge">추천</span>
+          <h4 data-js="vehicle-name"></h4>
+          <p data-js="vehicle-fit"></p>
+          <p class="numeric" data-js="vehicle-usage"></p>
+          <progress data-js="vehicle-bar" max="100" value="0" aria-label="부피 기준 적재율"></progress>
+          <p><small data-js="vehicle-basis"></small></p>
+        </div>
+      </article>
+    </template>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <p>남는 역량, 새로운 가치.<br>이 웹사이트는 제품 흐름 검토를 위한 시연이며 실제 서비스가 아닙니다.</p>
+      <nav aria-label="바닥글 메뉴"><a href="../space/">공간 찾기</a><a href="../move/">Move 계산</a><a href="../provider/">공간 등록</a></nav>
+      <small>© ReCap · 시연 전용 · 예약·결제·외부 발송 없음</small>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rc-space-8); align-items: center; padding-block: var(--rc-space-8); }
+.task-grid, .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rc-space-4); }
+.task-card { background: var(--rc-color-surface); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-lg); padding: var(--rc-space-4); }
+.flow-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rc-space-4); background: var(--rc-color-surface-subtle); padding: var(--rc-space-4); border-radius: var(--rc-radius-md); }
+.flow-strip ol, .trust-strip ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rc-space-4); padding: 0; list-style: none; }
+.provider-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--rc-space-4); align-items: center; }
+.trust-strip { border-block: 1px solid var(--rc-color-border); font-size: var(--rc-text-sm); }
+@media (max-width: 767px) {
+  .hero, .task-grid, .how-grid, .provider-band { grid-template-columns: minmax(0, 1fr); }
+}

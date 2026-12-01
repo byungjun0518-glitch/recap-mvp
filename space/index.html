@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A2B25">
+  <meta name="description" content="예시 데이터로 보관 공간을 검색해 보는 ReCap 시연 화면입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReCap Space — 공간 찾기">
+  <meta property="og:description" content="예시 데이터로 보관 공간을 검색해 보는 ReCap 시연 화면입니다.">
+  <title>ReCap Space — 공간 찾기</title>
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/space.css">
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/common.js" defer></script>
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/space.js" defer></script>
+</head>
+<body class="page-space">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="demo-ribbon">데모 모드 · 모든 공간·가격·위치·상태는 예시 또는 시연 응답입니다 · 실제 실행 없음</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <span class="header-tagline">Reimagine Capacity.</span>
+      <button class="menu-toggle" type="button" data-js="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">☰</button>
+      <nav class="primary-nav" id="primary-nav" data-js="primary-nav" aria-label="주 메뉴">
+        <a href="../space/" aria-current="page">공간 찾기</a>
+        <a href="../move/">운송 · Move</a>
+        <a href="../dispatch/">배차 요청</a>
+        <a href="../reroute/">목적지 변경</a>
+        <a class="button button--outline" href="../provider/">공간 등록</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="container page-head">
+      <h1>필요한 만큼의 공간, 더 빠르게.</h1>
+      <p>조건에 맞는 공간을 살펴보세요. <span class="badge">시연용 예시</span></p>
+      <p data-js="space-passed" class="inline-status" hidden>Move에서 계산한 CBM을 필요 용량에 넣었습니다. 값은 수정할 수 있습니다.</p>
+      <form class="search-bar" data-js="space-search">
+        <div class="field"><label for="space-region"><img class="icon" src="../assets/icons/pin.svg" width="24" height="24" alt=""> 지역</label><select id="space-region" data-js="space-region"><option value="">전체 지역</option><option>서울</option><option>정읍</option><option>인제</option><option>경기</option></select></div>
+        <div class="field"><label for="space-from"><img class="icon" src="../assets/icons/calendar.svg" width="24" height="24" alt=""> 입고일</label><input id="space-from" data-js="space-from" type="date"></div>
+        <div class="field"><label for="space-to"><img class="icon" src="../assets/icons/calendar.svg" width="24" height="24" alt=""> 출고일</label><input id="space-to" data-js="space-to" type="date"></div>
+        <div class="field"><label for="space-cbm"><img class="icon" src="../assets/icons/box.svg" width="24" height="24" alt=""> 필요 용량 (CBM, 선택)</label><input id="space-cbm" data-js="space-cbm" type="number" min="0" step="0.01" placeholder="몰라도 검색 가능"></div>
+        <button class="button" type="submit">공간 검색</button>
+      </form>
+      <p class="move-hint">용량을 모르세요? <a class="text-link" href="../move/">Move로 계산 →</a></p>
+      <div class="field-error" data-js="space-error" role="alert" hidden></div>
+      <div class="chip-row" role="group" aria-label="공간 설비 필터">
+        <button class="chip" type="button" data-js="filter-chip" data-filter="지게차" aria-pressed="false"><img class="icon" src="../assets/icons/forklift.svg" width="24" height="24" alt=""> 지게차</button>
+        <button class="chip" type="button" data-js="filter-chip" data-filter="도크" aria-pressed="false"><img class="icon" src="../assets/icons/dock.svg" width="24" height="24" alt=""> 상하차 도크</button>
+        <button class="chip" type="button" data-js="filter-chip" data-filter="24시간 출입" aria-pressed="false"><img class="icon" src="../assets/icons/clock.svg" width="24" height="24" alt=""> 24시간 출입</button>
+        <button class="chip" type="button" data-js="filter-chip" data-filter="온습도 관리" aria-pressed="false"><img class="icon" src="../assets/icons/thermometer.svg" width="24" height="24" alt=""> 온습도 관리</button>
+        <button class="chip" type="button" data-js="filter-chip" data-filter="CCTV" aria-pressed="false"><img class="icon" src="../assets/icons/cctv.svg" width="24" height="24" alt=""> CCTV</button>
+        <button class="chip" type="button" data-js="filter-chip" data-filter="화물보험" aria-pressed="false"><img class="icon" src="../assets/icons/shield.svg" width="24" height="24" alt=""> 화물보험</button>
+      </div>
+    </section>
+    <section class="container space-layout" aria-label="검색 결과">
+      <div>
+        <p data-js="space-count" aria-live="polite">시연용 예시 공간</p>
+        <div class="listing-list" data-js="space-results"></div>
+        <p class="empty-state" data-js="space-empty" hidden>조건에 맞는 예시 공간이 없습니다. 날짜·기간, 지역·용량 또는 설비 조건을 완화해 보세요. 실제 재고를 조회한 결과가 아닙니다.</p>
+      </div>
+      <aside class="map-panel" aria-label="예시 공간 위치">
+        <p><b>공간 위치 개요</b> · 가격 핀 = 기간 총액(예시) · 실제 지도 아님</p>
+        <div class="map-stage"><img src="../assets/img/map-korea-simple.svg" width="500" height="600" alt="단순화한 지도"><div data-js="map-pins"></div></div>
+      </aside>
+    </section>
+    <section class="container"><div class="panel" data-js="space-detail" hidden></div></section>
+
+    <template data-js="tpl-space-card">
+      <article class="listing-card">
+        <img data-js="card-image" src="" width="1200" height="900" alt="">
+        <div>
+          <span class="badge">시연용 예시</span>
+          <h3 data-js="card-name"></h3>
+          <p data-js="card-spec"></p>
+          <p data-js="card-period"></p>
+          <ul class="tag-list" data-js="card-features"></ul>
+          <p>기간 총액(예시) <strong class="price numeric" data-js="card-total"></strong><br><small data-js="card-basis"></small></p>
+          <button class="button button--outline" type="button" data-js="card-open">상세와 요청 검토</button>
+        </div>
+      </article>
+    </template>
+    <template data-js="tpl-feature-tag"><li class="tag"></li></template>
+    <template data-js="tpl-map-pin"><button class="map-pin" type="button" data-js="map-pin"><span class="numeric" data-js="pin-price"></span></button></template>
+    <template data-js="tpl-space-detail">
+      <div>
+        <span class="badge">시연용 예시</span>
+        <h2 data-js="detail-name"></h2>
+        <p data-js="detail-spec"></p>
+        <dl class="summary-table"><dt>가용 기간 (예시)</dt><dd data-js="detail-period"></dd><dt>필요 기간</dt><dd data-js="detail-days"></dd><dt>운영 조건</dt><dd data-js="detail-features"></dd><dt>기간 총액 (예시)</dt><dd data-js="detail-total"></dd></dl>
+        <p>요청 후 공급자 확인이 필요합니다. 예약·결제·외부 전송은 실행되지 않습니다.</p>
+        <button class="button" type="button" data-js="detail-review">예약 요청 내용 검토</button>
+        <p class="inline-status" data-js="book-status" aria-live="polite"></p>
+      </div>
+    </template>
+    <dialog class="confirm-dialog" data-js="confirm-dialog" aria-labelledby="dialog-title">
+      <form method="dialog">
+        <h2 id="dialog-title">공간 요청 내용을 확인해 주세요.</h2>
+        <p><b data-js="dialog-space"></b></p>
+        <p data-js="dialog-terms"></p>
+        <p>공급자 검토 대기 상태만 시연합니다. 실제 예약·결제·전송은 없습니다.</p>
+        <div class="actions"><button class="button button--outline" value="cancel">돌아가기</button><button class="button" value="confirm">시연 요청 확인</button></div>
+      </form>
+    </dialog>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <p>남는 역량, 새로운 가치.<br>이 웹사이트는 제품 흐름 검토를 위한 시연이며 실제 서비스가 아닙니다.</p>
+      <nav aria-label="바닥글 메뉴"><a href="../space/">공간 찾기</a><a href="../move/">Move 계산</a><a href="../provider/">공간 등록</a></nav>
+      <small>© ReCap · 시연 전용 · 예약·결제·외부 발송 없음</small>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.move-layout { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: var(--rc-space-4); align-items: start; }
+.box-list { display: grid; gap: var(--rc-space-3); margin-bottom: var(--rc-space-3); }
+.box-card { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--rc-space-2); align-items: end; border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); padding: var(--rc-space-3); }
+.box-card label { font-size: var(--rc-text-sm); min-width: 0; }
+.box-dims { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rc-space-2); }
+.metric-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rc-space-3); }
+.metric { font-size: 3rem; font-weight: 800; line-height: 1.1; }
+.vehicle-list { display: grid; gap: var(--rc-space-3); }
+.vehicle-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--rc-space-3); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); padding: var(--rc-space-3); }
+.vehicle-card[data-recommended="true"] { border: 2px solid var(--rc-color-brand-950); }
+.vehicle-card progress { width: 100%; }
+@media (max-width: 767px) { .move-layout { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,76 @@
+# ReCap 디자인 계약 (Claude Code ↔ Manus)
+
+## 작업 폴더와 규칙
+| 누가 | 폴더 | 브랜치 |
+|---|---|---|
+| **Manus (디자인)** | `~/Desktop/ReCap/recap-mvp-design/` (git worktree) | `design/manus` |
+| Claude Code (기능·병합) | `~/Desktop/ReCap/recap-mvp/` | `main` |
+
+- Manus는 `recap-mvp-design/` 밖을 수정하지 않습니다. `main` 병합·push·게시는 Claude Code가 합니다.
+- 커밋할 수 없으면 파일만 수정하고 그렇게 알립니다.
+
+## 수정 범위
+**고쳐도 되는 것:** HTML 구조·class, CSS(`assets/css/`), `assets/img/`, `assets/icons/`, `assets/brand/`
+
+**고치면 안 되는 것:** `data-js` 속성, `assets/js/`, `assets/data/`, `agent/`, 폼 링크 상수(`assets/js/config.js`)
+
+## 깨지면 안 되는 약속
+- JS는 요소를 `data-js`로 찾습니다. HTML을 옮기거나 감싸도 되지만 속성은 그대로 두고, 아래 표의 "안에 있어야 함" 관계를 유지합니다.
+- 함께 보존: `data-field`, `data-step`, `data-filter`, `<input>/<select>/<option>`의 `value`, `type`, `name="provider-type"`, `max`, `required`, `min`, 대화상자의 `<form method="dialog">`와 버튼 `value="cancel|confirm"`, 처음의 `hidden`·`disabled`.
+- JS가 값(글자)을 채우는 요소 안에는 다른 요소를 넣지 않습니다. 글자가 덮어써집니다.
+- `<template>`은 JS가 복제합니다. 안의 디자인은 바꿔도 되며, **바깥 요소는 하나**여야 합니다.
+- CSS에서 `[hidden] { display: none !important; }`를 지우지 않습니다.
+- 상대경로를 유지합니다(`/assets/…`처럼 `/`로 시작하면 GitHub Pages에서 깨집니다). JS가 넣는 이미지는 `assets/img/`의 파일명을 바꾸지 않습니다.
+- 6개 페이지의 헤더·푸터는 같은 마크업입니다. 다른 것은 상대경로 접두사(`''`/`../`)와 `aria-current`뿐입니다. 한 곳을 바꾸면 모두 바꿉니다.
+- 지도: `map-korea-simple.svg`는 500×600(5:6), 경도 125.8~129.8 · 위도 38.7~34.0 좌표계입니다. 가격 핀은 %로 얹히므로, 교체할 지도도 이 범위와 비율을 맞춥니다. 핀은 `.map-stage` 안 절대 위치입니다.
+
+## JS가 바꾸는 상태 (CSS에서 이것으로 스타일)
+| 상태 | 대상 |
+|---|---|
+| `data-open` | `primary-nav` (모바일 메뉴 열림) |
+| `aria-expanded` | `menu-toggle` |
+| `aria-pressed` | `filter-chip`, `candidate-select` |
+| `aria-current`, `data-state="done/current/todo"` | `move-step`, `wizard-indicator` |
+| `data-recommended="true/false"` | 차종 카드 |
+| `data-state="대기/승인/거절"` | 승인 상태 줄 |
+| `hidden`, `disabled` | 오류·결과 영역, `finalize` 등 |
+| `style.left/top` | `map-pin` |
+
+## data-js 목록
+| 페이지 | data-js | 역할 | 안에 있어야 함 / 비고 |
+|---|---|---|---|
+| 공통 | `menu-toggle`, `primary-nav` | 모바일 메뉴 | |
+| Space | `space-search` | 검색 폼 | |
+| Space | `space-region`, `space-from`, `space-to`, `space-cbm` | 검색 조건 | |
+| Space | `space-passed`, `space-error`, `space-count`, `space-empty` | 전달 안내·오류·결과 수·0건 | |
+| Space | `filter-chip` | 설비 필터 | `data-filter` |
+| Space | `space-results`, `map-pins`, `space-detail` | 카드 목록·핀·상세 자리 | |
+| Space | `tpl-space-card` | 카드 템플릿 | `card-image`, `card-name`, `card-spec`, `card-period`, `card-features`, `card-total`, `card-basis`, `card-open` |
+| Space | `tpl-feature-tag`, `tpl-map-pin` | 태그·핀 템플릿 | 핀: 바깥 요소 `map-pin`, 안에 `pin-price` |
+| Space | `tpl-space-detail` | 상세 템플릿 | `detail-name`, `detail-spec`, `detail-period`, `detail-days`, `detail-features`, `detail-total`, `detail-review`, `book-status` |
+| Space | `confirm-dialog` | 요청 확인 `<dialog>` | `dialog-space`, `dialog-terms` |
+| Move | `move-step` | 3단계 표시 | `data-step` |
+| Move | `add-box`, `load-rows`, `calc-error`, `calculate-load` | 입력·계산 | |
+| Move | `total-cbm`, `total-kg`, `load-summary` | 결과 숫자 (단위는 바깥) | |
+| Move | `efficiency`, `vehicle-empty`, `vehicle-list` | 차종 비교 | |
+| Move | `to-dispatch`, `move-to-space`, `save-move`, `move-status` | 다음 행동 | |
+| Move | `tpl-box-card` | 품목 카드 템플릿 | `box-field`(`data-field` 0~5), `box-remove` |
+| Move | `tpl-vehicle-card` | 차종 카드 템플릿 | `vehicle-badge`, `vehicle-image`, `vehicle-name`, `vehicle-fit`, `vehicle-usage`, `vehicle-bar`(`<progress>`), `vehicle-basis` |
+| 배차 | `dispatch-form` | 요청 폼 | |
+| 배차 | `dispatch-origin`, `dispatch-destination`, `dispatch-date`, `dispatch-cargo`, `dispatch-size`, `dispatch-note` | 입력 | |
+| 배차 | `dispatch-summary` | 초안 영역 (`tabindex="-1"`) | `sum-route`, `sum-date`, `sum-cargo`, `sum-note`, `sum-ru` |
+| Reroute | `reroute-candidates`, `approval-statuses`, `reroute-final` | 자리 | |
+| Reroute | `tpl-candidate-card` | 후보 템플릿 | `candidate-image`, `candidate-name`, `candidate-meta`, `candidate-select` |
+| Reroute | `tpl-approval` | 상태 줄 템플릿 | `approval-name`, `approval-pill`, `approval-note`, `approval-approve`, `approval-decline` |
+| Reroute | `tpl-final-pending` | 미완료 템플릿 | `final-state`, `final-parties` |
+| Reroute | `tpl-final-ready` | 양측 승인 템플릿 | `final-space`, `user-confirm`, `finalize`, `reroute-result` |
+| 공급자 | `provider-form`, `wizard-step`, `wizard-indicator` | 5단계 | `data-step`, 단계에 `tabindex="-1"` |
+| 공급자 | `wizard-prev`, `wizard-next` | 이동 | `wizard-next`는 `type="submit"` |
+| 공급자 | `provider-save`, `provider-save-status` | 임시 저장(세션) | |
+| 공급자 | `provider-type`, `provider-region`, `provider-industrial`, `provider-area`, `provider-pallet`, `provider-availability`, `provider-feature` | 입력 | |
+| 공급자 | `preview-type`, `preview-location`, `preview-pallet`, `preview-availability`, `preview-industrial`, `preview-features` | 미리보기 | |
+
+## 이미지·아이콘 파일 (현재는 회색 자리표시)
+- `assets/img/`: 비주얼가이드 v2 3절의 파일명·크기. `space-04~06`은 아직 화면에서 쓰지 않습니다. 3.5톤 카드는 `truck-5t.png`를 함께 씁니다. 교체하면 `CREDITS.md`를 갱신합니다.
+- `assets/icons/`: `forklift`, `dock`, `clock`, `thermometer`, `cctv`, `shield`, `box`, `truck`, `warehouse`, `equipment`, `production-line`, `camera`, `pin`, `calendar` (`.svg`)
+- `assets/brand/`: `wordmark-green.svg`, `wordmark-move.svg`, `wordmark-white.svg`, `favicon.svg` (임시)

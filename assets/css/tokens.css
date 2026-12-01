@@ -1,0 +1,54 @@
+/* ReCap 디자인 토큰 (디자인시스템 정의서 7절 + 비주얼가이드 앰버 2단) */
+:root {
+  color-scheme: light;
+  --rc-color-brand-950: #1A2B25;
+  --rc-color-brand-700: #335C4B;
+  --rc-color-brand-300: #9DB5A8;
+  --rc-color-brand-100: #EEF3F0;
+  --rc-color-brand-050: #F7F9F8;
+  --rc-color-text: #17211C;
+  --rc-color-text-muted: #58635D;
+  --rc-color-text-disabled: #737B76;
+  --rc-color-surface: #FFFFFF;
+  --rc-color-canvas: #FAFBFA;
+  --rc-color-surface-subtle: #F3F6F4;
+  --rc-color-border: #DCE4DF;
+  --rc-color-border-strong: #AEBBB3;
+  --rc-color-success: #276749;
+  --rc-color-success-bg: #E8F4EC;
+  --rc-color-warning: #8A4B08;
+  --rc-color-warning-bg: #FFF3E6;
+  --rc-color-danger: #B42318;
+  --rc-color-danger-bg: #FDECEC;
+  --rc-color-info: #245C51;
+  --rc-color-info-bg: #EAF3F1;
+  --rc-color-move-accent: #9A4C0A;      /* 앰버 글자·아이콘 */
+  --rc-color-move-accent-bg: #FFF1E4;
+  --rc-move-fill: #F2A33A;              /* 앰버 큰 버튼·점·강조 면 (글자는 brand-950) */
+  --rc-font-sans: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --rc-text-xs: 0.75rem;
+  --rc-text-sm: 0.875rem;
+  --rc-text-md: 1rem;
+  --rc-text-lg: 1.125rem;
+  --rc-heading-sm: 1.25rem;
+  --rc-heading-md: 1.5rem;
+  --rc-heading-lg: 2rem;
+  --rc-display: 2.5rem;
+  --rc-space-1: 0.25rem;
+  --rc-space-2: 0.5rem;
+  --rc-space-3: 0.75rem;
+  --rc-space-4: 1rem;
+  --rc-space-6: 1.5rem;
+  --rc-space-8: 2rem;
+  --rc-space-10: 2.5rem;
+  --rc-space-12: 3rem;
+  --rc-space-16: 4rem;
+  --rc-radius-sm: 8px;
+  --rc-radius-md: 12px;
+  --rc-radius-lg: 16px;
+  --rc-radius-pill: 999px;
+  --rc-shadow-card: 0 2px 10px rgb(26 43 37 / 6%);
+  --rc-content-max: 80rem;
+  --rc-header-height: 4.5rem;
+}
+@media (max-width: 767px) { :root { --rc-header-height: 3.5rem; --rc-display: 2rem; } }

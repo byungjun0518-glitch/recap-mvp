@@ -1,0 +1,2 @@
+/* 배차 요청: 공용 컴포넌트만 사용. 화면 전용 디자인은 여기에 추가합니다. */
+.page-dispatch [data-js="dispatch-summary"] { background: var(--rc-color-surface-subtle); }

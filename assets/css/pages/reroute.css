@@ -1,0 +1,6 @@
+.candidate-list { display: grid; gap: var(--rc-space-3); }
+.candidate-card { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--rc-space-3); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); padding: var(--rc-space-3); }
+.candidate-card:has([aria-pressed="true"]) { border: 2px solid var(--rc-color-brand-950); }
+.candidate-card [aria-pressed="true"] { background: var(--rc-color-border); }
+.approval-item { border-bottom: 1px solid var(--rc-color-border); padding-bottom: var(--rc-space-3); }
+.final-review { background: var(--rc-color-surface-subtle); padding: var(--rc-space-3); border-radius: var(--rc-radius-md); }

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A2B25">
+  <meta name="description" content="전송되지 않는 배차 요청서 초안을 만드는 ReCap 시연 화면입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReCap 배차 요청서 초안">
+  <meta property="og:description" content="전송되지 않는 배차 요청서 초안을 만드는 ReCap 시연 화면입니다.">
+  <title>ReCap 배차 요청서 초안</title>
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/dispatch.css">
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/common.js" defer></script>
+  <script src="../assets/js/dispatch.js" defer></script>
+</head>
+<body class="page-dispatch context-move">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="demo-ribbon">데모 모드 · 모든 공간·가격·위치·상태는 예시 또는 시연 응답입니다 · 실제 실행 없음</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <span class="header-tagline">Reimagine Capacity.</span>
+      <button class="menu-toggle" type="button" data-js="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">☰</button>
+      <nav class="primary-nav" id="primary-nav" data-js="primary-nav" aria-label="주 메뉴">
+        <a href="../space/">공간 찾기</a>
+        <a href="../move/">운송 · Move</a>
+        <a href="../dispatch/" aria-current="page">배차 요청</a>
+        <a href="../reroute/">목적지 변경</a>
+        <a class="button button--outline" href="../provider/">공간 등록</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="context-head">
+      <div class="container">
+        <img src="../assets/brand/wordmark-move.svg" width="120" height="32" alt="recap">
+        <h1>부피 계산 없이 요청 초안을 만들 수 있습니다.</h1>
+        <p>운임과 배차는 확정되지 않습니다. 검토용 요청서만 화면에서 생성합니다. <span class="badge">외부 전송 없음</span></p>
+      </div>
+    </section>
+    <div class="container narrow">
+      <form class="panel form-grid" data-js="dispatch-form">
+        <div class="field"><label for="dispatch-origin">출발 지역</label><input id="dispatch-origin" data-js="dispatch-origin" placeholder="예: 서울 성수" required></div>
+        <div class="field"><label for="dispatch-destination">도착 지역</label><input id="dispatch-destination" data-js="dispatch-destination" placeholder="예: 강원 인제" required></div>
+        <div class="field"><label for="dispatch-date">희망 일시</label><input id="dispatch-date" data-js="dispatch-date" type="datetime-local"></div>
+        <div class="field"><label for="dispatch-cargo">짐 종류</label><select id="dispatch-cargo" data-js="dispatch-cargo"><option>박스·행사 물품</option><option>의류·원단</option><option>장비·기계</option><option>기타</option></select></div>
+        <div class="field"><label for="dispatch-size">대략 규모</label><select id="dispatch-size" data-js="dispatch-size"><option>모름</option><option>소량</option><option>중간</option><option>대량</option></select></div>
+        <div class="field"><label for="dispatch-note">추가 조건 (선택)</label><input id="dispatch-note" data-js="dispatch-note" placeholder="상하차·파손 주의 등"></div>
+        <div class="full-width"><button class="button button--block" type="submit">요청서 초안 검토</button></div>
+      </form>
+      <section class="panel" data-js="dispatch-summary" tabindex="-1" hidden>
+        <h2>요청서 초안 · 미전송</h2>
+        <dl class="summary-table"><dt>출발 → 도착</dt><dd data-js="sum-route"></dd><dt>희망 일시</dt><dd data-js="sum-date"></dd><dt>짐 종류·규모</dt><dd data-js="sum-cargo"></dd><dt>추가 조건</dt><dd data-js="sum-note"></dd><dt>Move 계산값 (RU)</dt><dd data-js="sum-ru"></dd><dt>운임·전송</dt><dd>미확정 · 실제 운송사 전송 없음</dd></dl>
+        <p>요청 초안은 이 화면에서만 확인할 수 있습니다. 운임 견적·배차 요청은 생성되지 않습니다.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <p>남는 역량, 새로운 가치.<br>이 웹사이트는 제품 흐름 검토를 위한 시연이며 실제 서비스가 아닙니다.</p>
+      <nav aria-label="바닥글 메뉴"><a href="../space/">공간 찾기</a><a href="../move/">Move 계산</a><a href="../provider/">공간 등록</a></nav>
+      <small>© ReCap · 시연 전용 · 예약·결제·외부 발송 없음</small>
+    </div>
+  </footer>
+</body>
+</html>

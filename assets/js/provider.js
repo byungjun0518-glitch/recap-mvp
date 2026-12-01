@@ -1,0 +1,51 @@
+(() => {
+  'use strict';
+  const { q, qa, set, save, load } = window.ReCap;
+  const FIELDS = ['provider-region', 'provider-industrial', 'provider-area', 'provider-pallet', 'provider-availability'];
+  const form = q('provider-form');
+  const steps = qa('wizard-step');
+  let current = 1;
+
+  const features = () => qa('provider-feature').filter((input) => input.checked).map((input) => input.value);
+
+  function preview() {
+    set(document, 'preview-type', qa('provider-type').find((input) => input.checked)?.value ?? '미선택');
+    set(document, 'preview-location', `${q('provider-region').value || '미입력'} · ${q('provider-area').value || '미입력'}㎡`);
+    set(document, 'preview-pallet', q('provider-pallet').value || '미입력');
+    set(document, 'preview-availability', q('provider-availability').value || '미입력');
+    set(document, 'preview-industrial', q('provider-industrial').value);
+    set(document, 'preview-features', features().join(' · ') || '미입력');
+  }
+
+  function show(step, focus = true) {
+    current = Math.min(Math.max(step, 1), steps.length);
+    steps.forEach((panel) => { panel.hidden = Number(panel.dataset.step) !== current; });
+    qa('wizard-indicator').forEach((item) => {
+      const n = Number(item.dataset.step);
+      item.dataset.state = n < current ? 'done' : n === current ? 'current' : 'todo';
+      n === current ? item.setAttribute('aria-current', 'step') : item.removeAttribute('aria-current');
+    });
+    q('wizard-prev').hidden = current === 1;
+    q('wizard-next').hidden = current === steps.length;
+    if (current === steps.length) preview();
+    if (focus) steps[current - 1].focus();
+  }
+
+  // Enter 키 제출도 '계속'과 같게 처리합니다.
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (form.reportValidity()) show(current + 1);
+  });
+  q('wizard-prev').addEventListener('click', () => show(current - 1));
+  q('provider-save').addEventListener('click', () => {
+    save('provider', { fields: FIELDS.map((name) => q(name).value), features: features() });
+    set(document, 'provider-save-status', '이 브라우저 세션에만 저장했습니다. 외부 제출 없음.');
+  });
+
+  const saved = load('provider');
+  if (saved) {
+    FIELDS.forEach((name, index) => { q(name).value = saved.fields[index]; });
+    qa('provider-feature').forEach((input) => { input.checked = saved.features.includes(input.value); });
+  }
+  show(1, false);
+})();

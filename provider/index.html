@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A2B25">
+  <meta name="description" content="실제 게시되지 않는 공간 등록 미리보기입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReCap 공급자 — 공간 등록 미리보기">
+  <meta property="og:description" content="실제 게시되지 않는 공간 등록 미리보기입니다.">
+  <title>ReCap 공급자 — 공간 등록 미리보기</title>
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/provider.css">
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/common.js" defer></script>
+  <script src="../assets/js/provider.js" defer></script>
+</head>
+<body class="page-provider">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="demo-ribbon">데모 모드 · 모든 공간·가격·위치·상태는 예시 또는 시연 응답입니다 · 실제 실행 없음</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <span class="header-tagline">Reimagine Capacity.</span>
+      <button class="menu-toggle" type="button" data-js="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">☰</button>
+      <nav class="primary-nav" id="primary-nav" data-js="primary-nav" aria-label="주 메뉴">
+        <a href="../space/">공간 찾기</a>
+        <a href="../move/">운송 · Move</a>
+        <a href="../dispatch/">배차 요청</a>
+        <a href="../reroute/">목적지 변경</a>
+        <a class="button button--outline" href="../provider/" aria-current="page">공간 등록</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="work-bar">
+      <div class="container work-bar-inner">
+        <img src="../assets/brand/wordmark-white.svg" width="120" height="32" alt="recap">
+        <div class="actions"><button class="button button--outline" type="button" data-js="provider-save">임시 저장</button><a class="button button--outline" href="../">나가기</a></div>
+      </div>
+      <p class="container" data-js="provider-save-status" aria-live="polite"></p>
+    </div>
+    <section class="container banner">
+      <div><h1>Turn Idle into Income.</h1><p>비어 있는 공간을 필요한 기업과 연결하세요. 실제 게시가 아닌 등록 미리보기입니다. <span class="badge">저장·제출 없음</span></p></div>
+      <img src="../assets/img/provider-banner.webp" width="2400" height="600" alt="랙이 있는 창고 내부 예시 이미지">
+    </section>
+    <div class="container provider-layout">
+      <div>
+        <ol class="stepper" aria-label="등록 진행 단계"><li data-js="wizard-indicator" data-step="1">1 자원 종류</li><li data-js="wizard-indicator" data-step="2">2 위치</li><li data-js="wizard-indicator" data-step="3">3 공간 정보</li><li data-js="wizard-indicator" data-step="4">4 조건</li><li data-js="wizard-indicator" data-step="5">5 검토 · 미리보기</li></ol>
+        <form class="panel" data-js="provider-form">
+          <section data-js="wizard-step" data-step="1" tabindex="-1">
+            <h2>무엇을 등록하시나요?</h2>
+            <fieldset class="resource-grid"><legend class="sr-only">자원 종류</legend>
+              <label class="resource-card"><img class="icon" src="../assets/icons/warehouse.svg" width="24" height="24" alt=""><input type="radio" name="provider-type" value="보관 공간" data-js="provider-type" checked> <b>보관 공간</b><span>창고 등 보관 가능한 유휴 공간</span></label>
+              <label class="resource-card"><img class="icon" src="../assets/icons/equipment.svg" width="24" height="24" alt=""><input type="radio" name="provider-type" value="설비·기계 (출시 예정)" data-js="provider-type" disabled> <b>설비·기계</b> <span class="badge">출시 예정</span><span>유휴 설비·기계</span></label>
+              <label class="resource-card"><img class="icon" src="../assets/icons/production-line.svg" width="24" height="24" alt=""><input type="radio" name="provider-type" value="생산라인 (출시 예정)" data-js="provider-type" disabled> <b>생산라인</b> <span class="badge">출시 예정</span><span>유휴 생산라인</span></label>
+            </fieldset>
+          </section>
+          <section data-js="wizard-step" data-step="2" tabindex="-1" hidden>
+            <h2>어디에 있나요?</h2>
+            <div class="form-grid">
+              <div class="field"><label for="provider-region">지역 (시·군 수준)</label><input id="provider-region" data-js="provider-region" placeholder="예: 전북 정읍"></div>
+              <div class="field"><label for="provider-industrial">산업단지 여부</label><select id="provider-industrial" data-js="provider-industrial"><option>확인 전</option><option>아님</option><option>해당 여부 검토 필요</option></select></div>
+            </div>
+          </section>
+          <section data-js="wizard-step" data-step="3" tabindex="-1" hidden>
+            <h2>공간 정보를 알려 주세요.</h2>
+            <div class="form-grid">
+              <div class="field"><label for="provider-area">사용 가능 면적 (㎡)</label><input id="provider-area" data-js="provider-area" type="number" min="0" placeholder="예: 120"></div>
+              <div class="field"><label for="provider-pallet">팔레트 칸 (선택)</label><input id="provider-pallet" data-js="provider-pallet" type="number" min="0" placeholder="예: 24"></div>
+              <fieldset class="full-width"><legend>보유 설비·조건 (선택)</legend><label class="check"><input type="checkbox" data-js="provider-feature" value="지게차"> 지게차</label><label class="check"><input type="checkbox" data-js="provider-feature" value="도크"> 상하차 도크</label><label class="check"><input type="checkbox" data-js="provider-feature" value="CCTV"> CCTV</label><label class="check"><input type="checkbox" data-js="provider-feature" value="화물보험"> 화물보험</label></fieldset>
+            </div>
+          </section>
+          <section data-js="wizard-step" data-step="4" tabindex="-1" hidden>
+            <h2>이용 조건을 알려 주세요.</h2>
+            <div class="field"><label for="provider-availability">가용 기간</label><input id="provider-availability" data-js="provider-availability" placeholder="예: 2026년 12월부터"></div>
+          </section>
+          <section data-js="wizard-step" data-step="5" tabindex="-1" hidden>
+            <h2>등록 미리보기 · 시연 · 실제 게시되지 않음</h2>
+            <dl class="summary-table"><dt>자원</dt><dd data-js="preview-type"></dd><dt>지역·면적</dt><dd data-js="preview-location"></dd><dt>팔레트</dt><dd data-js="preview-pallet"></dd><dt>가용 기간</dt><dd data-js="preview-availability"></dd><dt>산업단지</dt><dd data-js="preview-industrial"></dd><dt>설비</dt><dd data-js="preview-features"></dd><dt>상태</dt><dd>검토 대기 (시연)</dd></dl>
+            <p>입력값은 서버 저장·외부 제출되지 않습니다.</p>
+          </section>
+          <div class="actions"><button class="button button--outline" type="button" data-js="wizard-prev">이전</button><button class="button" type="submit" data-js="wizard-next">계속 →</button></div>
+        </form>
+        <p><small>건축물 용도·산업단지·물류창고업·화물 보관 책임 등은 별도 검토가 필요할 수 있습니다. 이 시연은 법률 적합성을 판단하거나 게시하지 않습니다.</small></p>
+      </div>
+      <aside class="panel help-panel" aria-labelledby="help-title">
+        <h2 id="help-title">지금은 기본 정보만 입력하면 됩니다.</h2>
+        <p><img class="icon" src="../assets/icons/camera.svg" width="24" height="24" alt=""> <b>사진·도면은 나중에</b><br>이 시연에서는 파일을 받지 않습니다.</p>
+        <p><img class="icon" src="../assets/icons/shield.svg" width="24" height="24" alt=""> <b>추정값은 공급자 확인 후</b><br>입력한 값은 게시되지 않으며 미리보기로만 보입니다.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <p>남는 역량, 새로운 가치.<br>이 웹사이트는 제품 흐름 검토를 위한 시연이며 실제 서비스가 아닙니다.</p>
+      <nav aria-label="바닥글 메뉴"><a href="../space/">공간 찾기</a><a href="../move/">Move 계산</a><a href="../provider/">공간 등록</a></nav>
+      <small>© ReCap · 시연 전용 · 예약·결제·외부 발송 없음</small>
+    </div>
+  </footer>
+</body>
+</html>

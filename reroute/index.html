@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A2B25">
+  <meta name="description" content="운송 중 목적지 변경을 검토하는 ReCap 시연 화면입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReCap Reroute — 목적지 변경">
+  <meta property="og:description" content="운송 중 목적지 변경을 검토하는 ReCap 시연 화면입니다.">
+  <title>ReCap Reroute — 목적지 변경</title>
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/reroute.css">
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/common.js" defer></script>
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/reroute.js" defer></script>
+</head>
+<body class="page-reroute context-move">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="demo-ribbon">데모 모드 · 모든 공간·가격·위치·상태는 예시 또는 시연 응답입니다 · 실제 실행 없음</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <span class="header-tagline">Reimagine Capacity.</span>
+      <button class="menu-toggle" type="button" data-js="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">☰</button>
+      <nav class="primary-nav" id="primary-nav" data-js="primary-nav" aria-label="주 메뉴">
+        <a href="../space/">공간 찾기</a>
+        <a href="../move/">운송 · Move</a>
+        <a href="../dispatch/">배차 요청</a>
+        <a href="../reroute/" aria-current="page">목적지 변경</a>
+        <a class="button button--outline" href="../provider/">공간 등록</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="context-head">
+      <div class="container">
+        <img src="../assets/brand/wordmark-move.svg" width="120" height="32" alt="recap">
+        <h1>운송 중 목적지 변경을 검토합니다.</h1>
+        <p>시연 운송: 인제 행사 물품 회수 중, 서울 수령 공간 이용 불가. <span class="badge">위치 직접 입력 · 시연</span></p>
+      </div>
+    </section>
+    <div class="container narrow">
+      <section class="panel" aria-label="경로 요약">
+        <dl class="summary-table"><dt>출발</dt><dd>인제</dd><dt>현재 위치 (예시)</dt><dd>가평 부근</dd><dt>기존 목적지</dt><dd>서울 · 수령 불가</dd></dl>
+        <div class="map-stage"><img src="../assets/img/map-korea-simple.svg" width="500" height="600" alt="단순화한 지도"></div>
+      </section>
+      <section class="panel" aria-labelledby="cand-title">
+        <div class="panel-heading"><h2 id="cand-title">대체 공간 후보</h2><span class="badge">예시 후보</span></div>
+        <div class="candidate-list" data-js="reroute-candidates"></div>
+      </section>
+      <section class="panel" aria-labelledby="approval-title">
+        <h2 id="approval-title">확인 주체별 상태</h2>
+        <div data-js="approval-statuses"></div>
+        <div class="field"><label for="driver-message">기사 안내 초안 (발송 안 됨 · 직접 수정 가능)</label><textarea id="driver-message" rows="3">목적지 변경을 검토 중입니다. 양측 확인 후 안내해 주세요.</textarea></div>
+        <p><small>한쪽 승인만으로 목적지가 바뀌지 않습니다. 실제 공간 예약·운송사 요청은 수행하지 않습니다.</small></p>
+        <div data-js="reroute-final"></div>
+      </section>
+    </div>
+
+    <template data-js="tpl-candidate-card">
+      <article class="candidate-card">
+        <img data-js="candidate-image" src="" width="1200" height="900" alt="">
+        <div><h3 data-js="candidate-name"></h3><p data-js="candidate-meta"></p><button class="button button--outline" type="button" data-js="candidate-select">후보 선택</button></div>
+      </article>
+    </template>
+    <template data-js="tpl-approval">
+      <div class="approval-item">
+        <p><b data-js="approval-name"></b> <span class="badge" data-js="approval-pill"></span><br><small data-js="approval-note"></small></p>
+        <div class="actions"><button class="button button--outline" type="button" data-js="approval-approve"></button><button class="button button--outline" type="button" data-js="approval-decline"></button></div>
+      </div>
+    </template>
+    <template data-js="tpl-final-pending">
+      <div class="final-review">
+        <p role="status"><b data-js="final-state"></b> · 기존 목적지 서울과 운송 상태를 유지합니다. 거절/미응답인 주체와 재확인 또는 기존 목적지 유지 중 안전한 다음 단계를 선택하세요.</p>
+        <p data-js="final-parties"></p>
+      </div>
+    </template>
+    <template data-js="tpl-final-ready">
+      <div class="final-review">
+        <p><b>최종 검토 가능 (시연)</b> · <span data-js="final-space"></span> 선택 · 공급자·운송사 확인 완료(시연)</p>
+        <label class="check"><input type="checkbox" data-js="user-confirm"> 목적지·조건·기사 안내 초안을 직접 확인했습니다.</label>
+        <button class="button button--block" type="button" data-js="finalize" disabled>변경 검토 완료 (시연)</button>
+        <p data-js="reroute-result" aria-live="polite"></p>
+      </div>
+    </template>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <p>남는 역량, 새로운 가치.<br>이 웹사이트는 제품 흐름 검토를 위한 시연이며 실제 서비스가 아닙니다.</p>
+      <nav aria-label="바닥글 메뉴"><a href="../space/">공간 찾기</a><a href="../move/">Move 계산</a><a href="../provider/">공간 등록</a></nav>
+      <small>© ReCap · 시연 전용 · 예약·결제·외부 발송 없음</small>
+    </div>
+  </footer>
+</body>
+</html>

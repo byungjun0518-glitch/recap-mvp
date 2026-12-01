@@ -1,0 +1,135 @@
+(() => {
+  'use strict';
+  const { q, qa, closest, clone, set, fmt, spaces } = window.ReCap;
+  const DAY = 86400000;
+  const filters = new Set();
+  const fromInput = q('space-from');
+  const toInput = q('space-to');
+  const error = q('space-error');
+  const dialog = q('confirm-dialog');
+  let pending = false;
+
+  const iso = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const today = new Date();
+  fromInput.min = toInput.min = fromInput.value = iso(today);
+  toInput.value = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 13));
+
+  // 입고일·출고일 모두 포함해 일수를 셉니다. 비어 있으면 14일 가정.
+  const period = () => {
+    const from = fromInput.value;
+    const to = toInput.value;
+    const days = from && to ? Math.round((Date.parse(to) - Date.parse(from)) / DAY) + 1 : 14;
+    return { from, to, days };
+  };
+  const capacity = () => Number(q('space-cbm').value) || 0;
+  const quote = (space) => {
+    const pallets = capacity() ? Math.ceil(capacity() / 2) : 1;
+    const { days } = period();
+    return { pallets, days, total: space.rate * pallets * days };
+  };
+
+  function find() {
+    const region = q('space-region').value;
+    const raw = q('space-cbm').value.trim();
+    const need = raw === '' ? 0 : Number(raw);
+    const { from, to, days } = period();
+    let message = '';
+    if (!Number.isFinite(need) || need < 0) message = '필요 용량은 0 이상의 숫자로 입력해 주세요. 용량을 모르면 비워 두어도 됩니다.';
+    else if (days < 1) message = '출고일은 입고일과 같거나 이후여야 합니다.';
+    error.hidden = !message;
+    error.textContent = message;
+    if (message) return null;
+    return spaces.filter((space) => (!region || region === space.region)
+      && space.cbm >= need
+      && (!from || from >= space.from)
+      && (!(to || from) || (to || from) <= space.to)
+      && [...filters].every((filter) => space.features.includes(filter)));
+  }
+
+  function render() {
+    const found = find();
+    if (!found) return;
+    set(document, 'space-count', `${found.length}곳 · 시연용 예시 공간`);
+    q('space-empty').hidden = found.length > 0;
+    q('space-results').replaceChildren(...found.map((space) => {
+      const { pallets, days, total } = quote(space);
+      const card = clone('tpl-space-card');
+      const image = q('card-image', card);
+      image.src = `../assets/img/${space.image}`;
+      image.alt = `${space.name} 예시 이미지`;
+      set(card, 'card-name', space.name);
+      set(card, 'card-spec', `${space.region} · ${space.area}㎡ · 최대 ${space.pallets} 팔레트 · 예시 용량 ${space.cbm} CBM`);
+      set(card, 'card-period', `예시 가용 기간 ${space.from}–${space.to} · 공급자 확인 필요`);
+      q('card-features', card).replaceChildren(...space.features.map((feature) => {
+        const tag = clone('tpl-feature-tag');
+        tag.textContent = feature;
+        return tag;
+      }));
+      set(card, 'card-total', `₩${fmt(total)}`);
+      set(card, 'card-basis', `${pallets}팔레트×${days}일 가정 · 실제 견적 아님`);
+      q('card-open', card).dataset.space = space.id;
+      return card;
+    }));
+    q('map-pins').replaceChildren(...found.map((space) => {
+      const pin = clone('tpl-map-pin');
+      pin.style.left = `${space.map.x}%`;
+      pin.style.top = `${space.map.y}%`;
+      pin.dataset.space = space.id;
+      pin.setAttribute('aria-label', `${space.name} 상세 보기`);
+      set(pin, 'pin-price', `₩${fmt(quote(space).total)}`);
+      return pin;
+    }));
+  }
+
+  function openDetail(id) {
+    const space = spaces.find((item) => item.id === id);
+    const { pallets, days, total } = quote(space);
+    const detail = q('space-detail');
+    const body = clone('tpl-space-detail');
+    set(body, 'detail-name', space.name);
+    set(body, 'detail-spec', `${space.region} · ${space.area}㎡ · 최대 ${space.pallets} 팔레트 · ${space.cbm} CBM`);
+    set(body, 'detail-period', `${space.from}–${space.to}`);
+    set(body, 'detail-days', `${days}일`);
+    set(body, 'detail-features', space.features.join(' · '));
+    set(body, 'detail-total', `₩${fmt(total)} · ${pallets}팔레트×${days}일 · 실제 견적 아님`);
+    q('detail-review', body).addEventListener('click', () => {
+      pending = true;
+      set(document, 'dialog-space', `${space.name} · ${space.region}`);
+      set(document, 'dialog-terms', `${days}일 · 필요 용량 ${capacity() ? `${capacity().toFixed(2)} CBM` : '미입력'} · 예시 금액 ₩${fmt(total)}`);
+      dialog.returnValue = '';
+      dialog.showModal();
+    });
+    detail.replaceChildren(body);
+    detail.hidden = false;
+    detail.scrollIntoView({ block: 'nearest' });
+  }
+
+  q('space-results').addEventListener('click', (event) => {
+    const button = closest(event.target, 'card-open');
+    if (button) openDetail(button.dataset.space);
+  });
+  q('map-pins').addEventListener('click', (event) => {
+    const pin = closest(event.target, 'map-pin');
+    if (pin) openDetail(pin.dataset.space);
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.returnValue === 'confirm' && pending) set(document, 'book-status', '공급자 검토 대기 (시연) · 실제 전송·예약·결제 없음');
+    pending = false;
+  });
+  qa('filter-chip').forEach((button) => button.addEventListener('click', () => {
+    const { filter } = button.dataset;
+    filters.has(filter) ? filters.delete(filter) : filters.add(filter);
+    button.setAttribute('aria-pressed', String(filters.has(filter)));
+    render();
+  }));
+  q('space-search').addEventListener('submit', (event) => { event.preventDefault(); render(); });
+  [q('space-region'), fromInput, toInput].forEach((input) => input.addEventListener('change', render));
+  q('space-cbm').addEventListener('input', () => { if (q('space-cbm').value.trim() === '') render(); });
+
+  const passed = Number(new URLSearchParams(location.search).get('cbm'));
+  if (Number.isFinite(passed) && passed > 0) {
+    q('space-cbm').value = passed.toFixed(2);
+    q('space-passed').hidden = false;
+  }
+  render();
+})();
