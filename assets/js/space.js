@@ -49,6 +49,34 @@
       && [...filters].every((filter) => space.features.includes(filter)));
   }
 
+  // 가까운 지역의 가격 핀이 겹치면 가장 가까운 빈자리로 비켜 놓습니다(위치는 개략).
+  function arrangePins() {
+    const stage = q('map-pins').parentElement.getBoundingClientRect();
+    if (!stage.width) return;
+    const GAP = 4;
+    const STEP = 4;
+    // 원래 자리에서 가까운 순서의 이동 후보
+    const offsets = [];
+    for (let x = -40; x <= 40; x += 1) for (let y = -40; y <= 40; y += 1) offsets.push([x * STEP, y * STEP]);
+    offsets.sort((m, n) => Math.hypot(...m) - Math.hypot(...n));
+    const placed = [];
+    qa('map-pin').forEach((pin) => {
+      pin.style.marginLeft = pin.style.marginTop = '0px';
+      const base = pin.getBoundingClientRect();
+      const free = offsets.find(([dx, dy]) => {
+        const left = base.left + dx;
+        const top = base.top + dy;
+        return left >= stage.left && left + base.width <= stage.right && top >= stage.top && top + base.height <= stage.bottom
+          && placed.every((other) => left >= other.right + GAP || left + base.width + GAP <= other.left
+            || top >= other.bottom + GAP || top + base.height + GAP <= other.top);
+      }) || [0, 0];
+      pin.style.marginLeft = `${free[0]}px`;
+      pin.style.marginTop = `${free[1]}px`;
+      const [dx, dy] = free;
+      placed.push({ left: base.left + dx, right: base.right + dx, top: base.top + dy, bottom: base.bottom + dy });
+    });
+  }
+
   function render() {
     const found = find();
     if (!found) return;
@@ -83,6 +111,7 @@
       set(pin, 'pin-price', `₩${fmt(quote(space).total)}`);
       return pin;
     }));
+    arrangePins();
   }
 
   function openDetail(id) {
@@ -136,6 +165,8 @@
     q('space-cbm').value = passed.toFixed(2);
     q('space-passed').hidden = false;
   }
+  new ResizeObserver(arrangePins).observe(q('map-pins').parentElement);
+  document.fonts?.ready.then(arrangePins); // 웹폰트가 늦게 오면 핀 너비가 달라집니다.
   window.ReCap.units.then((units) => {
     palletCbm = units.pallet_cbm;
     set(document, 'pallet-basis', `팔레트 수 = CBM ÷ ${palletCbm} (가정) 올림`);
