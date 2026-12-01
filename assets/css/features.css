@@ -1,0 +1,5 @@
+/* 2-1단계에서 추가한 블록의 최소 스타일. 시각 디자인은 Manus가 덮어써도 됩니다. */
+.field-source { display: inline-block; margin-top: 2px; }
+.story-steps { padding-left: 1.25rem; }
+.vision-card { max-width: 32rem; padding: var(--rc-space-4); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-lg); background: var(--rc-color-surface); }
+.badge.field-source { border-radius: var(--rc-radius-sm); }

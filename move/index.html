@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/features.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/pages/move.css">
   <script src="../assets/js/config.js" defer></script>
@@ -45,7 +46,11 @@
         <img src="../assets/brand/wordmark-move.svg" width="120" height="32" alt="recap">
         <p class="context-tagline">Easy call. Easy move.</p>
         <h1>짐의 수치를 입력하면, 부피와 차종 후보를 계산합니다.</h1>
-        <p>사진 분석은 연결되어 있지 않습니다. 아래 예시 값은 자유롭게 수정할 수 있습니다.</p>
+        <p>아래 예시 값은 자유롭게 수정할 수 있습니다.</p>
+        <button class="button button--outline" type="button" data-js="photo-start"><img class="icon" src="../assets/icons/camera.svg" width="24" height="24" alt=""> 사진으로 시작</button>
+        <p><small>사진 분석은 ReCap Load Agent(별도 실행)가 맡습니다. 이 사이트는 사진을 받지 않고 최근 실행 결과를 불러옵니다.</small></p>
+        <p class="inline-status" data-js="photo-status" aria-live="polite"></p>
+        <p class="empty-state" data-js="photo-empty" role="status" hidden>에이전트 실행 기록 준비 중 · <a href="https://github.com/byungjun0518-glitch/recap-mvp#agent-run" target="_blank" rel="noopener noreferrer">README 실행 방법 보기</a></p>
       </div>
     </section>
     <div class="container">
@@ -83,14 +88,14 @@
     <template data-js="tpl-box-card">
       <fieldset class="box-card">
         <img src="../assets/img/box-illustration.svg" width="64" height="64" alt="">
-        <label class="box-name">품목 이름<input data-js="box-field" data-field="0" type="text"></label>
+        <label class="box-name">품목 이름<input data-js="box-field" data-field="0" type="text"><span class="badge field-source" data-js="box-source" data-for="0" hidden></span></label>
         <button class="text-button" type="button" data-js="box-remove">삭제</button>
         <div class="box-dims">
-          <label>가로 cm<input data-js="box-field" data-field="1" type="number" min="0" step="any" inputmode="decimal"></label>
-          <label>세로 cm<input data-js="box-field" data-field="2" type="number" min="0" step="any" inputmode="decimal"></label>
-          <label>높이 cm<input data-js="box-field" data-field="3" type="number" min="0" step="any" inputmode="decimal"></label>
-          <label>수량<input data-js="box-field" data-field="4" type="number" min="0" step="any" inputmode="decimal"></label>
-          <label>개당 kg<input data-js="box-field" data-field="5" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>가로 cm<input data-js="box-field" data-field="1" type="number" min="0" step="any" inputmode="decimal"><span class="badge field-source" data-js="box-source" data-for="1" hidden></span></label>
+          <label>세로 cm<input data-js="box-field" data-field="2" type="number" min="0" step="any" inputmode="decimal"><span class="badge field-source" data-js="box-source" data-for="2" hidden></span></label>
+          <label>높이 cm<input data-js="box-field" data-field="3" type="number" min="0" step="any" inputmode="decimal"><span class="badge field-source" data-js="box-source" data-for="3" hidden></span></label>
+          <label>수량<input data-js="box-field" data-field="4" type="number" min="0" step="any" inputmode="decimal"><span class="badge field-source" data-js="box-source" data-for="4" hidden></span></label>
+          <label>개당 kg<input data-js="box-field" data-field="5" type="number" min="0" step="any" inputmode="decimal"><span class="badge field-source" data-js="box-source" data-for="5" hidden></span></label>
         </div>
       </fieldset>
     </template>
@@ -104,6 +109,7 @@
           <p class="numeric" data-js="vehicle-usage"></p>
           <progress data-js="vehicle-bar" max="100" value="0" aria-label="부피 기준 적재율"></progress>
           <p><small data-js="vehicle-basis"></small></p>
+          <p class="field-error" data-js="vehicle-warning" role="alert" hidden></p>
         </div>
       </article>
     </template>

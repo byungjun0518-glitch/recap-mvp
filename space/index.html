@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/features.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/pages/space.css">
   <script src="../assets/js/config.js" defer></script>
@@ -52,6 +53,7 @@
         <button class="button" type="submit">공간 검색</button>
       </form>
       <p class="move-hint">용량을 모르세요? <a class="text-link" href="../move/">Move로 계산 →</a></p>
+      <p><small data-js="pallet-basis"></small></p>
       <div class="field-error" data-js="space-error" role="alert" hidden></div>
       <div class="chip-row" role="group" aria-label="공간 설비 필터">
         <button class="chip" type="button" data-js="filter-chip" data-filter="지게차" aria-pressed="false"><img class="icon" src="../assets/icons/forklift.svg" width="24" height="24" alt=""> 지게차</button>
@@ -66,7 +68,11 @@
       <div>
         <p data-js="space-count" aria-live="polite">시연용 예시 공간</p>
         <div class="listing-list" data-js="space-results"></div>
-        <p class="empty-state" data-js="space-empty" hidden>조건에 맞는 예시 공간이 없습니다. 날짜·기간, 지역·용량 또는 설비 조건을 완화해 보세요. 실제 재고를 조회한 결과가 아닙니다.</p>
+        <div class="empty-state" data-js="space-empty" hidden>
+          <p>조건에 맞는 예시 공간이 없습니다. 날짜·기간, 지역·용량 또는 설비 조건을 완화해 보세요. 실제 재고를 조회한 결과가 아닙니다.</p>
+          <a class="button button--outline" data-js="form-link" data-form="FORM_USER_URL" target="_blank" rel="noopener noreferrer">이 지역 공간이 생기면 알림 받기</a>
+          <p data-js="form-pending" hidden><small>알림 신청 폼 링크 준비 중입니다.</small></p>
+        </div>
       </div>
       <aside class="map-panel" aria-label="예시 공간 위치">
         <p><b>공간 위치 개요</b> · 가격 핀 = 기간 총액(예시) · 개략 위치</p>
@@ -97,6 +103,8 @@
         <h2 data-js="detail-name"></h2>
         <p data-js="detail-spec"></p>
         <dl class="summary-table"><dt>가용 기간 (예시)</dt><dd data-js="detail-period"></dd><dt>필요 기간</dt><dd data-js="detail-days"></dd><dt>운영 조건</dt><dd data-js="detail-features"></dd><dt>기간 총액 (예시)</dt><dd data-js="detail-total"></dd></dl>
+        <h3>보관 조건(예시)</h3>
+        <dl class="summary-table"><dt>화물보험 여부</dt><dd data-js="detail-insurance"></dd><dt>책임 한도</dt><dd>금액 미정 · 계약 전 서면 확정</dd><dt>입출고 사진 기록</dt><dd>입고·출고 때 사진과 수량 확인</dd><dt>취소 기한</dt><dd>입고 3일 전까지</dd></dl>
         <p>요청 후 공급자 확인이 필요합니다. 예약·결제·외부 전송은 실행되지 않습니다.</p>
         <button class="button" type="button" data-js="detail-review">예약 요청 내용 검토</button>
         <p class="inline-status" data-js="book-status" aria-live="polite"></p>

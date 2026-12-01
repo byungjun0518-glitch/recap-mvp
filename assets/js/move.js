@@ -13,6 +13,18 @@
     ? stored.map((box) => box.map((value) => value ?? NaN))
     : DEFAULTS.map((box) => [...box]);
   let calculation = null;
+  // 칸별 값의 출처: { ai: true, confidence } = AI 추정, { ai: false } = 사용자 확인, null = 표시 없음
+  const storedSources = load('boxSources');
+  let sources = boxes.map((box, row) => storedSources?.[row] ?? box.map(() => null));
+  const persist = () => { save('boxes', boxes); save('boxSources', sources); };
+  const hasAI = () => sources.some((row) => row.some((source) => source?.ai));
+  const showSource = (badge, source) => {
+    badge.hidden = !source;
+    if (!source) return;
+    badge.dataset.source = source.ai ? 'ai' : 'user';
+    badge.textContent = !source.ai ? '사용자 확인'
+      : `AI 추정 · 신뢰도 ${Number.isFinite(source.confidence) ? `${Math.round(source.confidence * 100)}%` : '미기록'}`;
+  };
 
   const status = (text) => set(document, 'move-status', text);
   const setStep = (current) => qa('move-step').forEach((item) => {
@@ -30,6 +42,7 @@
         input.dataset.row = row;
         input.setAttribute('aria-label', `품목 ${row + 1} ${LABELS[column]}`);
       });
+      qa('box-source', card).forEach((badge) => showSource(badge, sources[row][Number(badge.dataset.for)]));
       const remove = q('box-remove', card);
       remove.dataset.row = row;
       remove.setAttribute('aria-label', `${box[0]} 품목 삭제`);
@@ -49,7 +62,7 @@
   }
 
   function changed() {
-    save('boxes', boxes);
+    persist();
     clearResult('값이 수정되었습니다. 다시 계산해 주세요.');
   }
 
@@ -60,22 +73,30 @@
       const deck = vehicle.length * vehicle.width * vehicle.height;
       return { ...vehicle, deck, usable: deck * efficiency };
     });
-    const firstFit = options.findIndex((vehicle) => vehicle.usable >= calculation.cbm);
-    const shown = firstFit < 0 ? options.slice(-2) : options.slice(firstFit, firstFit + 2);
+    // 부피와 무게를 모두 만족하는 가장 작은 차를 추천합니다. 부피만 맞는 작은 차는 경고와 함께 보여 줍니다.
+    const volumeFit = options.findIndex((vehicle) => vehicle.usable >= calculation.cbm);
+    const bothFit = options.findIndex((vehicle) => vehicle.usable >= calculation.cbm && vehicle.maxKg >= calculation.kg);
+    const shown = volumeFit < 0 ? options.slice(-2)
+      : options.slice(volumeFit, Math.max(bothFit, volumeFit + 1) + 1);
+    const best = bothFit < 0 ? null : options[bothFit];
     q('vehicle-empty').hidden = true;
-    q('vehicle-list').replaceChildren(...shown.map((vehicle, index) => {
+    q('vehicle-list').replaceChildren(...shown.map((vehicle) => {
       const card = clone('tpl-vehicle-card');
       const fits = vehicle.usable >= calculation.cbm;
+      const overweight = calculation.kg > vehicle.maxKg;
       const ratio = Math.round(calculation.cbm / vehicle.usable * 100);
-      card.dataset.recommended = String(fits && index === 0);
-      q('vehicle-badge', card).hidden = !(fits && index === 0);
+      card.dataset.recommended = String(vehicle === best);
+      q('vehicle-badge', card).hidden = vehicle !== best;
       q('vehicle-image', card).src = `../assets/img/${vehicle.image}`;
       q('vehicle-image', card).alt = `${vehicle.name} 탑차 예시 이미지`;
       set(card, 'vehicle-name', vehicle.name);
-      set(card, 'vehicle-fit', fits ? '부피 기준 후보' : '입력 부피 초과');
+      set(card, 'vehicle-fit', !fits ? '입력 부피 초과' : overweight ? '부피는 맞지만 무게 초과' : '부피·무게 기준 후보');
       set(card, 'vehicle-usage', `${calculation.cbm.toFixed(2)} / ${vehicle.usable.toFixed(2)} CBM · ${ratio}%`);
       q('vehicle-bar', card).value = Math.min(ratio, 100);
-      set(card, 'vehicle-basis', `적재함 ${vehicle.deck.toFixed(2)} CBM × 적재효율 ${Math.round(efficiency * 100)}% · ${vehicle.source} · 무게 한도 미확정`);
+      set(card, 'vehicle-basis', `${vehicle.name} 탑 적재함 ${vehicle.deck.toFixed(2)} CBM × 적재효율 ${Math.round(efficiency * 100)}% · ${vehicle.source} · 최대적재량 ${fmt(vehicle.maxKg)} kg(가정)`);
+      const warning = q('vehicle-warning', card);
+      warning.hidden = !overweight;
+      warning.textContent = overweight ? `무게 경고: ${fmt(calculation.kg)} kg이 최대적재량 ${fmt(vehicle.maxKg)} kg(가정)을 넘습니다.` : '';
       return card;
     }));
   }
@@ -114,7 +135,7 @@
     error.hidden = true;
     set(document, 'total-cbm', cbm.toFixed(2));
     set(document, 'total-kg', fmt(kg));
-    set(document, 'load-summary', `${boxes.length}종 · ${fmt(count)}개 · 사용자 입력 시연값`);
+    set(document, 'load-summary', `${boxes.length}종 · ${fmt(count)}개 · ${hasAI() ? 'AI 추정값 포함 · 확인 필요' : '사용자 입력 시연값'}`);
     renderVehicles();
     setStep(2);
     save('move', calculation);
@@ -127,18 +148,26 @@
     boxes[Number(input.dataset.row)][column] = column === 0 ? input.value : (input.value === '' ? NaN : Number(input.value));
     input.removeAttribute('aria-invalid');
     input.removeAttribute('aria-describedby');
+    const row = Number(input.dataset.row);
+    if (sources[row][column]) {
+      sources[row][column] = { ai: false };
+      const badge = qa('box-source', input.closest('fieldset')).find((el) => Number(el.dataset.for) === column);
+      if (badge) showSource(badge, sources[row][column]);
+    }
     changed();
   });
   q('load-rows').addEventListener('click', (event) => {
     const button = closest(event.target, 'box-remove');
     if (!button) return;
     boxes.splice(Number(button.dataset.row), 1);
+    sources.splice(Number(button.dataset.row), 1);
     renderRows();
     q('calc-error').hidden = true;
     changed();
   });
   q('add-box').addEventListener('click', () => {
     boxes.push(['새 품목', 40, 30, 30, 1, 5]);
+    sources.push(Array(6).fill(null));
     renderRows();
     changed();
     qa('box-field', q('load-rows').lastElementChild)[0].focus();
@@ -157,6 +186,28 @@
   q('to-dispatch').addEventListener('click', () => {
     calculation ? save('dispatchRU', calculation) : drop('dispatchRU');
     location.href = '../dispatch/';
+  });
+
+  // '사진으로 시작': 에이전트가 남긴 가장 최근 실행의 상자 규격을 불러옵니다. 사이트는 사진을 받지 않습니다.
+  const BOX_KEYS = ['name', 'length_cm', 'width_cm', 'height_cm', 'qty', 'kg_each'];
+  q('photo-start').addEventListener('click', async () => {
+    q('photo-empty').hidden = true;
+    let run;
+    try {
+      const response = await fetch('../assets/agent-results.json', { cache: 'no-store' });
+      const data = response.ok ? await response.json() : null;
+      run = data?.recent?.find((item) => Array.isArray(item?.boxes) && item.boxes.length);
+    } catch { run = null; }
+    if (!run) { q('photo-empty').hidden = false; set(document, 'photo-status', ''); return; }
+    boxes = run.boxes.map((box, index) => BOX_KEYS.map((key, column) => (column === 0
+      ? String(box[key] || `상자 ${index + 1}`)
+      : (typeof box[key] === 'number' && Number.isFinite(box[key]) ? box[key] : NaN))));
+    sources = run.boxes.map((box) => BOX_KEYS.map((key) => (box[key] === undefined || box[key] === null || box[key] === ''
+      ? null : { ai: true, confidence: box.confidence })));
+    renderRows();
+    q('calc-error').hidden = true;
+    changed();
+    set(document, 'photo-status', `${run.run_at ?? '최근'} 에이전트 실행 결과를 채웠습니다. 값을 확인·수정한 뒤 계산해 주세요.`);
   });
 
   renderRows();

@@ -55,6 +55,11 @@
 | Space | `tpl-space-card` | 카드 템플릿 | `card-image`, `card-name`, `card-spec`, `card-period`, `card-features`, `card-total`, `card-basis`, `card-open` |
 | Space | `tpl-feature-tag`, `tpl-map-pin` | 태그·핀 템플릿 | 핀: 바깥 요소 `map-pin`, 안에 `pin-price` |
 | Space | `tpl-space-detail` | 상세 템플릿 | `detail-name`, `detail-spec`, `detail-period`, `detail-days`, `detail-features`, `detail-total`, `detail-review`, `book-status` |
+| Space | `pallet-basis` | 팔레트 환산 산식 문구 | |
+| Space | `detail-insurance` | 상세의 화물보험 줄 | `tpl-space-detail` 안 |
+| Move | `photo-start`, `photo-status`, `photo-empty` | 에이전트 결과 불러오기 | |
+| Move | `box-source` (`data-for` 0~5) | AI 추정/사용자 확인 배지 | `tpl-box-card` 안. `data-source="ai/user"`로 스타일 |
+| Move | `vehicle-warning` | 무게 초과 경고 | `tpl-vehicle-card` 안 |
 | Space | `confirm-dialog` | 요청 확인 `<dialog>` | `dialog-space`, `dialog-terms` |
 | Move | `move-step` | 3단계 표시 | `data-step` |
 | Move | `add-box`, `load-rows`, `calc-error`, `calculate-load` | 입력·계산 | |
@@ -88,4 +93,14 @@
 { "run_count": 0, "mean_cbm_error_pct": null,
   "recent": [ { "run_at": "2026-12-02 14:00", "box_count": 0, "cbm": 0.0, "vehicle": "", "status": "" } ] }
 ```
+`recent`는 최신 실행이 앞입니다. Move의 '사진으로 시작'은 `recent` 항목의 선택 필드 `boxes`를 읽습니다.
+
+```json
+"boxes": [ { "name": "", "length_cm": 0, "width_cm": 0, "height_cm": 0, "qty": 0, "kg_each": null, "confidence": 0.0 } ]
+```
+`confidence`는 0~1, 모르는 값은 `null`(화면에서 빈 칸)입니다.
+
+## `assets/data/units.json`
+`pallet_cbm`(1.452, 가정)은 사이트와 `agent/`가 함께 씁니다. 팔레트 수 = CBM ÷ `pallet_cbm` 올림.
+
 위 `recent` 항목은 형식 설명용입니다. `run_count`가 0이면 화면은 "실행 기록 준비 중"입니다.

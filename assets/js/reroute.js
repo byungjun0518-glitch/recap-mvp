@@ -12,7 +12,7 @@
       q('candidate-image', card).src = `../assets/img/${space.image}`;
       q('candidate-image', card).alt = `${space.name} 예시 이미지`;
       set(card, 'candidate-name', space.name);
-      set(card, 'candidate-meta', `${space.region} · 예시 용량 ${space.cbm} CBM · 시연용 예시 · 거리·도착 시간·운임은 확인 전`);
+      set(card, 'candidate-meta', `${space.region} · 최대 ${space.pallets} 팔레트 · 예시 용량 ${space.cbm ?? '—'} CBM · 시연용 예시 · 거리·도착 시간·운임은 확인 전`);
       const button = q('candidate-select', card);
       button.dataset.candidate = space.id;
       button.setAttribute('aria-pressed', String(selected === space.id));
@@ -58,5 +58,5 @@
   q('reroute-final').addEventListener('click', (event) => {
     if (closest(event.target, 'finalize')) set(document, 'reroute-result', '최종 검토 완료 (시연) · 실제 목적지 변경·예약·운송사 요청·기사 메시지 발송 없음');
   });
-  render();
+  window.ReCap.units.then(render, render);
 })();
