@@ -18,8 +18,9 @@
 | `truck-1t.png` | Move 1톤 차량 카드 |
 | `truck-2_5t.png` | Move 2.5톤 차량 카드 |
 | `truck-5t.png` | Move 5톤 차량 카드 |
+| `map-reroute.svg` | 목적지 변경 경로 개략도(직접 제작, 실제 도로 경로 아님) |
 
-`contact-sheet.png`는 생성된 사진·차량 이미지 미리보기입니다. SVG 워드마크·아이콘·지도 및 상자 일러스트는 직접 제작한 벡터 자산입니다.
+SVG 워드마크·아이콘·지도 및 상자 일러스트는 직접 제작한 벡터 자산입니다.
 
 ## Map data and projection
 
