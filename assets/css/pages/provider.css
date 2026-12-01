@@ -18,10 +18,10 @@
 .page-provider .work-bar .button{min-height:40px;border-color:rgb(255 255 255 / 45%);background:transparent;color:#fff}
 .page-provider .work-bar .button:hover{background:rgb(255 255 255 / 10%)}
 .page-provider [data-js="provider-save-status"]{min-height:1.5rem;margin-bottom:0;color:#D8E7DE;font-size:var(--rc-text-xs)}
-.page-provider .banner{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:2rem;padding-block:clamp(1.5rem,3vw,2.75rem)}
+.page-provider .banner{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:2rem;padding-block:clamp(1.5rem,3vw,2.75rem)}
 .page-provider .banner h1{max-width:22rem;margin-bottom:.65rem;color:var(--rc-color-brand-950);font-size:clamp(2.2rem,4vw,3.4rem)}
 .page-provider .banner p{color:var(--rc-color-text-muted)}
-.page-provider .banner>img{width:100%;max-height:220px;aspect-ratio:3.2;border-radius:var(--rc-radius-lg);object-fit:cover;box-shadow:var(--rc-shadow-card)}
+.page-provider .banner>img{width:100%;aspect-ratio:2.2;border-radius:var(--rc-radius-lg);object-fit:cover;box-shadow:var(--rc-shadow-card)}
 .page-provider .provider-layout{grid-template-columns:minmax(0,1fr) minmax(250px,.36fr);gap:1.25rem}
 .page-provider .provider-layout>div>.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
 .page-provider .provider-layout .stepper li{min-width:0;padding-inline:.45rem;text-align:center;font-size:.76rem}

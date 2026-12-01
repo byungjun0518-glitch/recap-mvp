@@ -45,6 +45,7 @@
 @media(max-width:900px){.page-move .move-layout{grid-template-columns:1fr}.page-move .metric{font-size:clamp(3rem,6.5vw,3.5rem)}}
 @media(max-width:767px){
  .page-move .context-head{margin-bottom:1rem}.page-move .context-head::after{right:-5rem;top:-2rem;width:12rem;height:12rem}
+ .page-move .context-head>.container>img{display:none}
  .page-move .context-head h1{font-size:1.75rem}.page-move .stepper{gap:.35rem}.page-move .stepper li{flex:1;padding:.45rem .25rem;text-align:center;font-size:.73rem}
  .page-move .move-layout{gap:.25rem}.page-move .move-layout>.panel{padding:1rem}.page-move .move-layout .panel-heading{align-items:flex-start}
  .page-move .move-layout .panel-heading .button{min-height:42px;padding-inline:.7rem;font-size:var(--rc-text-sm)}

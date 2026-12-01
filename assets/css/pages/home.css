@@ -24,8 +24,7 @@
 .page-home .task-card > img:first-child { width: calc(100% + 2rem); max-width: none; aspect-ratio: 1.55; margin: -1rem -1rem .25rem; object-fit: cover; }
 .page-home .task-card h3, .page-home .task-card p { margin: 0; }
 .page-home .task-card p { color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); }
-.page-home .task-card .button { margin-top: auto; border-color: var(--rc-color-brand-700); background: transparent; color: var(--rc-color-brand-700); }
-.page-home .task-card .button:hover { background: var(--rc-color-brand-050); }
+.page-home .task-card .button { margin-top: auto; }
 .page-home .flow-strip { margin-top: var(--rc-space-4); padding: 1.1rem 1.5rem; border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-lg); background: var(--rc-color-brand-100); }
 .page-home .flow-strip ol { margin: 0; font-weight: 700; }
 .page-home .flow-strip li { display: inline-flex; align-items: center; gap: .4rem; }
