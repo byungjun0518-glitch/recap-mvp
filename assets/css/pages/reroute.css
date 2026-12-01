@@ -1,6 +1,72 @@
-.candidate-list { display: grid; gap: var(--rc-space-3); }
-.candidate-card { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--rc-space-3); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); padding: var(--rc-space-3); }
-.candidate-card:has([aria-pressed="true"]) { border: 2px solid var(--rc-color-brand-950); }
-.candidate-card [aria-pressed="true"] { background: var(--rc-color-border); }
-.approval-item { border-bottom: 1px solid var(--rc-color-border); padding-bottom: var(--rc-space-3); }
-.final-review { background: var(--rc-color-surface-subtle); padding: var(--rc-space-3); border-radius: var(--rc-radius-md); }
+.page-reroute .demo-ribbon { background: #513516; }
+.page-reroute .context-head { border-bottom: 5px solid var(--rc-move-fill); }
+.page-reroute .context-head h1 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+.page-reroute .context-head .badge { background: rgb(242 163 58 / 18%); border-color: rgb(242 163 58 / 48%); color: #FFD79E; }
+.page-reroute .narrow { max-width: 58rem; }
+.page-reroute .narrow > .panel { padding: clamp(1rem, 2.5vw, 1.75rem); }
+.page-reroute .summary-table { max-width: 42rem; margin-bottom: 1rem; }
+.page-reroute .map-stage { max-width: 400px; }
+.page-reroute .candidate-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.page-reroute .candidate-card { min-width: 0; overflow: hidden; border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); background: #fff; }
+.page-reroute .candidate-card img { display: block; width: 100%; aspect-ratio: 1.5; object-fit: cover; }
+.page-reroute .candidate-card > div { padding: .9rem; }
+.page-reroute .candidate-card h3 { margin-bottom: .35rem; }
+.page-reroute .candidate-card p { color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); }
+.page-reroute .candidate-card [aria-pressed="true"] { border-color: var(--rc-move-fill); background: var(--rc-move-fill); color: var(--rc-color-brand-950); }
+.page-reroute .candidate-card .button { width: 100%; }
+.page-reroute .candidate-card .button:not(.button--outline), .page-reroute .narrow > .panel .button:not(.button--outline) { border-color: var(--rc-move-fill); background: var(--rc-move-fill); color: var(--rc-color-brand-950); }
+.page-reroute .approval-item { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .75rem; padding: .9rem 0; border-bottom: 1px solid var(--rc-color-border); }
+.page-reroute .approval-item > p { margin: 0; }
+.page-reroute .approval-item .actions { justify-content: flex-end; }
+.page-reroute .approval-item .button { min-height: 42px; padding-inline: .8rem; }
+.page-reroute .approval-item [data-js="approval-pill"] { margin-left: .35rem; }
+.page-reroute [data-state="대기"] { background: var(--rc-color-warning-bg); border-color: #F1D2AA; color: var(--rc-color-warning); }
+.page-reroute [data-state="승인"] { background: var(--rc-color-success-bg); border-color: #B9D9C3; color: var(--rc-color-success); }
+.page-reroute [data-state="거절"] { background: var(--rc-color-danger-bg); border-color: #EEC2BE; color: var(--rc-color-danger); }
+.page-reroute .final-review { margin-top: 1rem; padding: 1rem; border: 1px solid #E5C38E; border-left: 4px solid var(--rc-move-fill); border-radius: var(--rc-radius-md); background: #FFF8ED; }
+.page-reroute .final-review [data-js="finalize"] { margin-top: .75rem; }
+.page-reroute .final-review [data-js="finalize"]:disabled { background: #E9E5DE; border-color: #D6D0C7; color: #69645B; }
+.page-reroute .field textarea { resize: vertical; }
+.page-reroute .narrow > .panel > p small { color: var(--rc-color-text-muted); }
+@media (max-width: 767px) {
+  .page-reroute .context-head h1 { font-size: 1.75rem; }
+  .page-reroute .candidate-list { grid-template-columns: 1fr; }
+  .page-reroute .candidate-card { display: grid; grid-template-columns: 112px minmax(0,1fr); align-items: stretch; }
+  .page-reroute .candidate-card img { height: 100%; min-height: 150px; aspect-ratio: auto; }
+  .page-reroute .candidate-card > div { padding: .75rem; }
+  .page-reroute .approval-item { grid-template-columns: 1fr; }
+  .page-reroute .approval-item .actions { justify-content: flex-start; }
+  .page-reroute .approval-item .button { flex: 1; }
+  .page-reroute .summary-table { grid-template-columns: 7rem minmax(0,1fr); }
+}
+
+/* Round 2a refinements */
+.page-reroute .context-head h1{font-size:clamp(1.8rem,3.5vw,2.8rem)}
+.page-reroute .context-head .badge{background:rgb(242 163 58 / 18%);border-color:rgb(242 163 58 / 48%);color:#FFD79E}
+.page-reroute .narrow{max-width:58rem}.page-reroute .narrow>.panel{padding:clamp(1rem,2.5vw,1.75rem)}
+.page-reroute .summary-table{max-width:42rem;margin-bottom:1rem}.page-reroute .map-stage{max-width:400px}
+.page-reroute .candidate-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.page-reroute .candidate-card{min-width:0;overflow:hidden;border-radius:var(--rc-radius-md);background:#fff}
+.page-reroute .candidate-card img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover}
+.page-reroute .candidate-card>div{padding:.9rem}.page-reroute .candidate-card h3{margin-bottom:.35rem}
+.page-reroute .candidate-card p{color:var(--rc-color-text-muted);font-size:var(--rc-text-sm)}
+.page-reroute .candidate-card [aria-pressed="true"]{border-color:var(--rc-move-fill);background:var(--rc-move-fill);color:var(--rc-color-brand-950)}
+.page-reroute .candidate-card .button{width:100%}
+.page-reroute .candidate-card .button:not(.button--outline),.page-reroute .narrow>.panel .button:not(.button--outline){border-color:var(--rc-move-fill);background:var(--rc-move-fill);color:var(--rc-color-brand-950)}
+.page-reroute .approval-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.75rem;padding:.9rem 0;border-bottom:1px solid var(--rc-color-border)}
+.page-reroute .approval-item>p{margin:0}.page-reroute .approval-item .actions{justify-content:flex-end}.page-reroute .approval-item .button{min-height:42px;padding-inline:.8rem}
+.page-reroute .approval-item [data-js="approval-pill"]{margin-left:.35rem}
+.page-reroute [data-state="대기"]{background:var(--rc-color-warning-bg);border-color:#F1D2AA;color:var(--rc-color-warning)}
+.page-reroute [data-state="승인"]{background:var(--rc-color-success-bg);border-color:#B9D9C3;color:var(--rc-color-success)}
+.page-reroute [data-state="거절"]{background:var(--rc-color-danger-bg);border-color:#EEC2BE;color:var(--rc-color-danger)}
+.page-reroute .final-review{margin-top:1rem;padding:1rem;border:1px solid #E5C38E;border-left:4px solid var(--rc-move-fill);border-radius:var(--rc-radius-md);background:#FFF8ED}
+.page-reroute .final-review [data-js="finalize"]{margin-top:.75rem}
+.page-reroute .final-review [data-js="finalize"]:disabled{background:#E9E5DE;border-color:#D6D0C7;color:#69645B}
+.page-reroute .field textarea{resize:vertical}.page-reroute .narrow>.panel>p small{color:var(--rc-color-text-muted)}
+@media(max-width:767px){
+ .page-reroute .context-head h1{font-size:1.75rem}.page-reroute .candidate-list{grid-template-columns:1fr}
+ .page-reroute .candidate-card{display:grid;grid-template-columns:112px minmax(0,1fr)}
+ .page-reroute .candidate-card img{height:100%;min-height:150px;aspect-ratio:auto}.page-reroute .candidate-card>div{padding:.75rem}
+ .page-reroute .approval-item{grid-template-columns:1fr}.page-reroute .approval-item .actions{justify-content:flex-start}
+ .page-reroute .approval-item .button{flex:1}.page-reroute .summary-table{grid-template-columns:7rem minmax(0,1fr)}
+}

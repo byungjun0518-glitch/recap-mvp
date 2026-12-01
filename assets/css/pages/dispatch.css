@@ -1,2 +1,17 @@
 /* 배차 요청: 공용 컴포넌트만 사용. 화면 전용 디자인은 여기에 추가합니다. */
 .page-dispatch [data-js="dispatch-summary"] { background: var(--rc-color-surface-subtle); }
+
+/* Round 2a visual layer */
+.page-dispatch .demo-ribbon{background:#513516}
+.page-dispatch .context-head{border-bottom:5px solid var(--rc-move-fill)}
+.page-dispatch .context-head h1{max-width:46rem;font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.page-dispatch .context-head .badge{background:rgb(242 163 58 / 18%);border-color:rgb(242 163 58 / 48%);color:#FFD79E}
+.page-dispatch .narrow{max-width:52rem}.page-dispatch .narrow>.panel{padding:clamp(1.1rem,3vw,2rem)}
+.page-dispatch .form-grid{gap:1rem}.page-dispatch .form-grid .field label{font-size:var(--rc-text-sm)}
+.page-dispatch .form-grid .button{min-height:54px;border-color:var(--rc-move-fill);background:var(--rc-move-fill);color:var(--rc-color-brand-950);font-size:1.05rem}
+.page-dispatch [data-js="dispatch-summary"]{border-top:4px solid var(--rc-move-fill);background:#fff}
+.page-dispatch [data-js="dispatch-summary"] h2{font-size:var(--rc-heading-md)}
+.page-dispatch [data-js="dispatch-summary"] .summary-table{margin-block:1rem}
+.page-dispatch [data-js="dispatch-summary"] .summary-table dt,.page-dispatch [data-js="dispatch-summary"] .summary-table dd{padding-block:.5rem;border-bottom:1px solid var(--rc-color-border)}
+.page-dispatch [data-js="dispatch-summary"] .summary-table dd{overflow-wrap:anywhere}
+@media(max-width:767px){.page-dispatch .context-head h1{font-size:1.8rem}.page-dispatch .narrow>.panel{padding:1rem}.page-dispatch .form-grid{gap:.85rem}.page-dispatch .form-grid .full-width{grid-column:1}}
