@@ -10,6 +10,10 @@
   <meta property="og:description" content="전송되지 않는 배차 요청서 초안을 만드는 ReCap 시연 화면입니다.">
   <title>ReCap 배차 요청서 초안</title>
   <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/pages/dispatch.css">
@@ -44,8 +48,8 @@
     </section>
     <div class="container narrow">
       <form class="panel form-grid" data-js="dispatch-form">
-        <div class="field"><label for="dispatch-origin">출발 지역</label><input id="dispatch-origin" data-js="dispatch-origin" placeholder="예: 서울 성수" required></div>
-        <div class="field"><label for="dispatch-destination">도착 지역</label><input id="dispatch-destination" data-js="dispatch-destination" placeholder="예: 강원 인제" required></div>
+        <div class="field"><label for="dispatch-origin">출발 지역</label><input id="dispatch-origin" data-js="dispatch-origin" placeholder="예: 서울 성동" required></div>
+        <div class="field"><label for="dispatch-destination">도착 지역</label><input id="dispatch-destination" data-js="dispatch-destination" placeholder="예: 강원 춘천" required></div>
         <div class="field"><label for="dispatch-date">희망 일시</label><input id="dispatch-date" data-js="dispatch-date" type="datetime-local"></div>
         <div class="field"><label for="dispatch-cargo">짐 종류</label><select id="dispatch-cargo" data-js="dispatch-cargo"><option>박스·행사 물품</option><option>의류·원단</option><option>장비·기계</option><option>기타</option></select></div>
         <div class="field"><label for="dispatch-size">대략 규모</label><select id="dispatch-size" data-js="dispatch-size"><option>모름</option><option>소량</option><option>중간</option><option>대량</option></select></div>
@@ -55,16 +59,16 @@
       <section class="panel" data-js="dispatch-summary" tabindex="-1" hidden>
         <h2>요청서 초안 · 미전송</h2>
         <dl class="summary-table"><dt>출발 → 도착</dt><dd data-js="sum-route"></dd><dt>희망 일시</dt><dd data-js="sum-date"></dd><dt>짐 종류·규모</dt><dd data-js="sum-cargo"></dd><dt>추가 조건</dt><dd data-js="sum-note"></dd><dt>Move 계산값 (RU)</dt><dd data-js="sum-ru"></dd><dt>운임·전송</dt><dd>미확정 · 실제 운송사 전송 없음</dd></dl>
-        <p>요청 초안은 이 화면에서만 확인할 수 있습니다. 운임 견적·배차 요청은 생성되지 않습니다.</p>
+        
       </section>
     </div>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
-      <p>남는 역량, 새로운 가치.<br>이 웹사이트는 제품 흐름 검토를 위한 시연이며 실제 서비스가 아닙니다.</p>
+      <p>남는 역량, 새로운 가치.</p>
       <nav aria-label="바닥글 메뉴"><a href="../space/">공간 찾기</a><a href="../move/">Move 계산</a><a href="../provider/">공간 등록</a></nav>
-      <small>© ReCap · 시연 전용 · 예약·결제·외부 발송 없음</small>
+      <small>© ReCap</small>
     </div>
   </footer>
 </body>

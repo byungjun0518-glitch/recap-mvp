@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const { q, qa, set, save, load } = window.ReCap;
+  const { q, qa, set, save, load, fmt, providerExample } = window.ReCap;
   const FIELDS = ['provider-region', 'provider-industrial', 'provider-area', 'provider-pallet', 'provider-availability'];
   const form = q('provider-form');
   const steps = qa('wizard-step');
@@ -15,6 +15,11 @@
     set(document, 'preview-availability', q('provider-availability').value || '미입력');
     set(document, 'preview-industrial', q('provider-industrial').value);
     set(document, 'preview-features', features().join(' · ') || '미입력');
+    const pallets = Number(q('provider-pallet').value);
+    const { ratePerPalletDay: rate, activeDaysPerMonth: days } = providerExample;
+    const ready = pallets > 0;
+    set(document, 'preview-income', ready ? `₩${fmt(rate * pallets * days)}` : '팔레트 칸을 입력하면 계산합니다');
+    set(document, 'preview-formula', `₩${fmt(rate)}(예시 단가, 팔레트·일) × ${ready ? `${fmt(pallets)}팔레트` : '팔레트 수'} × ${days}일(가동일 가정)`);
   }
 
   function show(step, focus = true) {

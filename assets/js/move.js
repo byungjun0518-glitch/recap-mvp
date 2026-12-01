@@ -80,13 +80,31 @@
     }));
   }
 
+  // 잘못된 칸을 표시하고 오류 문구와 연결합니다.
+  function markInvalid() {
+    const bad = qa('box-field', q('load-rows')).filter((input) => {
+      const column = Number(input.dataset.field);
+      if (column === 0) return false;
+      const value = boxes[Number(input.dataset.row)][column];
+      const invalid = !Number.isFinite(value) || (column === 5 ? value < 0 : value <= 0);
+      if (invalid) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', q('calc-error').id);
+      } else input.removeAttribute('aria-describedby');
+      return invalid;
+    });
+    return bad;
+  }
+
   function calculate() {
-    const invalid = boxes.some((box) => [1, 2, 3, 4].some((i) => !Number.isFinite(box[i]) || box[i] <= 0)
-      || !Number.isFinite(box[5]) || box[5] < 0);
+    const bad = markInvalid();
     const error = q('calc-error');
-    if (!boxes.length || invalid) {
+    if (!boxes.length || bad.length) {
+      clearResult('입력값을 확인한 뒤 다시 계산해 주세요.');
       error.hidden = false;
-      error.textContent = '가로·세로·높이·수량은 0보다 큰 숫자, 무게는 0 이상의 숫자로 입력해 주세요. 품목을 하나 이상 입력해야 합니다.';
+      error.textContent = !boxes.length ? '품목을 하나 이상 입력해 주세요.'
+        : `표시한 칸 ${bad.length}곳을 확인해 주세요. 가로·세로·높이·수량은 0보다 큰 숫자, 무게는 0 이상의 숫자여야 합니다.`;
+      bad[0]?.focus();
       return;
     }
     const cbm = boxes.reduce((sum, box) => sum + box[1] * box[2] * box[3] * box[4] / 1_000_000, 0);
@@ -107,6 +125,8 @@
     if (!input) return;
     const column = Number(input.dataset.field);
     boxes[Number(input.dataset.row)][column] = column === 0 ? input.value : (input.value === '' ? NaN : Number(input.value));
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
     changed();
   });
   q('load-rows').addEventListener('click', (event) => {
@@ -114,6 +134,7 @@
     if (!button) return;
     boxes.splice(Number(button.dataset.row), 1);
     renderRows();
+    q('calc-error').hidden = true;
     changed();
   });
   q('add-box').addEventListener('click', () => {

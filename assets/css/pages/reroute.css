@@ -4,3 +4,6 @@
 .candidate-card [aria-pressed="true"] { background: var(--rc-color-border); }
 .approval-item { border-bottom: 1px solid var(--rc-color-border); padding-bottom: var(--rc-space-3); }
 .final-review { background: var(--rc-color-surface-subtle); padding: var(--rc-space-3); border-radius: var(--rc-radius-md); }
+.demo-control { border: 2px dashed var(--rc-color-border-strong); background: var(--rc-color-surface-subtle); border-radius: var(--rc-radius-lg); padding: var(--rc-space-4); }
+.demo-control h2 { font-size: var(--rc-text-lg); }
+.map-label { position: absolute; transform: translate(-50%, 8px); font-size: var(--rc-text-sm); font-weight: 700; white-space: nowrap; }

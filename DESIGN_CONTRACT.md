@@ -12,11 +12,12 @@
 ## 수정 범위
 **고쳐도 되는 것:** HTML 구조·class, CSS(`assets/css/`), `assets/img/`, `assets/icons/`, `assets/brand/`
 
-**고치면 안 되는 것:** `data-js` 속성, `assets/js/`, `assets/data/`, `agent/`, 폼 링크 상수(`assets/js/config.js`)
+**고치면 안 되는 것:** `data-js` 속성, `assets/js/`, `assets/data/`, `agent/`, `assets/agent-results.json`, 폼 링크 상수(`assets/js/config.js`)
 
 ## 깨지면 안 되는 약속
 - JS는 요소를 `data-js`로 찾습니다. HTML을 옮기거나 감싸도 되지만 속성은 그대로 두고, 아래 표의 "안에 있어야 함" 관계를 유지합니다.
-- 함께 보존: `data-field`, `data-step`, `data-filter`, `<input>/<select>/<option>`의 `value`, `type`, `name="provider-type"`, `max`, `required`, `min`, 대화상자의 `<form method="dialog">`와 버튼 `value="cancel|confirm"`, 처음의 `hidden`·`disabled`.
+- 웹폰트 `<link>` 4줄(Pretendard·Inter)을 유지합니다. 그 밖의 외부 자원은 추가하지 않습니다.
+- 함께 보존: `data-form`, `data-response`, `data-value`, `target`, `rel`, `id="calc-error"`, `data-field`, `data-step`, `data-filter`, `<input>/<select>/<option>`의 `value`, `type`, `name="provider-type"`, `max`, `required`, `min`, 대화상자의 `<form method="dialog">`와 버튼 `value="cancel|confirm"`, 처음의 `hidden`·`disabled`.
 - JS가 값(글자)을 채우는 요소 안에는 다른 요소를 넣지 않습니다. 글자가 덮어써집니다.
 - `<template>`은 JS가 복제합니다. 안의 디자인은 바꿔도 되며, **바깥 요소는 하나**여야 합니다.
 - CSS에서 `[hidden] { display: none !important; }`를 지우지 않습니다.
@@ -33,6 +34,9 @@
 | `aria-current`, `data-state="done/current/todo"` | `move-step`, `wizard-indicator` |
 | `data-recommended="true/false"` | 차종 카드 |
 | `data-state="대기/승인/거절"` | 승인 상태 줄 |
+| `aria-invalid="true"` | Move의 잘못 입력한 칸 |
+| `aria-disabled="true"` | 주소가 없는 `form-link` |
+| `data-side` | `map-pin` 이름표 방향 (`top`, `top-left`, `top-right`, `bottom-left`, `bottom-right`) |
 | `hidden`, `disabled` | 오류·결과 영역, `finalize` 등 |
 | `style.left/top` | `map-pin` |
 
@@ -40,6 +44,9 @@
 | 페이지 | data-js | 역할 | 안에 있어야 함 / 비고 |
 |---|---|---|---|
 | 공통 | `menu-toggle`, `primary-nav` | 모바일 메뉴 | |
+| 홈 | `agent-empty`, `agent-body`, `agent-count`, `agent-error`, `agent-recent` | 에이전트 실행 기록 | |
+| 홈 | `tpl-agent-run` | 실행 1건 템플릿 | `run-date`, `run-boxes`, `run-cbm`, `run-vehicle`, `run-status` |
+| 홈 | `form-link`, `form-pending` | 사전신청 링크 | `data-form` |
 | Space | `space-search` | 검색 폼 | |
 | Space | `space-region`, `space-from`, `space-to`, `space-cbm` | 검색 조건 | |
 | Space | `space-passed`, `space-error`, `space-count`, `space-empty` | 전달 안내·오류·결과 수·0건 | |
@@ -61,16 +68,24 @@
 | 배차 | `dispatch-summary` | 초안 영역 (`tabindex="-1"`) | `sum-route`, `sum-date`, `sum-cargo`, `sum-note`, `sum-ru` |
 | Reroute | `reroute-candidates`, `approval-statuses`, `reroute-final` | 자리 | |
 | Reroute | `tpl-candidate-card` | 후보 템플릿 | `candidate-image`, `candidate-name`, `candidate-meta`, `candidate-select` |
-| Reroute | `tpl-approval` | 상태 줄 템플릿 | `approval-name`, `approval-pill`, `approval-note`, `approval-approve`, `approval-decline` |
+| Reroute | `tpl-approval` | 상태 줄 템플릿 | `approval-name`, `approval-pill`, `approval-note` |
+| Reroute | `demo-control`, `demo-response` | 시연 컨트롤 패널과 버튼 | `data-response`, `data-value`. 사용자 버튼과 구분되게 디자인 |
 | Reroute | `tpl-final-pending` | 미완료 템플릿 | `final-state`, `final-parties` |
 | Reroute | `tpl-final-ready` | 양측 승인 템플릿 | `final-space`, `user-confirm`, `finalize`, `reroute-result` |
 | 공급자 | `provider-form`, `wizard-step`, `wizard-indicator` | 5단계 | `data-step`, 단계에 `tabindex="-1"` |
 | 공급자 | `wizard-prev`, `wizard-next` | 이동 | `wizard-next`는 `type="submit"` |
 | 공급자 | `provider-save`, `provider-save-status` | 임시 저장(세션) | |
 | 공급자 | `provider-type`, `provider-region`, `provider-industrial`, `provider-area`, `provider-pallet`, `provider-availability`, `provider-feature` | 입력 | |
-| 공급자 | `preview-type`, `preview-location`, `preview-pallet`, `preview-availability`, `preview-industrial`, `preview-features` | 미리보기 | |
+| 공급자 | `preview-type`, `preview-location`, `preview-pallet`, `preview-availability`, `preview-industrial`, `preview-features`, `preview-income`, `preview-formula` | 미리보기·예상 수익 | |
 
 ## 이미지·아이콘 파일 (현재는 회색 자리표시)
-- `assets/img/`: 비주얼가이드 v2 3절의 파일명·크기. `space-04~06`은 아직 화면에서 쓰지 않습니다. 3.5톤 카드는 `truck-5t.png`를 함께 씁니다. 교체하면 `CREDITS.md`를 갱신합니다.
+- `assets/img/`: 비주얼가이드 v2 3절의 파일명·크기. `space-06`은 아직 화면에서 쓰지 않습니다. `map-reroute.svg`(500×316)는 경도 126.8~128.4 · 위도 38.2~37.4 좌표계이며 도시 이름은 HTML(`.map-label`)로 얹습니다. 3.5톤 카드는 `truck-5t.png`를 함께 씁니다. 교체하면 `CREDITS.md`를 갱신합니다.
 - `assets/icons/`: `forklift`, `dock`, `clock`, `thermometer`, `cctv`, `shield`, `box`, `truck`, `warehouse`, `equipment`, `production-line`, `camera`, `pin`, `calendar` (`.svg`)
 - `assets/brand/`: `wordmark-green.svg`, `wordmark-move.svg`, `wordmark-white.svg`, `favicon.svg` (임시)
+
+## `assets/agent-results.json` 형식 (에이전트가 씀)
+```json
+{ "run_count": 0, "mean_cbm_error_pct": null,
+  "recent": [ { "run_at": "2026-12-02 14:00", "box_count": 0, "cbm": 0.0, "vehicle": "", "status": "" } ] }
+```
+위 `recent` 항목은 형식 설명용입니다. `run_count`가 0이면 화면은 "실행 기록 준비 중"입니다.

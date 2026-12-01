@@ -79,3 +79,7 @@ input:not([type="checkbox"]):not([type="radio"]), select, textarea { width: 100%
   .container { width: calc(100% - 2rem); }
   .form-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+a.button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.field-error, .inline-status { overflow-wrap: anywhere; }
+input[aria-invalid="true"] { border: 2px solid var(--rc-color-danger) !important; background: var(--rc-color-danger-bg); }

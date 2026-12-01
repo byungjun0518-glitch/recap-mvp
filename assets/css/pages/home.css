@@ -8,3 +8,5 @@
 @media (max-width: 767px) {
   .hero, .task-grid, .how-grid, .provider-band { grid-template-columns: minmax(0, 1fr); }
 }
+.agent-list { display: grid; gap: var(--rc-space-2); padding: 0; list-style: none; }
+.agent-run { display: flex; flex-wrap: wrap; gap: var(--rc-space-3); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); padding: var(--rc-space-3); }

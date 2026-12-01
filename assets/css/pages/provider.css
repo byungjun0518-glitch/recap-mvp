@@ -10,3 +10,5 @@
 @media (max-width: 767px) {
   .banner, .provider-layout, .resource-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.income { background: var(--rc-color-brand-100); border-radius: var(--rc-radius-md); padding: var(--rc-space-4); margin-bottom: var(--rc-space-4); }
+.income-total { font-size: var(--rc-heading-lg); }

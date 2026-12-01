@@ -1,10 +1,15 @@
-// 전부 가상 예시 데이터. 가용성, 가격, 위치를 실제 공급 정보로 해석하지 않습니다.
-// map: map-korea-simple.svg 위의 위치(%). 경도 125.8~129.8, 위도 38.7~34.0 기준.
+// 전부 가상 예시 데이터. 가용성, 가격, 위치를 실제 공급 정보로 해석하지 않습니다. 이름은 유형+지역 가명입니다.
+// map: map-korea-simple.svg 위의 위치(%). 경도 125.8~129.8, 위도 38.7~34.0 기준. side: 핀 이름표 방향(겹침 방지).
+// reroute: 인제→서울 동선 위 대체 후보.
 window.ReCap.spaces = [
-  { id: 'a', name: '정읍 원단 공장 여유 창고', region: '정읍', area: 120, pallets: 24, cbm: 95, rate: 2200, features: ['지게차', '도크', 'CCTV', '24시간 출입'], from: '2026-11-01', to: '2027-06-30', image: 'space-01.webp', map: { x: 26.5, y: 66.6 } },
-  { id: 'b', name: '성수 도심 보관 공간', region: '서울', area: 38, pallets: 8, cbm: 28, rate: 6500, features: ['CCTV', '화물보험', '24시간 출입'], from: '2026-11-01', to: '2027-12-31', image: 'space-02.webp', map: { x: 31.3, y: 24.7 } },
-  { id: 'c', name: '인제 물류 거점 예시 공간', region: '인제', area: 74, pallets: 25, cbm: 62, rate: 2600, features: ['지게차', '도크', '온습도 관리'], from: '2026-11-01', to: '2027-02-28', image: 'space-03.webp', map: { x: 59.3, y: 13.4 } }
+  { id: 'a', name: '전북 제조 공장 여유 공간 A', region: '전북', area: 120, pallets: 24, cbm: 95, rate: 2200, features: ['지게차', '도크', 'CCTV', '24시간 출입'], from: '2026-11-01', to: '2027-06-30', image: 'space-01.webp', map: { x: 26.5, y: 66.6, side: 'top' } },
+  { id: 'b', name: '서울 도심 소형 보관실 B', region: '서울', area: 38, pallets: 8, cbm: 28, rate: 6500, features: ['CCTV', '화물보험', '24시간 출입'], from: '2026-11-01', to: '2027-12-31', image: 'space-02.webp', map: { x: 31.3, y: 24.7, side: 'bottom-left' } },
+  { id: 'c', name: '경기 가평 평치 창고 C', region: '경기', area: 74, pallets: 25, cbm: 62, rate: 2600, features: ['지게차', '도크', '온습도 관리'], from: '2026-11-01', to: '2027-02-28', image: 'space-03.webp', map: { x: 42.8, y: 18.5, side: 'top-left' }, reroute: true },
+  { id: 'd', name: '경기 남양주 랙 창고 D', region: '경기', area: 60, pallets: 18, cbm: 46, rate: 3100, features: ['지게차', 'CCTV', '화물보험'], from: '2026-11-01', to: '2027-03-31', image: 'space-04.webp', map: { x: 35.5, y: 22.6, side: 'bottom-right' }, reroute: true },
+  { id: 'e', name: '강원 춘천 창고 여유 구역 E', region: '강원', area: 90, pallets: 20, cbm: 70, rate: 2400, features: ['도크', 'CCTV'], from: '2026-11-01', to: '2027-04-30', image: 'space-05.webp', map: { x: 48.3, y: 17.4, side: 'top-right' }, reroute: true }
 ];
+// 공급자 예상 수익 산식의 예시 값(시연 가정). 시장 요율이 아닙니다.
+window.ReCap.providerExample = { ratePerPalletDay: 2000, activeDaysPerMonth: 20 };
 window.ReCap.vehicles = [
   { name: '1톤', length: 2.83, width: 1.67, height: 1.81, source: '제원 참고 예시', image: 'truck-1t.png' },
   { name: '2.5톤', length: 4.3, width: 1.9, height: 1.9, source: '시연 가정', image: 'truck-2_5t.png' },

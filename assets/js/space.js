@@ -74,6 +74,7 @@
       const pin = clone('tpl-map-pin');
       pin.style.left = `${space.map.x}%`;
       pin.style.top = `${space.map.y}%`;
+      pin.dataset.side = space.map.side;
       pin.dataset.space = space.id;
       pin.setAttribute('aria-label', `${space.name} 상세 보기`);
       set(pin, 'pin-price', `₩${fmt(quote(space).total)}`);

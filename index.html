@@ -10,11 +10,16 @@
   <meta property="og:description" content="기업의 남는 공간과 필요한 물류 흐름을 연결하는 ReCap의 시연 웹사이트입니다.">
   <title>ReCap — Reimagine Capacity</title>
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages/home.css">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/agent.js" defer></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -36,9 +41,9 @@
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">남는 역량,<br>새로운 가치.</h1>
-        <p><strong>기업의 남는 공간과 필요한 물류 흐름을 연결합니다.</strong></p>
-        <p>짐의 부피를 확인하고, 필요한 차량과 보관 공간을 한 번에 비교해 보세요. 각 단계는 따로 시작하고, 다음 연결은 원할 때만 선택할 수 있습니다.</p>
+        <h1 id="hero-title">기업의 남는 공간과 물류를 한 번에 연결합니다.</h1>
+        <p><strong>남는 역량, 새로운 가치.</strong></p>
+        <p>행사·팝업·의류 재고의 단기 보관과 회수 운송부터 시작합니다.</p>
         <div class="actions"><a class="button" href="space/">공간 찾기</a><a class="button button--outline" href="move/">짐 크기 계산하기</a></div>
       </div>
       <div class="hero-media"><img src="assets/img/hero-warehouse.webp" width="2400" height="1200" alt="물류창고와 탑차 예시 이미지"></div>
@@ -82,7 +87,7 @@
       <a class="button" href="provider/">공간 등록 미리보기 →</a>
     </section>
 
-    <section class="trust-strip" aria-label="시연 안내"><ul class="container"><li>초기 제품 데모</li><li>실제 연동 없음</li><li>확정은 사람이 직접</li><li>개인정보를 수집하지 않음</li></ul></section>
+    <section class="trust-strip" aria-label="서비스 원칙"><ul class="container"><li>계산 근거 공개</li><li>공급자 승인 후 확정</li><li>입출고 사진 기록</li><li><span class="badge">시연용 예시 데이터</span></li></ul></section>
 
     <section class="section container" aria-labelledby="story-title">
       <span class="eyebrow">ONE CONNECTED PROBLEM</span>
@@ -100,12 +105,37 @@
     <section class="section container" aria-labelledby="how-title">
       <span class="eyebrow">HOW THE DEMO WORKS</span>
       <h2 id="how-title">계산하고, 비교하고, 직접 확인합니다.</h2>
-      <p>모든 추정값은 바꿀 수 있으며, 시연 상태가 실제 요청으로 전송되지 않습니다.</p>
+      <p>모든 추정값은 직접 바꿀 수 있습니다.</p>
       <div class="how-grid">
         <article><h3>01 정보 입력</h3><p>짐 규격 또는 공간 조건을 직접 입력합니다. 사진 인식은 연결되어 있지 않습니다.</p></article>
         <article><h3>02 후보 비교</h3><p>용량·조건·예시 금액을 함께 확인하고 값의 출처를 구분합니다.</p></article>
-        <article><h3>03 요청 검토</h3><p>예약·운송 변경·등록은 담당자별 확인 단계를 거치는 시연으로만 표현합니다.</p></article>
+        <article><h3>03 요청 검토</h3><p>예약·운송 변경·등록은 담당자별 확인 단계를 거칩니다.</p></article>
       </div>
+    </section>
+
+    <section class="section container" aria-labelledby="agent-title">
+      <span class="eyebrow">LOAD AGENT</span>
+      <h2 id="agent-title">에이전트 실행 기록</h2>
+      <p>짐 사진을 분석해 부피와 차종을 계산하는 명령줄 에이전트의 실행 결과입니다.</p>
+      <p class="empty-state" data-js="agent-empty">실행 기록 준비 중</p>
+      <div data-js="agent-body" hidden>
+        <dl class="summary-table"><dt>실행 수</dt><dd class="numeric" data-js="agent-count"></dd><dt>평균 CBM 오차</dt><dd class="numeric" data-js="agent-error"></dd></dl>
+        <h3>최근 결과</h3>
+        <ul class="agent-list" data-js="agent-recent"></ul>
+      </div>
+      <template data-js="tpl-agent-run">
+        <li class="agent-run"><b data-js="run-date"></b><span class="numeric" data-js="run-boxes"></span><span class="numeric" data-js="run-cbm"></span><span data-js="run-vehicle"></span><span class="badge" data-js="run-status"></span></li>
+      </template>
+    </section>
+
+    <section class="section container" aria-labelledby="signup-title">
+      <h2 id="signup-title">사전신청</h2>
+      <p>신청은 외부 구글폼에서 새 창으로 받습니다. 이 사이트에는 개인정보를 입력하지 않습니다.</p>
+      <div class="actions">
+        <a class="button" data-js="form-link" data-form="FORM_USER_URL" target="_blank" rel="noopener noreferrer">이용자 사전신청</a>
+        <a class="button button--outline" data-js="form-link" data-form="FORM_SUPPLIER_URL" target="_blank" rel="noopener noreferrer">유휴 자원 공급자 사전신청</a>
+      </div>
+      <p data-js="form-pending" hidden><small>신청 폼 링크 준비 중입니다.</small></p>
     </section>
 
     <section class="section container" aria-labelledby="area-title">
@@ -117,9 +147,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="./"><img src="assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
-      <p>남는 역량, 새로운 가치.<br>이 웹사이트는 제품 흐름 검토를 위한 시연이며 실제 서비스가 아닙니다.</p>
+      <p>남는 역량, 새로운 가치.</p>
       <nav aria-label="바닥글 메뉴"><a href="space/">공간 찾기</a><a href="move/">Move 계산</a><a href="provider/">공간 등록</a></nav>
-      <small>© ReCap · 시연 전용 · 예약·결제·외부 발송 없음</small>
+      <small>© ReCap</small>
     </div>
   </footer>
 </body>
