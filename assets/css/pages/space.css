@@ -28,7 +28,7 @@
 .page-space .search-bar{grid-template-columns:1.05fr 1fr 1fr 1.15fr auto;gap:.75rem;padding:1rem;box-shadow:var(--rc-shadow-card)}
 .page-space .search-bar .field label{display:flex;align-items:center;gap:.35rem;font-size:.78rem}
 .page-space .search-bar .icon{width:19px;height:19px}
-.page-space .search-bar .button{white-space:nowrap}
+.page-space .search-bar .button{min-width:11.5rem;white-space:nowrap}
 .page-space .move-hint{margin:.6rem 0 .75rem;color:var(--rc-color-text-muted);font-size:var(--rc-text-sm)}
 .page-space .move-hint .text-link{min-height:32px}
 .page-space .chip-row{gap:.5rem;padding-block:.4rem 1.5rem}
@@ -38,7 +38,7 @@
 .page-space .space-layout{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:clamp(1rem,2.5vw,2rem)}
 .page-space .space-layout>div>p:first-child{margin:0 0 .75rem;color:var(--rc-color-text-muted);font-size:var(--rc-text-sm);font-weight:700}
 .page-space .listing-list{gap:1rem}
-.page-space .listing-card{grid-template-columns:minmax(130px,.8fr) minmax(0,1.2fr);gap:0;overflow:hidden;padding:0;box-shadow:var(--rc-shadow-card)}
+.page-space .listing-card{grid-template-columns:minmax(130px,1fr) minmax(0,1fr);gap:0;overflow:hidden;padding:0;box-shadow:var(--rc-shadow-card)}
 .page-space .listing-card>img{width:100%;height:100%;min-height:250px;object-fit:cover}
 .page-space .listing-card>div{min-width:0;padding:1rem}
 .page-space .listing-card h3{margin:.6rem 0 .35rem;color:var(--rc-color-brand-950)}
@@ -48,7 +48,7 @@
 .page-space .listing-card .button{min-height:42px}
 .page-space .map-panel{position:sticky;top:1rem;min-width:0;padding:1rem;border:1px solid var(--rc-color-border);border-radius:var(--rc-radius-lg);background:#fff;box-shadow:var(--rc-shadow-card)}
 .page-space .map-panel>p{margin:0 0 .8rem;color:var(--rc-color-text-muted);font-size:var(--rc-text-xs)}
-.page-space .map-stage{max-width:420px;border-radius:var(--rc-radius-md)}
+.page-space .map-stage{max-width:none;border-radius:var(--rc-radius-md)}
 .page-space .map-pin{min-height:30px;padding:.27rem .5rem}
 .page-space [data-js="space-detail"]{margin-top:var(--rc-space-6)}
 .page-space [data-js="space-detail"] .summary-table{max-width:50rem;margin-block:1rem}

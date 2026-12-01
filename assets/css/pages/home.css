@@ -10,21 +10,22 @@
 }
 
 /* Round 2a visual layer */
-.page-home .hero { grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); gap: clamp(2rem,5vw,5rem); padding-block: clamp(2.25rem,5vw,4.5rem); }
+.page-home .hero { grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); gap: clamp(2rem,4vw,4rem); padding-block: clamp(2.25rem,5vw,4.5rem); }
 .page-home .hero-copy { max-width: 36rem; }
-.page-home .hero-copy h1 { color: var(--rc-color-brand-950); }
+.page-home .hero-copy h1 { max-width: 12ch; color: var(--rc-color-brand-950); font-size: clamp(2.65rem,4.8vw,4rem); line-height: 1.08; }
 .page-home .hero-copy > p { max-width: 34rem; color: var(--rc-color-text-muted); }
 .page-home .hero-copy > p strong { color: var(--rc-color-text); font-size: 1.12rem; }
 .page-home .hero-copy .actions { margin-top: var(--rc-space-6); }
 .page-home .hero-media { overflow: hidden; border-radius: var(--rc-radius-xl); background: #E7EEEA; box-shadow: var(--rc-shadow-float); }
-.page-home .hero-media img { display: block; width: 100%; aspect-ratio: 1.55; object-fit: cover; }
+.page-home .hero-media img { display: block; width: 100%; aspect-ratio: 1.4; object-fit: cover; }
 .page-home .section > h2 { margin-bottom: var(--rc-space-6); }
 .page-home .task-grid { gap: var(--rc-space-4); }
 .page-home .task-card { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: .65rem; overflow: hidden; padding: var(--rc-space-4); background: #fff; box-shadow: var(--rc-shadow-card); }
 .page-home .task-card > img:first-child { width: calc(100% + 2rem); max-width: none; aspect-ratio: 1.55; margin: -1rem -1rem .25rem; object-fit: cover; }
 .page-home .task-card h3, .page-home .task-card p { margin: 0; }
 .page-home .task-card p { color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); }
-.page-home .task-card .button { margin-top: auto; }
+.page-home .task-card .button { margin-top: auto; border-color: var(--rc-color-brand-700); background: transparent; color: var(--rc-color-brand-700); }
+.page-home .task-card .button:hover { background: var(--rc-color-brand-050); }
 .page-home .flow-strip { margin-top: var(--rc-space-4); padding: 1.1rem 1.5rem; border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-lg); background: var(--rc-color-brand-100); }
 .page-home .flow-strip ol { margin: 0; font-weight: 700; }
 .page-home .flow-strip li { display: inline-flex; align-items: center; gap: .4rem; }

@@ -14,7 +14,9 @@
 .page-reroute .narrow { max-width: 58rem; }
 .page-reroute .narrow > .panel { padding: clamp(1rem, 2.5vw, 1.75rem); }
 .page-reroute .summary-table { max-width: 42rem; margin-bottom: 1rem; }
-.page-reroute .map-stage { max-width: 400px; }
+.page-reroute .map-stage { max-width: 560px; }
+.page-reroute .map-stage--route { width: 100%; }
+.page-reroute .map-stage--route > .map-label { position: absolute; z-index: 2; display: inline-block; transform: translate(-50%, .55rem); padding: .16rem .45rem; border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-pill); background: #fff; color: var(--rc-color-brand-950); font-size: clamp(.62rem, 2vw, .78rem); line-height: 1.35; white-space: nowrap; box-shadow: 0 2px 7px rgb(26 43 37 / 12%); }
 .page-reroute .candidate-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
 .page-reroute .candidate-card { min-width: 0; overflow: hidden; border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); background: #fff; }
 .page-reroute .candidate-card img { display: block; width: 100%; aspect-ratio: 1.5; object-fit: cover; }
