@@ -3,3 +3,6 @@
 __pycache__/
 .DS_Store
 agent/runs/*/photos/
+# 에이전트 데모 실행 결과와 원본 사진(송장·주소·얼굴이 찍힌 사진은 커밋 금지, 올릴 사진은 병준이 확인 후 직접 추가)
+agent/runs/*-demo/
+/photos/

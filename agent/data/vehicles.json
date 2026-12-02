@@ -1,0 +1,38 @@
+{
+  "_note": "1톤 탑 2.83×1.67×1.81m 는 제원 참고, 나머지와 최대적재량은 가정값입니다. assets/js/data.js 의 차종과 같은 값(agent/tests 가 대조).",
+  "efficiency": 0.7,
+  "vehicles": [
+    {
+      "name": "1톤",
+      "length_m": 2.83,
+      "width_m": 1.67,
+      "height_m": 1.81,
+      "max_kg": 1000,
+      "source": "제원"
+    },
+    {
+      "name": "2.5톤",
+      "length_m": 4.3,
+      "width_m": 1.9,
+      "height_m": 1.9,
+      "max_kg": 2500,
+      "source": "가정"
+    },
+    {
+      "name": "3.5톤",
+      "length_m": 4.6,
+      "width_m": 2.0,
+      "height_m": 2.0,
+      "max_kg": 3500,
+      "source": "가정"
+    },
+    {
+      "name": "5톤",
+      "length_m": 6.2,
+      "width_m": 2.35,
+      "height_m": 2.3,
+      "max_kg": 5000,
+      "source": "가정"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "_note": "--demo 전용 예시 응답(시연용 예시). 실제 사진 분석 결과가 아닙니다. 04 문서 검산 예(3.87 CBM)와 같은 값입니다.",
+  "reference_object": "A4",
+  "items": [
+    {"name": "의류 박스(대)", "w_cm": 60, "d_cm": 40, "h_cm": 40, "qty": 24, "confidence": 0.82},
+    {"name": "소품 박스(중)", "w_cm": 45, "d_cm": 35, "h_cm": 30, "qty": 18, "confidence": 0.78},
+    {"name": "행거 박스(장)", "w_cm": 120, "d_cm": 50, "h_cm": 30, "qty": 4, "confidence": 0.7}
+  ],
+  "hidden_or_uncertain": "뒤쪽 일부 상자가 가려져 있어 보이는 것만 셌습니다.",
+  "overall_confidence": 0.76
+}
