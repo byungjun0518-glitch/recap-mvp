@@ -1,0 +1,79 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "reference_object": "none",
+    "items": [
+      {
+        "name": "대형 음료 골판지 상자",
+        "w_cm": 50,
+        "d_cm": 35,
+        "h_cm": 32,
+        "qty": 4,
+        "confidence": 0.55
+      },
+      {
+        "name": "오른쪽 흰색 소형 상자",
+        "w_cm": 22,
+        "d_cm": 16,
+        "h_cm": 13,
+        "qty": 1,
+        "confidence": 0.35
+      },
+      {
+        "name": "오른쪽 배경 갈색 상자",
+        "w_cm": 40,
+        "d_cm": 30,
+        "h_cm": 35,
+        "qty": 1,
+        "confidence": 0.25
+      }
+    ],
+    "hidden_or_uncertain": "대형 상자는 앞쪽 2개와 그 뒤로 일부 드러난 2개를 집계했다. 뒤쪽 상자는 가려져 규격이 같은지 불확실하다. 확인 가능한 A4 기준물이 없어 모든 치수는 대략적인 추정이다. 오른쪽 소형 상자와 배경 상자는 일부만 보인다. 왼쪽 서류·바인더와 사무용 가구는 집계에서 제외했으며, 보이지 않는 상자는 추가하지 않았다.",
+    "overall_confidence": 0.42
+  },
+  "attempts": [
+    {
+      "task_id": "KKxm4TrVMPqgkVsCnmu8nE",
+      "status": "stopped",
+      "credit_usage": 4,
+      "texts": [
+        "{\n  \"reference_object\": \"none\",\n  \"items\": [\n    {\n      \"name\": \"대형 음료 골판지 상자\",\n      \"w_cm\": 50,\n      \"d_cm\": 35,\n      \"h_cm\": 32,\n      \"qty\": 4,\n      \"confidence\": 0.55\n    },\n    {\n      \"name\": \"오른쪽 흰색 소형 상자\",\n      \"w_cm\": 22,\n      \"d_cm\": 16,\n      \"h_cm\": 13,\n      \"qty\": 1,\n      \"confidence\": 0.35\n    },\n    {\n      \"name\": \"오른쪽 배경 갈색 상자\",\n      \"w_cm\": 40,\n      \"d_cm\": 30,\n      \"h_cm\": 35,\n      \"qty\": 1,\n      \"confidence\": 0.25\n    }\n  ],\n  \"hidden_or_uncertain\": \"대형 상자는 앞쪽 2개와 그 뒤로 일부 드러난 2개를 집계했다. 뒤쪽 상자는 가려져 규격이 같은지 불확실하다. 확인 가능한 A4 기준물이 없어 모든 치수는 대략적인 추정이다. 오른쪽 소형 상자와 배경 상자는 일부만 보인다. 왼쪽 서류·바인더와 사무용 가구는 집계에서 제외했으며, 보이지 않는 상자는 추가하지 않았다.\",\n  \"overall_confidence\": 0.42\n}"
+      ],
+      "parsed": {
+        "reference_object": "none",
+        "items": [
+          {
+            "name": "대형 음료 골판지 상자",
+            "w_cm": 50,
+            "d_cm": 35,
+            "h_cm": 32,
+            "qty": 4,
+            "confidence": 0.55
+          },
+          {
+            "name": "오른쪽 흰색 소형 상자",
+            "w_cm": 22,
+            "d_cm": 16,
+            "h_cm": 13,
+            "qty": 1,
+            "confidence": 0.35
+          },
+          {
+            "name": "오른쪽 배경 갈색 상자",
+            "w_cm": 40,
+            "d_cm": 30,
+            "h_cm": 35,
+            "qty": 1,
+            "confidence": 0.25
+          }
+        ],
+        "hidden_or_uncertain": "대형 상자는 앞쪽 2개와 그 뒤로 일부 드러난 2개를 집계했다. 뒤쪽 상자는 가려져 규격이 같은지 불확실하다. 확인 가능한 A4 기준물이 없어 모든 치수는 대략적인 추정이다. 오른쪽 소형 상자와 배경 상자는 일부만 보인다. 왼쪽 서류·바인더와 사무용 가구는 집계에서 제외했으며, 보이지 않는 상자는 추가하지 않았다.",
+        "overall_confidence": 0.42
+      },
+      "error": null
+    }
+  ],
+  "credits": 4,
+  "seconds": 53.7,
+  "error": null
+}

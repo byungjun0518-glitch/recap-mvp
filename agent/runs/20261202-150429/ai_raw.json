@@ -1,0 +1,63 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "reference_object": "A4",
+    "items": [
+      {
+        "name": "비닐 포장 생수 묶음",
+        "w_cm": 33,
+        "d_cm": 27,
+        "h_cm": 23,
+        "qty": 7,
+        "confidence": 0.55
+      },
+      {
+        "name": "뒤쪽 종이상자",
+        "w_cm": 35,
+        "d_cm": 28,
+        "h_cm": 30,
+        "qty": 2,
+        "confidence": 0.4
+      }
+    ],
+    "hidden_or_uncertain": "흰 종이를 A4로 가정해 치수를 추정했다. 생수는 포장 단위가 구분되는 묶음만 집계했으며, 가려진 하단과 뒤쪽 묶음은 추가하지 않았다. 뒤쪽 종이상자는 비슷한 규격으로 묶었으나 높이가 다를 수 있다. 오른쪽 아래 일부만 보이는 종이상자와 왼쪽 바구니·비닐 짐은 전체 형태 및 수량 확인이 어려워 집계에서 제외했다.",
+    "overall_confidence": 0.48
+  },
+  "attempts": [
+    {
+      "task_id": "F2kbDEFJsVfmPvtksZ5FaD",
+      "status": "stopped",
+      "credit_usage": 5,
+      "texts": [
+        "{\n  \"reference_object\": \"A4\",\n  \"items\": [\n    {\n      \"name\": \"비닐 포장 생수 묶음\",\n      \"w_cm\": 33,\n      \"d_cm\": 27,\n      \"h_cm\": 23,\n      \"qty\": 7,\n      \"confidence\": 0.55\n    },\n    {\n      \"name\": \"뒤쪽 종이상자\",\n      \"w_cm\": 35,\n      \"d_cm\": 28,\n      \"h_cm\": 30,\n      \"qty\": 2,\n      \"confidence\": 0.4\n    }\n  ],\n  \"hidden_or_uncertain\": \"흰 종이를 A4로 가정해 치수를 추정했다. 생수는 포장 단위가 구분되는 묶음만 집계했으며, 가려진 하단과 뒤쪽 묶음은 추가하지 않았다. 뒤쪽 종이상자는 비슷한 규격으로 묶었으나 높이가 다를 수 있다. 오른쪽 아래 일부만 보이는 종이상자와 왼쪽 바구니·비닐 짐은 전체 형태 및 수량 확인이 어려워 집계에서 제외했다.\",\n  \"overall_confidence\": 0.48\n}"
+      ],
+      "parsed": {
+        "reference_object": "A4",
+        "items": [
+          {
+            "name": "비닐 포장 생수 묶음",
+            "w_cm": 33,
+            "d_cm": 27,
+            "h_cm": 23,
+            "qty": 7,
+            "confidence": 0.55
+          },
+          {
+            "name": "뒤쪽 종이상자",
+            "w_cm": 35,
+            "d_cm": 28,
+            "h_cm": 30,
+            "qty": 2,
+            "confidence": 0.4
+          }
+        ],
+        "hidden_or_uncertain": "흰 종이를 A4로 가정해 치수를 추정했다. 생수는 포장 단위가 구분되는 묶음만 집계했으며, 가려진 하단과 뒤쪽 묶음은 추가하지 않았다. 뒤쪽 종이상자는 비슷한 규격으로 묶었으나 높이가 다를 수 있다. 오른쪽 아래 일부만 보이는 종이상자와 왼쪽 바구니·비닐 짐은 전체 형태 및 수량 확인이 어려워 집계에서 제외했다.",
+        "overall_confidence": 0.48
+      },
+      "error": null
+    }
+  ],
+  "credits": 5,
+  "seconds": 102.7,
+  "error": null
+}

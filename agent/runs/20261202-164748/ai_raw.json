@@ -1,0 +1,48 @@
+{
+  "provider": "reuse",
+  "parsed": {
+    "reference_object": "none",
+    "items": [
+      {
+        "name": "소형 갈색 골판지 상자",
+        "w_cm": 30,
+        "d_cm": 25,
+        "h_cm": 28,
+        "qty": 1,
+        "confidence": 0.42
+      },
+      {
+        "name": "보라색·흰색 Pulio 상자",
+        "w_cm": 42,
+        "d_cm": 30,
+        "h_cm": 23,
+        "qty": 5,
+        "confidence": 0.48
+      },
+      {
+        "name": "주황색 테이프로 봉한 대형 골판지 상자",
+        "w_cm": 80,
+        "d_cm": 30,
+        "h_cm": 65,
+        "qty": 2,
+        "confidence": 0.32
+      },
+      {
+        "name": "LEADVAULT 대형 골판지 상자",
+        "w_cm": 80,
+        "d_cm": 30,
+        "h_cm": 65,
+        "qty": 1,
+        "confidence": 0.38
+      }
+    ],
+    "hidden_or_uncertain": "A4 또는 크기가 확인된 기준 물체가 없어 치수는 대략적인 추정이다. 주황색 테이프 상자는 다른 상자에 가려져 전체 윤곽과 높이가 불확실하며, LEADVAULT 상자는 하단 일부가 화면 밖에 있다. 보이지 않는 뒤쪽 상자는 추가하지 않았다. 배경의 의자·플라스틱 상자·청소 장비는 적재 대상 여부가 불명확하여 제외했다.",
+    "overall_confidence": 0.38
+  },
+  "attempts": [],
+  "credits": 0,
+  "seconds": 0,
+  "error": null,
+  "reused_from": "20261202-161117",
+  "original_provider": "manus"
+}

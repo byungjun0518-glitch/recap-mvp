@@ -25,7 +25,7 @@ POLL_S = 5
 SCHEMA = {
     "type": "object",
     "properties": {
-        "reference_object": {"type": "string"},
+        "reference_object": {"type": "string", "description": "A4, none, 기타 중 하나만"},
         "items": {"type": "array", "items": {
             "type": "object",
             "properties": {"name": {"type": "string"}, "w_cm": {"type": "number"}, "d_cm": {"type": "number"},
@@ -96,6 +96,9 @@ def _manus_attempt(photos, prompt, key, session, deadline, poll, sleep, now):
         mime, uri = _data_uri(p)
         parts.append({"type": "file", "filename": p.name, "mime_type": mime, "file_data": uri})
     body = {"message": {"content": parts}, "structured_output_schema": SCHEMA, "title": "ReCap load analysis"}
+    project_id = (os.environ.get("MANUS_PROJECT_ID") or "").strip()
+    if project_id:      # 있으면 해당 Manus 프로젝트에 작업을 넣는다(없으면 지금처럼)
+        body["project_id"] = project_id
     try:
         data, err = _ok_json(session.post(MANUS_BASE + "/v2/task.create", headers=headers, json=body, timeout=120))
     except Exception as e:  # 네트워크 오류
@@ -106,6 +109,7 @@ def _manus_attempt(photos, prompt, key, session, deadline, poll, sleep, now):
         return att
     att["task_id"] = data.get("task_id")
     # 5초 간격 폴링
+    seen_running = False
     while True:
         try:
             d, err = _ok_json(session.get(MANUS_BASE + "/v2/task.detail", headers=headers,
@@ -120,13 +124,16 @@ def _manus_attempt(photos, prompt, key, session, deadline, poll, sleep, now):
         att["status"] = task.get("status")
         if task.get("credit_usage") is not None:
             att["credit_usage"] = task["credit_usage"]
-        if att["status"] != "running":
+        if att["status"] == "running":
+            seen_running = True
+        # 생성 직후엔 waiting(대기열)일 수 있어 계속 기다린다. running 을 본 뒤의 waiting 은 에이전트가 응답을 마치고 멈춘 상태라 결과를 읽는다.
+        elif att["status"] != "waiting" or seen_running:
             break
         if now() >= deadline:
             att["error"] = "timeout"
             return att
         sleep(poll)
-    if att["status"] != "stopped":
+    if att["status"] not in ("stopped", "waiting"):
         att["error"] = "작업이 %s 상태로 끝남(사람 확인 필요)" % att["status"]
         return att
     # 결과 읽기: structured_output_result 우선, 없으면 가장 새 assistant_message
@@ -141,20 +148,24 @@ def _manus_attempt(photos, prompt, key, session, deadline, poll, sleep, now):
             att["error"] = "task.listMessages " + err
             return att
         events = m.get("messages") or []
+        structured, texted = None, None
         for ev in events:
-            if ev.get("type") == "structured_output_result":
+            if structured is None and ev.get("type") == "structured_output_result":
                 r = ev.get("structured_output_result") or {}
                 if r.get("success") and isinstance(r.get("value"), dict):
-                    att["parsed"] = r["value"]
-                    return att
-        for ev in events:
-            if ev.get("type") == "assistant_message":
+                    structured = r["value"]
+            if texted is None and ev.get("type") == "assistant_message":
                 text = (ev.get("assistant_message") or {}).get("content")
                 att["texts"].append(text if isinstance(text, str) else "")
-                att["parsed"] = extract_json(text)
-                if att["parsed"]:
-                    return att
-                break
+                texted = extract_json(text)
+        # 구조화 결과가 프롬프트의 'A4|none|기타' 문구를 그대로 돌려주는 일이 있어(실측 확인), 글 응답의 JSON이 유효하면 그쪽을 쓴다
+        if texted and str(texted.get("reference_object", "")).strip() in ("A4", "none", "기타") and (
+                not structured or str(structured.get("reference_object", "")).strip() not in ("A4", "none", "기타")):
+            att["parsed"] = texted
+        else:
+            att["parsed"] = structured or texted
+        if att["parsed"]:
+            return att
         if i < 2:
             sleep(2)
     att["error"] = "JSON 파싱 실패"

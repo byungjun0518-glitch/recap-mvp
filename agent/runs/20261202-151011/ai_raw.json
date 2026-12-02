@@ -1,0 +1,79 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "reference_object": "none",
+    "items": [
+      {
+        "name": "대형 갈색 골판지 상자",
+        "w_cm": 40,
+        "d_cm": 70,
+        "h_cm": 60,
+        "qty": 3,
+        "confidence": 0.4
+      },
+      {
+        "name": "보라색 Pulio 상자",
+        "w_cm": 50,
+        "d_cm": 35,
+        "h_cm": 15,
+        "qty": 3,
+        "confidence": 0.45
+      },
+      {
+        "name": "상단 소형 갈색 상자",
+        "w_cm": 30,
+        "d_cm": 25,
+        "h_cm": 25,
+        "qty": 1,
+        "confidence": 0.4
+      }
+    ],
+    "hidden_or_uncertain": "A4 등 치수 기준 물체가 없어 모든 치수는 대략적인 추정값이다. 아래 대형 상자 일부는 보라색 상자에 가려져 있다. 보라색 상자 오른쪽의 일부 면은 별도 상자인지 불명확하여 추가 집계하지 않았다. 보이지 않는 뒤쪽 상자와 배경 사무용 가구는 집계하지 않았다.",
+    "overall_confidence": 0.4
+  },
+  "attempts": [
+    {
+      "task_id": "KRYQxAJAzTGngywPft4Foj",
+      "status": "stopped",
+      "credit_usage": 5,
+      "texts": [
+        "{\n  \"reference_object\": \"none\",\n  \"items\": [\n    {\n      \"name\": \"대형 갈색 골판지 상자\",\n      \"w_cm\": 40,\n      \"d_cm\": 70,\n      \"h_cm\": 60,\n      \"qty\": 3,\n      \"confidence\": 0.4\n    },\n    {\n      \"name\": \"보라색 Pulio 상자\",\n      \"w_cm\": 50,\n      \"d_cm\": 35,\n      \"h_cm\": 15,\n      \"qty\": 3,\n      \"confidence\": 0.45\n    },\n    {\n      \"name\": \"상단 소형 갈색 상자\",\n      \"w_cm\": 30,\n      \"d_cm\": 25,\n      \"h_cm\": 25,\n      \"qty\": 1,\n      \"confidence\": 0.4\n    }\n  ],\n  \"hidden_or_uncertain\": \"A4 등 치수 기준 물체가 없어 모든 치수는 대략적인 추정값이다. 아래 대형 상자 일부는 보라색 상자에 가려져 있다. 보라색 상자 오른쪽의 일부 면은 별도 상자인지 불명확하여 추가 집계하지 않았다. 보이지 않는 뒤쪽 상자와 배경 사무용 가구는 집계하지 않았다.\",\n  \"overall_confidence\": 0.4\n}"
+      ],
+      "parsed": {
+        "reference_object": "none",
+        "items": [
+          {
+            "name": "대형 갈색 골판지 상자",
+            "w_cm": 40,
+            "d_cm": 70,
+            "h_cm": 60,
+            "qty": 3,
+            "confidence": 0.4
+          },
+          {
+            "name": "보라색 Pulio 상자",
+            "w_cm": 50,
+            "d_cm": 35,
+            "h_cm": 15,
+            "qty": 3,
+            "confidence": 0.45
+          },
+          {
+            "name": "상단 소형 갈색 상자",
+            "w_cm": 30,
+            "d_cm": 25,
+            "h_cm": 25,
+            "qty": 1,
+            "confidence": 0.4
+          }
+        ],
+        "hidden_or_uncertain": "A4 등 치수 기준 물체가 없어 모든 치수는 대략적인 추정값이다. 아래 대형 상자 일부는 보라색 상자에 가려져 있다. 보라색 상자 오른쪽의 일부 면은 별도 상자인지 불명확하여 추가 집계하지 않았다. 보이지 않는 뒤쪽 상자와 배경 사무용 가구는 집계하지 않았다.",
+        "overall_confidence": 0.4
+      },
+      "error": null
+    }
+  ],
+  "credits": 5,
+  "seconds": 36.0,
+  "error": null
+}

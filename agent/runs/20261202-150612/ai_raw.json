@@ -1,0 +1,95 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "reference_object": "A4",
+    "items": [
+      {
+        "name": "생수 비닐포장 묶음",
+        "w_cm": 26,
+        "d_cm": 33,
+        "h_cm": 23,
+        "qty": 16,
+        "confidence": 0.43
+      },
+      {
+        "name": "캔 음료 묶음",
+        "w_cm": 30,
+        "d_cm": 40,
+        "h_cm": 17,
+        "qty": 1,
+        "confidence": 0.35
+      },
+      {
+        "name": "갈색 골판지 상자",
+        "w_cm": 40,
+        "d_cm": 45,
+        "h_cm": 30,
+        "qty": 2,
+        "confidence": 0.28
+      },
+      {
+        "name": "검정 플라스틱 운반 상자",
+        "w_cm": 40,
+        "d_cm": 30,
+        "h_cm": 30,
+        "qty": 2,
+        "confidence": 0.3
+      }
+    ],
+    "hidden_or_uncertain": "중앙의 흰 종이를 A4로 가정해 치수를 추정했다. 생수 묶음은 포장이 겹치고 하단 경계가 가려져 개수와 동일 규격 여부가 불확실하다. 캔 음료는 개별 캔이 아닌 보이는 적재 묶음으로 집계했으며 포장 경계가 불명확하다. 오른쪽 골판지 상자와 왼쪽 플라스틱 상자는 화면 밖으로 일부 잘려 치수 추정의 신뢰도가 낮다. 완전히 가려진 뒤쪽 짐은 추가하지 않았다.",
+    "overall_confidence": 0.38
+  },
+  "attempts": [
+    {
+      "task_id": "HJSbYu7fNNvxf9YtptJrYZ",
+      "status": "stopped",
+      "credit_usage": 9,
+      "texts": [
+        "{\n  \"reference_object\": \"A4\",\n  \"items\": [\n    {\n      \"name\": \"생수 비닐포장 묶음\",\n      \"w_cm\": 26,\n      \"d_cm\": 33,\n      \"h_cm\": 23,\n      \"qty\": 16,\n      \"confidence\": 0.43\n    },\n    {\n      \"name\": \"캔 음료 묶음\",\n      \"w_cm\": 30,\n      \"d_cm\": 40,\n      \"h_cm\": 17,\n      \"qty\": 1,\n      \"confidence\": 0.35\n    },\n    {\n      \"name\": \"갈색 골판지 상자\",\n      \"w_cm\": 40,\n      \"d_cm\": 45,\n      \"h_cm\": 30,\n      \"qty\": 2,\n      \"confidence\": 0.28\n    },\n    {\n      \"name\": \"검정 플라스틱 운반 상자\",\n      \"w_cm\": 40,\n      \"d_cm\": 30,\n      \"h_cm\": 30,\n      \"qty\": 2,\n      \"confidence\": 0.3\n    }\n  ],\n  \"hidden_or_uncertain\": \"중앙의 흰 종이를 A4로 가정해 치수를 추정했다. 생수 묶음은 포장이 겹치고 하단 경계가 가려져 개수와 동일 규격 여부가 불확실하다. 캔 음료는 개별 캔이 아닌 보이는 적재 묶음으로 집계했으며 포장 경계가 불명확하다. 오른쪽 골판지 상자와 왼쪽 플라스틱 상자는 화면 밖으로 일부 잘려 치수 추정의 신뢰도가 낮다. 완전히 가려진 뒤쪽 짐은 추가하지 않았다.\",\n  \"overall_confidence\": 0.38\n}"
+      ],
+      "parsed": {
+        "reference_object": "A4",
+        "items": [
+          {
+            "name": "생수 비닐포장 묶음",
+            "w_cm": 26,
+            "d_cm": 33,
+            "h_cm": 23,
+            "qty": 16,
+            "confidence": 0.43
+          },
+          {
+            "name": "캔 음료 묶음",
+            "w_cm": 30,
+            "d_cm": 40,
+            "h_cm": 17,
+            "qty": 1,
+            "confidence": 0.35
+          },
+          {
+            "name": "갈색 골판지 상자",
+            "w_cm": 40,
+            "d_cm": 45,
+            "h_cm": 30,
+            "qty": 2,
+            "confidence": 0.28
+          },
+          {
+            "name": "검정 플라스틱 운반 상자",
+            "w_cm": 40,
+            "d_cm": 30,
+            "h_cm": 30,
+            "qty": 2,
+            "confidence": 0.3
+          }
+        ],
+        "hidden_or_uncertain": "중앙의 흰 종이를 A4로 가정해 치수를 추정했다. 생수 묶음은 포장이 겹치고 하단 경계가 가려져 개수와 동일 규격 여부가 불확실하다. 캔 음료는 개별 캔이 아닌 보이는 적재 묶음으로 집계했으며 포장 경계가 불명확하다. 오른쪽 골판지 상자와 왼쪽 플라스틱 상자는 화면 밖으로 일부 잘려 치수 추정의 신뢰도가 낮다. 완전히 가려진 뒤쪽 짐은 추가하지 않았다.",
+        "overall_confidence": 0.38
+      },
+      "error": null
+    }
+  ],
+  "credits": 9,
+  "seconds": 131.7,
+  "error": null
+}

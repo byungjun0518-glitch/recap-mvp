@@ -1,0 +1,111 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "reference_object": "none",
+    "items": [
+      {
+        "name": "동일 규격으로 보이는 생수 비닐 묶음",
+        "w_cm": 28,
+        "d_cm": 35,
+        "h_cm": 23,
+        "qty": 15,
+        "confidence": 0.4
+      },
+      {
+        "name": "캔 음료 비닐 묶음",
+        "w_cm": 27,
+        "d_cm": 40,
+        "h_cm": 13,
+        "qty": 1,
+        "confidence": 0.25
+      },
+      {
+        "name": "플라스틱 운반 상자",
+        "w_cm": 45,
+        "d_cm": 35,
+        "h_cm": 25,
+        "qty": 3,
+        "confidence": 0.35
+      },
+      {
+        "name": "골판지 상자",
+        "w_cm": 40,
+        "d_cm": 30,
+        "h_cm": 25,
+        "qty": 2,
+        "confidence": 0.2
+      },
+      {
+        "name": "원형 바구니",
+        "w_cm": 40,
+        "d_cm": 40,
+        "h_cm": 15,
+        "qty": 1,
+        "confidence": 0.3
+      }
+    ],
+    "hidden_or_uncertain": "A4 등 크기가 확인되는 기준 물체가 없어 치수는 외형에 따른 대략적인 추정이다. 생수 묶음은 비닐 경계가 겹치고 하단이 잘려 개수 구분이 불확실하다. 오른쪽 캔 묶음과 골판지 상자, 왼쪽 운반 상자는 일부가 가려지거나 화면 밖으로 잘려 전체 크기와 동일 규격 여부를 확인하기 어렵다. 바구니 안 비닐봉지와 왼쪽 가장자리 짐은 별도 수량 산정에서 제외했다. 보이지 않는 뒤쪽 물품은 추가하지 않았다.",
+    "overall_confidence": 0.3
+  },
+  "attempts": [
+    {
+      "task_id": "3EQsxXvZYuhKPJNKPNMVGT",
+      "status": "stopped",
+      "credit_usage": 8,
+      "texts": [
+        "{\n  \"reference_object\": \"none\",\n  \"items\": [\n    {\n      \"name\": \"동일 규격으로 보이는 생수 비닐 묶음\",\n      \"w_cm\": 28,\n      \"d_cm\": 35,\n      \"h_cm\": 23,\n      \"qty\": 15,\n      \"confidence\": 0.4\n    },\n    {\n      \"name\": \"캔 음료 비닐 묶음\",\n      \"w_cm\": 27,\n      \"d_cm\": 40,\n      \"h_cm\": 13,\n      \"qty\": 1,\n      \"confidence\": 0.25\n    },\n    {\n      \"name\": \"플라스틱 운반 상자\",\n      \"w_cm\": 45,\n      \"d_cm\": 35,\n      \"h_cm\": 25,\n      \"qty\": 3,\n      \"confidence\": 0.35\n    },\n    {\n      \"name\": \"골판지 상자\",\n      \"w_cm\": 40,\n      \"d_cm\": 30,\n      \"h_cm\": 25,\n      \"qty\": 2,\n      \"confidence\": 0.2\n    },\n    {\n      \"name\": \"원형 바구니\",\n      \"w_cm\": 40,\n      \"d_cm\": 40,\n      \"h_cm\": 15,\n      \"qty\": 1,\n      \"confidence\": 0.3\n    }\n  ],\n  \"hidden_or_uncertain\": \"A4 등 크기가 확인되는 기준 물체가 없어 치수는 외형에 따른 대략적인 추정이다. 생수 묶음은 비닐 경계가 겹치고 하단이 잘려 개수 구분이 불확실하다. 오른쪽 캔 묶음과 골판지 상자, 왼쪽 운반 상자는 일부가 가려지거나 화면 밖으로 잘려 전체 크기와 동일 규격 여부를 확인하기 어렵다. 바구니 안 비닐봉지와 왼쪽 가장자리 짐은 별도 수량 산정에서 제외했다. 보이지 않는 뒤쪽 물품은 추가하지 않았다.\",\n  \"overall_confidence\": 0.3\n}"
+      ],
+      "parsed": {
+        "reference_object": "none",
+        "items": [
+          {
+            "name": "동일 규격으로 보이는 생수 비닐 묶음",
+            "w_cm": 28,
+            "d_cm": 35,
+            "h_cm": 23,
+            "qty": 15,
+            "confidence": 0.4
+          },
+          {
+            "name": "캔 음료 비닐 묶음",
+            "w_cm": 27,
+            "d_cm": 40,
+            "h_cm": 13,
+            "qty": 1,
+            "confidence": 0.25
+          },
+          {
+            "name": "플라스틱 운반 상자",
+            "w_cm": 45,
+            "d_cm": 35,
+            "h_cm": 25,
+            "qty": 3,
+            "confidence": 0.35
+          },
+          {
+            "name": "골판지 상자",
+            "w_cm": 40,
+            "d_cm": 30,
+            "h_cm": 25,
+            "qty": 2,
+            "confidence": 0.2
+          },
+          {
+            "name": "원형 바구니",
+            "w_cm": 40,
+            "d_cm": 40,
+            "h_cm": 15,
+            "qty": 1,
+            "confidence": 0.3
+          }
+        ],
+        "hidden_or_uncertain": "A4 등 크기가 확인되는 기준 물체가 없어 치수는 외형에 따른 대략적인 추정이다. 생수 묶음은 비닐 경계가 겹치고 하단이 잘려 개수 구분이 불확실하다. 오른쪽 캔 묶음과 골판지 상자, 왼쪽 운반 상자는 일부가 가려지거나 화면 밖으로 잘려 전체 크기와 동일 규격 여부를 확인하기 어렵다. 바구니 안 비닐봉지와 왼쪽 가장자리 짐은 별도 수량 산정에서 제외했다. 보이지 않는 뒤쪽 물품은 추가하지 않았다.",
+        "overall_confidence": 0.3
+      },
+      "error": null
+    }
+  ],
+  "credits": 8,
+  "seconds": 145.9,
+  "error": null
+}

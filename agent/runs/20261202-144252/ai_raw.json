@@ -1,0 +1,63 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "reference_object": "A4",
+    "items": [
+      {
+        "name": "동일 규격 구들장 핫팩 골판지 상자",
+        "w_cm": 33,
+        "d_cm": 27,
+        "h_cm": 30,
+        "qty": 10,
+        "confidence": 0.65
+      },
+      {
+        "name": "오른쪽 뒤편 갈색 골판지 상자",
+        "w_cm": 30,
+        "d_cm": 25,
+        "h_cm": 25,
+        "qty": 1,
+        "confidence": 0.25
+      }
+    ],
+    "hidden_or_uncertain": "중앙 맨 위 상자의 흰 종이를 A4로 가정했으나 실제 규격은 확인되지 않는다. 동일 규격 상자는 왼쪽 3개, 중앙 3개, 오른쪽 4개가 보인다. 오른쪽 뒤편 갈색 상자는 대부분 가려지고 사진 경계에 잘려 치수 추정의 불확실성이 크다. 보이지 않는 뒤쪽 상자는 추가하지 않았다.",
+    "overall_confidence": 0.58
+  },
+  "attempts": [
+    {
+      "task_id": "nqTawgydpqkuAivadAkziy",
+      "status": "stopped",
+      "credit_usage": 2,
+      "texts": [
+        "{\n  \"reference_object\": \"A4\",\n  \"items\": [\n    {\n      \"name\": \"동일 규격 구들장 핫팩 골판지 상자\",\n      \"w_cm\": 33,\n      \"d_cm\": 27,\n      \"h_cm\": 30,\n      \"qty\": 10,\n      \"confidence\": 0.65\n    },\n    {\n      \"name\": \"오른쪽 뒤편 갈색 골판지 상자\",\n      \"w_cm\": 30,\n      \"d_cm\": 25,\n      \"h_cm\": 25,\n      \"qty\": 1,\n      \"confidence\": 0.25\n    }\n  ],\n  \"hidden_or_uncertain\": \"중앙 맨 위 상자의 흰 종이를 A4로 가정했으나 실제 규격은 확인되지 않는다. 동일 규격 상자는 왼쪽 3개, 중앙 3개, 오른쪽 4개가 보인다. 오른쪽 뒤편 갈색 상자는 대부분 가려지고 사진 경계에 잘려 치수 추정의 불확실성이 크다. 보이지 않는 뒤쪽 상자는 추가하지 않았다.\",\n  \"overall_confidence\": 0.58\n}"
+      ],
+      "parsed": {
+        "reference_object": "A4",
+        "items": [
+          {
+            "name": "동일 규격 구들장 핫팩 골판지 상자",
+            "w_cm": 33,
+            "d_cm": 27,
+            "h_cm": 30,
+            "qty": 10,
+            "confidence": 0.65
+          },
+          {
+            "name": "오른쪽 뒤편 갈색 골판지 상자",
+            "w_cm": 30,
+            "d_cm": 25,
+            "h_cm": 25,
+            "qty": 1,
+            "confidence": 0.25
+          }
+        ],
+        "hidden_or_uncertain": "중앙 맨 위 상자의 흰 종이를 A4로 가정했으나 실제 규격은 확인되지 않는다. 동일 규격 상자는 왼쪽 3개, 중앙 3개, 오른쪽 4개가 보인다. 오른쪽 뒤편 갈색 상자는 대부분 가려지고 사진 경계에 잘려 치수 추정의 불확실성이 크다. 보이지 않는 뒤쪽 상자는 추가하지 않았다.",
+        "overall_confidence": 0.58
+      },
+      "error": null
+    }
+  ],
+  "credits": 2,
+  "seconds": 53.0,
+  "error": null
+}

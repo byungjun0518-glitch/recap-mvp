@@ -1,0 +1,79 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "hidden_or_uncertain": "중앙 상자 위 흰 종이를 A4로 가정해 치수를 추정했다. 핫팩 상자는 왼쪽 3개, 중앙 3개, 오른쪽 4개가 보인다. 오른쪽 뒤편 상자는 일부만 보여 동일 규격인지 불확실하며 치수는 임시 추정값이다. 책상 위 소형 상자는 기준 종이와 거리가 달라 치수 오차가 크다. 완전히 가려진 뒤쪽 상자는 집계하지 않았다.",
+    "items": [
+      {
+        "confidence": 0.78,
+        "d_cm": 40,
+        "h_cm": 25,
+        "name": "핫팩 골판지 상자",
+        "qty": 10,
+        "w_cm": 25
+      },
+      {
+        "confidence": 0.3,
+        "d_cm": 40,
+        "h_cm": 25,
+        "name": "오른쪽 뒤편 부분 노출 상자",
+        "qty": 1,
+        "w_cm": 25
+      },
+      {
+        "confidence": 0.4,
+        "d_cm": 11,
+        "h_cm": 9,
+        "name": "책상 위 소형 상자",
+        "qty": 1,
+        "w_cm": 18
+      }
+    ],
+    "overall_confidence": 0.65,
+    "reference_object": "A4"
+  },
+  "attempts": [
+    {
+      "task_id": "Gb6o6hEUuaTCUt2h2Vxeci",
+      "status": "stopped",
+      "credit_usage": 6,
+      "texts": [
+        "{\n  \"reference_object\": \"A4\",\n  \"items\": [\n    {\n      \"name\": \"핫팩 골판지 상자\",\n      \"w_cm\": 25,\n      \"d_cm\": 40,\n      \"h_cm\": 25,\n      \"qty\": 10,\n      \"confidence\": 0.78\n    },\n    {\n      \"name\": \"오른쪽 뒤편 부분 노출 상자\",\n      \"w_cm\": 25,\n      \"d_cm\": 40,\n      \"h_cm\": 25,\n      \"qty\": 1,\n      \"confidence\": 0.3\n    },\n    {\n      \"name\": \"책상 위 소형 상자\",\n      \"w_cm\": 18,\n      \"d_cm\": 11,\n      \"h_cm\": 9,\n      \"qty\": 1,\n      \"confidence\": 0.4\n    }\n  ],\n  \"hidden_or_uncertain\": \"중앙 상자 위 흰 종이를 A4로 가정해 치수를 추정했다. 핫팩 상자는 왼쪽 3개, 중앙 3개, 오른쪽 4개가 보인다. 오른쪽 뒤편 상자는 일부만 보여 동일 규격인지 불확실하며 치수는 임시 추정값이다. 책상 위 소형 상자는 기준 종이와 거리가 달라 치수 오차가 크다. 완전히 가려진 뒤쪽 상자는 집계하지 않았다.\",\n  \"overall_confidence\": 0.65\n}"
+      ],
+      "parsed": {
+        "hidden_or_uncertain": "중앙 상자 위 흰 종이를 A4로 가정해 치수를 추정했다. 핫팩 상자는 왼쪽 3개, 중앙 3개, 오른쪽 4개가 보인다. 오른쪽 뒤편 상자는 일부만 보여 동일 규격인지 불확실하며 치수는 임시 추정값이다. 책상 위 소형 상자는 기준 종이와 거리가 달라 치수 오차가 크다. 완전히 가려진 뒤쪽 상자는 집계하지 않았다.",
+        "items": [
+          {
+            "confidence": 0.78,
+            "d_cm": 40,
+            "h_cm": 25,
+            "name": "핫팩 골판지 상자",
+            "qty": 10,
+            "w_cm": 25
+          },
+          {
+            "confidence": 0.3,
+            "d_cm": 40,
+            "h_cm": 25,
+            "name": "오른쪽 뒤편 부분 노출 상자",
+            "qty": 1,
+            "w_cm": 25
+          },
+          {
+            "confidence": 0.4,
+            "d_cm": 11,
+            "h_cm": 9,
+            "name": "책상 위 소형 상자",
+            "qty": 1,
+            "w_cm": 18
+          }
+        ],
+        "overall_confidence": 0.65,
+        "reference_object": "A4"
+      },
+      "error": null
+    }
+  ],
+  "credits": 6,
+  "seconds": 85.8,
+  "error": null
+}

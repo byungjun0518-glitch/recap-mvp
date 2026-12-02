@@ -1,0 +1,151 @@
+{
+  "run_id": "20261202-153407",
+  "mode": "real",
+  "items": [
+    {
+      "name": "보라·흰색 Calf Massager V3 상자",
+      "w_cm": 23.0,
+      "d_cm": 35.0,
+      "h_cm": 12.0,
+      "qty": 5,
+      "confidence": 0.7,
+      "source": "ai"
+    },
+    {
+      "name": "대형 납작한 갈색 상자",
+      "w_cm": 60.0,
+      "d_cm": 40.0,
+      "h_cm": 12.0,
+      "qty": 3,
+      "confidence": 0.42,
+      "source": "ai"
+    },
+    {
+      "name": "소형 포장 상자가 담긴 개방형 골판지 상자",
+      "w_cm": 30.0,
+      "d_cm": 24.0,
+      "h_cm": 8.0,
+      "qty": 1,
+      "confidence": 0.5,
+      "source": "ai"
+    },
+    {
+      "name": "노랑·빨강 소형 포장 상자",
+      "w_cm": 5.0,
+      "d_cm": 11.0,
+      "h_cm": 4.0,
+      "qty": 9,
+      "confidence": 0.55,
+      "source": "ai"
+    }
+  ],
+  "cbm_estimated": 0.14244,
+  "cbm_final": 0.14244,
+  "kg": 180.0,
+  "kg_assumed": true,
+  "pallets": 1,
+  "pallet_cbm": 1.452,
+  "efficiency": 0.7,
+  "calibration_ratio": 1.0,
+  "vehicles": [
+    {
+      "name": "1톤",
+      "deck_cbm": 8.554241,
+      "usable_cbm": 5.987968699999999,
+      "usage_pct": 2.3787699491481984,
+      "max_kg": 1000,
+      "source": "제원",
+      "volume_ok": true,
+      "overweight": false
+    },
+    {
+      "name": "2.5톤",
+      "deck_cbm": 15.523,
+      "usable_cbm": 10.8661,
+      "usage_pct": 1.3108659040502113,
+      "max_kg": 2500,
+      "source": "가정",
+      "volume_ok": true,
+      "overweight": false
+    },
+    {
+      "name": "3.5톤",
+      "deck_cbm": 18.4,
+      "usable_cbm": 12.879999999999999,
+      "usage_pct": 1.1059006211180125,
+      "max_kg": 3500,
+      "source": "가정",
+      "volume_ok": true,
+      "overweight": false
+    },
+    {
+      "name": "5톤",
+      "deck_cbm": 33.510999999999996,
+      "usable_cbm": 23.457699999999996,
+      "usage_pct": 0.6072206567566302,
+      "max_kg": 5000,
+      "source": "가정",
+      "volume_ok": true,
+      "overweight": false
+    }
+  ],
+  "recommended": "1톤",
+  "next_larger": "2.5톤",
+  "spaces": [
+    {
+      "id": "e",
+      "name": "강원 춘천 창고 여유 구역 E",
+      "region": "강원",
+      "pallets": 20,
+      "area": 90,
+      "features": [
+        "도크",
+        "CCTV"
+      ],
+      "from": "2026-11-01",
+      "to": "2027-04-30",
+      "distance_km": 44,
+      "label": "시연용 예시"
+    },
+    {
+      "id": "c",
+      "name": "경기 가평 평치 창고 C",
+      "region": "경기",
+      "pallets": 25,
+      "area": 74,
+      "features": [
+        "지게차",
+        "도크",
+        "온습도 관리"
+      ],
+      "from": "2026-11-01",
+      "to": "2027-02-28",
+      "distance_km": 63,
+      "label": "시연용 예시"
+    },
+    {
+      "id": "d",
+      "name": "경기 남양주 랙 창고 D",
+      "region": "경기",
+      "pallets": 18,
+      "area": 60,
+      "features": [
+        "지게차",
+        "CCTV",
+        "화물보험"
+      ],
+      "from": "2026-11-01",
+      "to": "2027-03-31",
+      "distance_km": 96,
+      "label": "시연용 예시"
+    }
+  ],
+  "flags": [
+    "대형 납작한 갈색 상자: 신뢰도 0.42 (< 0.6)",
+    "소형 포장 상자가 담긴 개방형 골판지 상자: 신뢰도 0.50 (< 0.6)",
+    "노랑·빨강 소형 포장 상자: 신뢰도 0.55 (< 0.6)",
+    "전체 신뢰도 0.50 (< 0.6)"
+  ],
+  "status": "확인 필요",
+  "labels": "시연용 예시 공간·가정 차종 포함"
+}

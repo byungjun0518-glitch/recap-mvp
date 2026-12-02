@@ -1,0 +1,153 @@
+{
+  "run_id": "20261202-174709",
+  "mode": "real",
+  "items": [
+    {
+      "name": "대형 갈색 직사각형 상자",
+      "w_cm": 40.0,
+      "d_cm": 70.0,
+      "h_cm": 50.0,
+      "qty": 3,
+      "confidence": 0.4,
+      "source": "ai"
+    },
+    {
+      "name": "보라색 Pulio 상자",
+      "w_cm": 50.0,
+      "d_cm": 35.0,
+      "h_cm": 18.0,
+      "qty": 3,
+      "confidence": 0.45,
+      "source": "ai"
+    },
+    {
+      "name": "소형 갈색 상자",
+      "w_cm": 28.0,
+      "d_cm": 23.0,
+      "h_cm": 22.0,
+      "qty": 1,
+      "confidence": 0.35,
+      "source": "ai"
+    }
+  ],
+  "cbm_estimated": 0.5286679999999999,
+  "cbm_final": 0.23776465679999997,
+  "kg": 70.0,
+  "kg_assumed": true,
+  "pallets": 1,
+  "pallet_cbm": 1.452,
+  "efficiency": 0.7,
+  "calibration_ratio": 0.7661634408807054,
+  "calibration": {
+    "measure_cm": [
+      53.0,
+      27.0,
+      44.0
+    ],
+    "representative": "대형 갈색 직사각형 상자",
+    "representative_estimate_cm": [
+      40.0,
+      70.0,
+      50.0
+    ],
+    "representative_qty": 3,
+    "selected_by": "이름에 '대형' 포함",
+    "ratio": 0.7662
+  },
+  "vehicles": [
+    {
+      "name": "1톤",
+      "deck_cbm": 8.554241,
+      "usable_cbm": 5.987968699999999,
+      "usage_pct": 3.970706406665085,
+      "max_kg": 1000,
+      "source": "제원",
+      "volume_ok": true,
+      "overweight": false
+    },
+    {
+      "name": "2.5톤",
+      "deck_cbm": 15.523,
+      "usable_cbm": 10.8661,
+      "usage_pct": 2.188132419175233,
+      "max_kg": 2500,
+      "source": "가정",
+      "volume_ok": true,
+      "overweight": false
+    },
+    {
+      "name": "3.5톤",
+      "deck_cbm": 18.4,
+      "usable_cbm": 12.879999999999999,
+      "usage_pct": 1.8459988881987577,
+      "max_kg": 3500,
+      "source": "가정",
+      "volume_ok": true,
+      "overweight": false
+    },
+    {
+      "name": "5톤",
+      "deck_cbm": 33.510999999999996,
+      "usable_cbm": 23.457699999999996,
+      "usage_pct": 1.013588957144136,
+      "max_kg": 5000,
+      "source": "가정",
+      "volume_ok": true,
+      "overweight": false
+    }
+  ],
+  "recommended": "1톤",
+  "next_larger": "2.5톤",
+  "spaces": [
+    {
+      "id": "e",
+      "name": "강원 춘천 창고 여유 구역 E",
+      "region": "강원",
+      "pallets": 20,
+      "area": 90,
+      "features": [
+        "도크",
+        "CCTV"
+      ],
+      "from": "2026-11-01",
+      "to": "2027-04-30",
+      "distance_km": 44,
+      "label": "시연용 예시"
+    },
+    {
+      "id": "c",
+      "name": "경기 가평 평치 창고 C",
+      "region": "경기",
+      "pallets": 25,
+      "area": 74,
+      "features": [
+        "지게차",
+        "도크",
+        "온습도 관리"
+      ],
+      "from": "2026-11-01",
+      "to": "2027-02-28",
+      "distance_km": 63,
+      "label": "시연용 예시"
+    },
+    {
+      "id": "d",
+      "name": "경기 남양주 랙 창고 D",
+      "region": "경기",
+      "pallets": 18,
+      "area": 60,
+      "features": [
+        "지게차",
+        "CCTV",
+        "화물보험"
+      ],
+      "from": "2026-11-01",
+      "to": "2027-03-31",
+      "distance_km": 96,
+      "label": "시연용 예시"
+    }
+  ],
+  "flags": [],
+  "status": "완료",
+  "labels": "시연용 예시 공간·가정 차종 포함"
+}

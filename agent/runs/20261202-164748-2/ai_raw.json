@@ -1,0 +1,40 @@
+{
+  "provider": "reuse",
+  "parsed": {
+    "reference_object": "none",
+    "items": [
+      {
+        "name": "대형 갈색 직사각형 상자",
+        "w_cm": 40,
+        "d_cm": 70,
+        "h_cm": 50,
+        "qty": 3,
+        "confidence": 0.4
+      },
+      {
+        "name": "보라색 Pulio 상자",
+        "w_cm": 50,
+        "d_cm": 35,
+        "h_cm": 18,
+        "qty": 3,
+        "confidence": 0.45
+      },
+      {
+        "name": "소형 갈색 상자",
+        "w_cm": 28,
+        "d_cm": 23,
+        "h_cm": 22,
+        "qty": 1,
+        "confidence": 0.35
+      }
+    ],
+    "hidden_or_uncertain": "A4 용지 등 크기가 확인되는 기준 물체가 없어 치수는 대략적인 추정이다. 아래쪽 대형 상자 일부가 보라색 상자에 가려져 깊이와 동일 규격 여부가 불확실하다. 보라색 상자는 같은 규격으로 추정해 묶었으며, 보이지 않는 뒤쪽 상자는 포함하지 않았다. 배경의 책상·의자·파티션은 적재 대상 여부가 불명확해 제외했다.",
+    "overall_confidence": 0.4
+  },
+  "attempts": [],
+  "credits": 0,
+  "seconds": 0,
+  "error": null,
+  "reused_from": "20261202-161233",
+  "original_provider": "manus"
+}

@@ -1,0 +1,17 @@
+{
+  "provider": "manus",
+  "parsed": null,
+  "attempts": [
+    {
+      "task_id": "mnZ84B7tbi3Pyz8dvcwWBW",
+      "status": "running",
+      "credit_usage": null,
+      "texts": [],
+      "parsed": null,
+      "error": "폴링 실패: ConnectionError"
+    }
+  ],
+  "credits": null,
+  "seconds": 20.0,
+  "error": "폴링 실패: ConnectionError"
+}

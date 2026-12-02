@@ -66,6 +66,7 @@ input::placeholder, textarea::placeholder { color: #7C8781; }
 .summary-table { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: var(--rc-space-2) var(--rc-space-4); }
 .summary-table dt { color: var(--rc-color-text-muted); }
 .summary-table dd { min-width: 0; margin: 0; font-weight: 600; }
+.agent-basis { margin: .35rem 0 0; font-size: .8125rem; color: var(--rc-color-text-muted); }
 .context-head { background: var(--rc-color-brand-950); color: #fff; padding-block: clamp(1.5rem, 3vw, 2.5rem); margin-bottom: var(--rc-space-6); }
 .context-head h1 { max-width: 52rem; margin: .5rem 0 .65rem; font-size: clamp(1.65rem, 3vw, 2.6rem); }
 .context-head p { max-width: 56rem; margin-bottom: 0; color: #DFE9E3; }

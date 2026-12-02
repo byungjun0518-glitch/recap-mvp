@@ -1,0 +1,79 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "reference_object": "none",
+    "items": [
+      {
+        "name": "갈색 음료 분말 상자",
+        "w_cm": 40,
+        "d_cm": 40,
+        "h_cm": 30,
+        "qty": 4,
+        "confidence": 0.55
+      },
+      {
+        "name": "왼쪽 흰색·파란색 납작한 상자",
+        "w_cm": 22,
+        "d_cm": 31,
+        "h_cm": 5,
+        "qty": 1,
+        "confidence": 0.3
+      },
+      {
+        "name": "오른쪽 흰색·초록색 상자",
+        "w_cm": 32,
+        "d_cm": 45,
+        "h_cm": 25,
+        "qty": 1,
+        "confidence": 0.25
+      }
+    ],
+    "hidden_or_uncertain": "A4로 확정할 수 있는 기준 물체가 없어 치수는 대략적인 추정이다. 갈색 상자는 보이는 4개만 집계했으며 높이는 열린 덮개를 제외한 본체 기준이다. 좌우 작은 상자는 일부 가려져 전체 규격이 불확실하다. 뒤쪽의 보이지 않는 상자는 추가하지 않았으며, 책상·의자·서류는 적재 대상인지 불명확하여 제외했다.",
+    "overall_confidence": 0.4
+  },
+  "attempts": [
+    {
+      "task_id": "M6J6J6HGnmVXg8APsik7Vs",
+      "status": "stopped",
+      "credit_usage": 4,
+      "texts": [
+        "{\n  \"reference_object\": \"none\",\n  \"items\": [\n    {\n      \"name\": \"갈색 음료 분말 상자\",\n      \"w_cm\": 40,\n      \"d_cm\": 40,\n      \"h_cm\": 30,\n      \"qty\": 4,\n      \"confidence\": 0.55\n    },\n    {\n      \"name\": \"왼쪽 흰색·파란색 납작한 상자\",\n      \"w_cm\": 22,\n      \"d_cm\": 31,\n      \"h_cm\": 5,\n      \"qty\": 1,\n      \"confidence\": 0.3\n    },\n    {\n      \"name\": \"오른쪽 흰색·초록색 상자\",\n      \"w_cm\": 32,\n      \"d_cm\": 45,\n      \"h_cm\": 25,\n      \"qty\": 1,\n      \"confidence\": 0.25\n    }\n  ],\n  \"hidden_or_uncertain\": \"A4로 확정할 수 있는 기준 물체가 없어 치수는 대략적인 추정이다. 갈색 상자는 보이는 4개만 집계했으며 높이는 열린 덮개를 제외한 본체 기준이다. 좌우 작은 상자는 일부 가려져 전체 규격이 불확실하다. 뒤쪽의 보이지 않는 상자는 추가하지 않았으며, 책상·의자·서류는 적재 대상인지 불명확하여 제외했다.\",\n  \"overall_confidence\": 0.4\n}"
+      ],
+      "parsed": {
+        "reference_object": "none",
+        "items": [
+          {
+            "name": "갈색 음료 분말 상자",
+            "w_cm": 40,
+            "d_cm": 40,
+            "h_cm": 30,
+            "qty": 4,
+            "confidence": 0.55
+          },
+          {
+            "name": "왼쪽 흰색·파란색 납작한 상자",
+            "w_cm": 22,
+            "d_cm": 31,
+            "h_cm": 5,
+            "qty": 1,
+            "confidence": 0.3
+          },
+          {
+            "name": "오른쪽 흰색·초록색 상자",
+            "w_cm": 32,
+            "d_cm": 45,
+            "h_cm": 25,
+            "qty": 1,
+            "confidence": 0.25
+          }
+        ],
+        "hidden_or_uncertain": "A4로 확정할 수 있는 기준 물체가 없어 치수는 대략적인 추정이다. 갈색 상자는 보이는 4개만 집계했으며 높이는 열린 덮개를 제외한 본체 기준이다. 좌우 작은 상자는 일부 가려져 전체 규격이 불확실하다. 뒤쪽의 보이지 않는 상자는 추가하지 않았으며, 책상·의자·서류는 적재 대상인지 불명확하여 제외했다.",
+        "overall_confidence": 0.4
+      },
+      "error": null
+    }
+  ],
+  "credits": 4,
+  "seconds": 80.0,
+  "error": null
+}

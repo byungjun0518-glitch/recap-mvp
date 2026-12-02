@@ -144,7 +144,7 @@ def real_run_count(runs_dir):
     if not path.exists():
         return 0
     with open(path, newline="", encoding="utf-8") as f:
-        return sum(1 for r in csv.DictReader(f) if r.get("mode") != "demo" and r.get("status", "").startswith(("완료", "확인 필요")))
+        return sum(1 for r in csv.DictReader(f) if r.get("mode") != "demo" and r.get("provider") != "reuse" and r.get("status", "").startswith(("완료", "확인 필요")))
 
 
 def update_site_results(results_path, runs_dir, entry):
@@ -155,10 +155,8 @@ def update_site_results(results_path, runs_dir, entry):
     except (OSError, ValueError):
         data = {"run_count": 0, "mean_cbm_error_pct": None, "recent": []}
     data["recent"] = ([entry] + list(data.get("recent") or []))[:3]
-    if entry.get("demo"):       # --demo --publish: 시연 표시가 붙은 1건으로만 센다
-        data["run_count"] = int(data.get("run_count") or 0) + 1
-    else:                       # 실제 실행 수는 log.csv(데모 제외)에서 센다
-        data["run_count"] = real_run_count(runs_dir)
+    # 실행 수는 항상 log.csv의 실제 실행만 센다(데모는 --publish 로 recent 에 보여도 세지 않음)
+    data["run_count"] = real_run_count(runs_dir)
     data.setdefault("mean_cbm_error_pct", None)
     results_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -181,6 +179,8 @@ def main(argv=None, runs_dir=None, results_path=None, ask=input):
     ap.add_argument("--to", dest="destination", default="")
     ap.add_argument("--date", default="", help="희망일 YYYY-MM-DD")
     ap.add_argument("--measure", default="", help="대표 상자 실측 '가로x세로x높이'(cm)")
+    ap.add_argument("--measure-item", default="", help="실측한 상자가 속한 품목: 이름에 이 문자열이 들어간 항목을 대표로 씀(없으면 부피가 가장 가까운 품목)")
+    ap.add_argument("--reuse", default="", metavar="RUN_ID", help="Manus를 다시 부르지 않고 runs/<RUN_ID>/ai_raw.json 으로 계산만 다시 함(크레딧 0)")
     ap.add_argument("--kg-each", type=float, default=None, help="상자 1개 무게(kg). 없으면 10kg 가정")
     ap.add_argument("--demo", action="store_true", help="API 없이 예시 응답으로 실행")
     ap.add_argument("--yes", action="store_true", help="질문 없이 진행(확인 단계는 y로 처리)")
@@ -194,7 +194,20 @@ def main(argv=None, runs_dir=None, results_path=None, ask=input):
     interactive = not args.yes and sys.stdin.isatty() if ask is input else not args.yes
 
     photos = [Path(p) for p in args.photos]
-    if not args.demo:
+    reuse_ai = None
+    if args.reuse:
+        src = runs_dir / args.reuse / "ai_raw.json"
+        try:
+            old = json.loads(src.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            print("재사용할 기록을 읽을 수 없습니다: %s" % src)
+            return 2
+        if not old.get("parsed"):
+            print("그 기록에는 쓸 수 있는 AI 분석 결과가 없습니다: %s" % args.reuse)
+            return 2
+        reuse_ai = {"provider": "reuse", "parsed": old["parsed"], "attempts": [], "credits": 0, "seconds": 0, "error": None,
+                    "reused_from": args.reuse, "original_provider": old.get("provider")}
+    if not args.demo and not reuse_ai:
         if not 1 <= len(photos) <= 5:
             print("사진을 1~5장 넣어 주세요. (예: python agent/recap_agent.py photos/run1/*.jpg --from 서울 --to 인제)")
             return 2
@@ -216,15 +229,20 @@ def main(argv=None, runs_dir=None, results_path=None, ask=input):
     run = {"run_id": run_id, "run_at": run_at, "origin": args.origin, "destination": args.destination, "date": args.date}
     mode = "demo" if args.demo else "real"
     (run_dir / "input.json").write_text(json.dumps({**run, "mode": mode, "photos": [p.name for p in photos],
-                                                    "measure_cm": args.measure or None, "kg_each": args.kg_each}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if photos and not args.demo:
+                                                    "measure_cm": args.measure or None, "measure_item": args.measure_item or None,
+                                                    "reuse_of": args.reuse or None, "kg_each": args.kg_each}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if photos and not args.demo and not reuse_ai:
         (run_dir / "photos").mkdir()
         for p in photos:
             shutil.copy2(p, run_dir / "photos" / p.name)    # photos/ 는 .gitignore 대상
 
     # [도구 1] 이미지 분석
-    print("[1/3] 사진 분석 중… (%s)" % ("데모 예시 응답" if args.demo else "공급자 " + (vision.os.environ.get("RECAP_VISION_PROVIDER") or "manus")))
-    ai = vision.analyze(photos, demo=args.demo)
+    if reuse_ai:
+        print("[1/3] 이전 분석 재사용: %s (Manus 호출 없음, 크레딧 0)" % args.reuse)
+        ai = reuse_ai
+    else:
+        print("[1/3] 사진 분석 중… (%s)" % ("데모 예시 응답" if args.demo else "공급자 " + (vision.os.environ.get("RECAP_VISION_PROVIDER") or "manus")))
+        ai = vision.analyze(photos, demo=args.demo)
     (run_dir / "ai_raw.json").write_text(json.dumps(ai, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     flags = []
     items, problems = clean_items(ai["parsed"]) if ai["parsed"] else ([], [])
@@ -261,14 +279,34 @@ def main(argv=None, runs_dir=None, results_path=None, ask=input):
         for r in reasons:
             print("  - " + r)
     ratio = 1.0
+    calib = None
     if not measure and reasons and interactive:
         ans = ask("가장 많은 상자 1개를 줄자로 재서 '가로x세로x높이'(cm)로 입력해 주세요 (건너뛰려면 Enter): ")
         measure = parse_measure(ans)
         if ans.strip() and not measure:
             print("  형식이 맞지 않아 건너뜁니다.")
     if measure:
-        ratio, rep = load_calc.calibration_ratio(items, measure)
-        print("실측 보정: 대표 상자 '%s' → 보정 비율 %.3f" % (rep["name"], ratio))
+        match = args.measure_item or None
+        while True:
+            try:
+                ratio, rep, how = load_calc.calibration_ratio(items, measure, match)
+                break
+            except load_calc.NoRepresentative as e:
+                print("실측 보정을 할 대표 품목을 찾지 못했습니다: %s" % e)
+                print("품목 목록:")
+                for i, it in enumerate(items, 1):
+                    print("  %d. %s  추정 %g×%g×%g cm × %d개" % (i, it["name"], it["w_cm"], it["d_cm"], it["h_cm"], it["qty"]))
+                if not interactive:
+                    print("--measure-item 에 목록의 번호나 이름 일부를 넣어 다시 실행하세요. (--reuse %s 로 크레딧 없이 다시 계산할 수 있습니다)" % run_id)
+                    log_append(runs_dir, {"run_id": run_id, "run_at": run_at, "mode": mode, "provider": ai["provider"], "photos": len(photos),
+                                          "origin": args.origin, "destination": args.destination, "date": args.date,
+                                          "status": "중단(대표 품목 미선택)", "seconds": round(time.monotonic() - t0, 1),
+                                          "credits": ai["credits"] if ai["credits"] is not None else ""})
+                    return 2
+                match = ask("실측한 상자의 번호를 입력하세요: ").strip()
+        calib = {"measure_cm": list(measure), "representative": rep["name"], "representative_estimate_cm": [rep["w_cm"], rep["d_cm"], rep["h_cm"]],
+                 "representative_qty": rep["qty"], "selected_by": how, "ratio": round(ratio, 4)}
+        print("실측 보정: 대표 상자 '%s'(추정 %g×%g×%g cm, %s) → 보정 비율 %.3f" % (rep["name"], rep["w_cm"], rep["d_cm"], rep["h_cm"], how, ratio))
         if not load_calc.RATIO_MIN <= ratio <= load_calc.RATIO_MAX:
             flags.append("보정 비율 %.2f 가 %.1f~%.1f 밖" % (ratio, load_calc.RATIO_MIN, load_calc.RATIO_MAX))
         reasons = [r for r in reasons if "신뢰도" not in r and "기준 물체" not in r]   # 실측으로 해소
@@ -321,7 +359,7 @@ def main(argv=None, runs_dir=None, results_path=None, ask=input):
     status = ("확인 필요" if flags else "완료")
     result = {"run_id": run_id, "mode": mode, "items": items, "cbm_estimated": load_calc.compute(items, 1.0, kg_each)["cbm"],
               "cbm_final": calc["cbm"], "kg": calc["kg"], "kg_assumed": calc["kg_assumed"], "pallets": calc["pallets"],
-              "pallet_cbm": calc["pallet_cbm"], "efficiency": calc["efficiency"], "calibration_ratio": ratio,
+              "pallet_cbm": calc["pallet_cbm"], "efficiency": calc["efficiency"], "calibration_ratio": ratio, "calibration": calib,
               "vehicles": calc["vehicles"], "recommended": calc["recommended"]["name"] if calc["recommended"] else None,
               "next_larger": calc["next_larger"]["name"] if calc["next_larger"] else None,
               "spaces": spaces, "flags": flags, "status": status, "labels": "시연용 예시 공간·가정 차종 포함"}
@@ -332,9 +370,11 @@ def main(argv=None, runs_dir=None, results_path=None, ask=input):
                           "origin": args.origin, "destination": args.destination, "date": args.date,
                           "box_count": calc["boxes"], "cbm_estimated": round(result["cbm_estimated"], 3), "cbm_final": round(calc["cbm"], 3),
                           "kg": round(calc["kg"], 1), "pallets": calc["pallets"], "vehicle": result["recommended"] or "",
-                          "status": ("완료" if not flags else "확인 필요"), "ratio": round(ratio, 4), "seconds": seconds,
+                          "status": ("데모(저장된 예시 응답)" if args.demo else ("완료" if not flags else "확인 필요")), "ratio": round(ratio, 4), "seconds": seconds,
                           "credits": ai["credits"] if ai["credits"] is not None else ""})
-    if not args.demo or args.publish:
+    if reuse_ai:
+        site_note = "재계산(reuse) 실행이라 사이트 실행 기록·실행 수는 바꾸지 않았습니다"
+    elif not args.demo or args.publish:
         entry = {"run_at": run_at, "box_count": calc["boxes"], "cbm": round(calc["cbm"], 2),
                  "vehicle": result["recommended"] or "복수 차량·확인 필요",
                  "status": ("시연(데모) 실행 · " if args.demo else "") + ("사람 확인 필요" if flags else "초안 저장"),

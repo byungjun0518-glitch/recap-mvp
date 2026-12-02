@@ -1,0 +1,79 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "hidden_or_uncertain": "오른쪽 상자 위 흰 종이를 A4로 가정했다. 왼쪽·중앙 대형 상자의 윗면과 보라색 상자의 일부 면이 가려져 동일 규격 여부와 깊이는 불확실하다. 소형 개방형 상자 내부 포장품은 내용물로 보고 별도 집계하지 않았다. 보이지 않는 뒤쪽 상자는 추가하지 않았다. 외부 상자 수는 규격별·층별·개별 집계로 검산하여 모두 7개로 일치했다.",
+    "items": [
+      {
+        "confidence": 0.78,
+        "d_cm": 53,
+        "h_cm": 47,
+        "name": "대형 갈색 골판지 상자",
+        "qty": 3,
+        "w_cm": 27
+      },
+      {
+        "confidence": 0.65,
+        "d_cm": 25,
+        "h_cm": 14,
+        "name": "보라색 Pulio 상자",
+        "qty": 3,
+        "w_cm": 40
+      },
+      {
+        "confidence": 0.58,
+        "d_cm": 16,
+        "h_cm": 20,
+        "name": "상단 소형 개방형 갈색 상자",
+        "qty": 1,
+        "w_cm": 23
+      }
+    ],
+    "overall_confidence": 0.69,
+    "reference_object": "A4"
+  },
+  "attempts": [
+    {
+      "task_id": "QPuJKRj8fCzwSNBpG2NTnL",
+      "status": "stopped",
+      "credit_usage": 13,
+      "texts": [
+        "{\n  \"reference_object\": \"A4\",\n  \"items\": [\n    {\n      \"name\": \"대형 갈색 골판지 상자\",\n      \"w_cm\": 27,\n      \"d_cm\": 53,\n      \"h_cm\": 47,\n      \"qty\": 3,\n      \"confidence\": 0.78\n    },\n    {\n      \"name\": \"보라색 Pulio 상자\",\n      \"w_cm\": 40,\n      \"d_cm\": 25,\n      \"h_cm\": 14,\n      \"qty\": 3,\n      \"confidence\": 0.65\n    },\n    {\n      \"name\": \"상단 소형 개방형 갈색 상자\",\n      \"w_cm\": 23,\n      \"d_cm\": 16,\n      \"h_cm\": 20,\n      \"qty\": 1,\n      \"confidence\": 0.58\n    }\n  ],\n  \"hidden_or_uncertain\": \"오른쪽 상자 위 흰 종이를 A4로 가정했다. 왼쪽·중앙 대형 상자의 윗면과 보라색 상자의 일부 면이 가려져 동일 규격 여부와 깊이는 불확실하다. 소형 개방형 상자 내부 포장품은 내용물로 보고 별도 집계하지 않았다. 보이지 않는 뒤쪽 상자는 추가하지 않았다. 외부 상자 수는 규격별·층별·개별 집계로 검산하여 모두 7개로 일치했다.\",\n  \"overall_confidence\": 0.69\n}"
+      ],
+      "parsed": {
+        "hidden_or_uncertain": "오른쪽 상자 위 흰 종이를 A4로 가정했다. 왼쪽·중앙 대형 상자의 윗면과 보라색 상자의 일부 면이 가려져 동일 규격 여부와 깊이는 불확실하다. 소형 개방형 상자 내부 포장품은 내용물로 보고 별도 집계하지 않았다. 보이지 않는 뒤쪽 상자는 추가하지 않았다. 외부 상자 수는 규격별·층별·개별 집계로 검산하여 모두 7개로 일치했다.",
+        "items": [
+          {
+            "confidence": 0.78,
+            "d_cm": 53,
+            "h_cm": 47,
+            "name": "대형 갈색 골판지 상자",
+            "qty": 3,
+            "w_cm": 27
+          },
+          {
+            "confidence": 0.65,
+            "d_cm": 25,
+            "h_cm": 14,
+            "name": "보라색 Pulio 상자",
+            "qty": 3,
+            "w_cm": 40
+          },
+          {
+            "confidence": 0.58,
+            "d_cm": 16,
+            "h_cm": 20,
+            "name": "상단 소형 개방형 갈색 상자",
+            "qty": 1,
+            "w_cm": 23
+          }
+        ],
+        "overall_confidence": 0.69,
+        "reference_object": "A4"
+      },
+      "error": null
+    }
+  ],
+  "credits": 13,
+  "seconds": 129.0,
+  "error": null
+}

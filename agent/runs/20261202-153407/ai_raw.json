@@ -1,0 +1,95 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "reference_object": "A4",
+    "items": [
+      {
+        "name": "보라·흰색 Calf Massager V3 상자",
+        "w_cm": 23,
+        "d_cm": 35,
+        "h_cm": 12,
+        "qty": 5,
+        "confidence": 0.7
+      },
+      {
+        "name": "대형 납작한 갈색 상자",
+        "w_cm": 60,
+        "d_cm": 40,
+        "h_cm": 12,
+        "qty": 3,
+        "confidence": 0.42
+      },
+      {
+        "name": "소형 포장 상자가 담긴 개방형 골판지 상자",
+        "w_cm": 30,
+        "d_cm": 24,
+        "h_cm": 8,
+        "qty": 1,
+        "confidence": 0.5
+      },
+      {
+        "name": "노랑·빨강 소형 포장 상자",
+        "w_cm": 5,
+        "d_cm": 11,
+        "h_cm": 4,
+        "qty": 9,
+        "confidence": 0.55
+      }
+    ],
+    "hidden_or_uncertain": "상단 흰 종이를 A4로 가정했으나 실제 규격은 확인되지 않음. 대형 갈색 상자는 가림과 화면 잘림으로 전체 치수·두께 및 동일 규격 여부가 불확실함. 소형 포장 상자는 보이는 것만 집계했으며 개방형 상자 내부에 포함되어 있으므로 적재 부피 중복 합산에 주의. 보이지 않는 뒤쪽 상자는 추가하지 않음. 배경 의자·청소기·받침대·플라스틱 상자는 적재 대상 여부가 불분명하여 제외함.",
+    "overall_confidence": 0.5
+  },
+  "attempts": [
+    {
+      "task_id": "32Stahrq5aQzScKawPWXLP",
+      "status": "stopped",
+      "credit_usage": 8,
+      "texts": [
+        "{\n  \"reference_object\": \"A4\",\n  \"items\": [\n    {\n      \"name\": \"보라·흰색 Calf Massager V3 상자\",\n      \"w_cm\": 23,\n      \"d_cm\": 35,\n      \"h_cm\": 12,\n      \"qty\": 5,\n      \"confidence\": 0.7\n    },\n    {\n      \"name\": \"대형 납작한 갈색 상자\",\n      \"w_cm\": 60,\n      \"d_cm\": 40,\n      \"h_cm\": 12,\n      \"qty\": 3,\n      \"confidence\": 0.42\n    },\n    {\n      \"name\": \"소형 포장 상자가 담긴 개방형 골판지 상자\",\n      \"w_cm\": 30,\n      \"d_cm\": 24,\n      \"h_cm\": 8,\n      \"qty\": 1,\n      \"confidence\": 0.5\n    },\n    {\n      \"name\": \"노랑·빨강 소형 포장 상자\",\n      \"w_cm\": 5,\n      \"d_cm\": 11,\n      \"h_cm\": 4,\n      \"qty\": 9,\n      \"confidence\": 0.55\n    }\n  ],\n  \"hidden_or_uncertain\": \"상단 흰 종이를 A4로 가정했으나 실제 규격은 확인되지 않음. 대형 갈색 상자는 가림과 화면 잘림으로 전체 치수·두께 및 동일 규격 여부가 불확실함. 소형 포장 상자는 보이는 것만 집계했으며 개방형 상자 내부에 포함되어 있으므로 적재 부피 중복 합산에 주의. 보이지 않는 뒤쪽 상자는 추가하지 않음. 배경 의자·청소기·받침대·플라스틱 상자는 적재 대상 여부가 불분명하여 제외함.\",\n  \"overall_confidence\": 0.5\n}"
+      ],
+      "parsed": {
+        "reference_object": "A4",
+        "items": [
+          {
+            "name": "보라·흰색 Calf Massager V3 상자",
+            "w_cm": 23,
+            "d_cm": 35,
+            "h_cm": 12,
+            "qty": 5,
+            "confidence": 0.7
+          },
+          {
+            "name": "대형 납작한 갈색 상자",
+            "w_cm": 60,
+            "d_cm": 40,
+            "h_cm": 12,
+            "qty": 3,
+            "confidence": 0.42
+          },
+          {
+            "name": "소형 포장 상자가 담긴 개방형 골판지 상자",
+            "w_cm": 30,
+            "d_cm": 24,
+            "h_cm": 8,
+            "qty": 1,
+            "confidence": 0.5
+          },
+          {
+            "name": "노랑·빨강 소형 포장 상자",
+            "w_cm": 5,
+            "d_cm": 11,
+            "h_cm": 4,
+            "qty": 9,
+            "confidence": 0.55
+          }
+        ],
+        "hidden_or_uncertain": "상단 흰 종이를 A4로 가정했으나 실제 규격은 확인되지 않음. 대형 갈색 상자는 가림과 화면 잘림으로 전체 치수·두께 및 동일 규격 여부가 불확실함. 소형 포장 상자는 보이는 것만 집계했으며 개방형 상자 내부에 포함되어 있으므로 적재 부피 중복 합산에 주의. 보이지 않는 뒤쪽 상자는 추가하지 않음. 배경 의자·청소기·받침대·플라스틱 상자는 적재 대상 여부가 불분명하여 제외함.",
+        "overall_confidence": 0.5
+      },
+      "error": null
+    }
+  ],
+  "credits": 8,
+  "seconds": 99.4,
+  "error": null
+}

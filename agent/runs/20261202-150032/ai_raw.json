@@ -1,0 +1,79 @@
+{
+  "provider": "manus",
+  "parsed": {
+    "reference_object": "none",
+    "items": [
+      {
+        "name": "생수병 비닐 묶음",
+        "w_cm": 28,
+        "d_cm": 35,
+        "h_cm": 22,
+        "qty": 19,
+        "confidence": 0.45
+      },
+      {
+        "name": "캔 음료 비닐 묶음",
+        "w_cm": 28,
+        "d_cm": 40,
+        "h_cm": 17,
+        "qty": 1,
+        "confidence": 0.4
+      },
+      {
+        "name": "갈색 골판지 상자",
+        "w_cm": 45,
+        "d_cm": 35,
+        "h_cm": 50,
+        "qty": 1,
+        "confidence": 0.25
+      }
+    ],
+    "hidden_or_uncertain": "A4 등 치수가 확인되는 기준 물체가 없어 모든 치수는 낮은 신뢰도의 추정값이다. 생수 묶음은 보이는 포장 경계를 기준으로 셌으나 뒤쪽과 하단 일부가 가려져 묶음 구분이 불확실하다. 오른쪽 골판지 상자는 화면 밖으로 잘려 전체 크기와 추가 상자 여부를 확인할 수 없다. 왼쪽 가장자리의 검은 물체는 종류와 개수를 판별하기 어려워 제외했다. 보이지 않는 뒤쪽 물품은 추가하지 않았다.",
+    "overall_confidence": 0.4
+  },
+  "attempts": [
+    {
+      "task_id": "icFkxXfgqiy6m3fZN9XAVc",
+      "status": "stopped",
+      "credit_usage": 5,
+      "texts": [
+        "{\n  \"reference_object\": \"none\",\n  \"items\": [\n    {\n      \"name\": \"생수병 비닐 묶음\",\n      \"w_cm\": 28,\n      \"d_cm\": 35,\n      \"h_cm\": 22,\n      \"qty\": 19,\n      \"confidence\": 0.45\n    },\n    {\n      \"name\": \"캔 음료 비닐 묶음\",\n      \"w_cm\": 28,\n      \"d_cm\": 40,\n      \"h_cm\": 17,\n      \"qty\": 1,\n      \"confidence\": 0.4\n    },\n    {\n      \"name\": \"갈색 골판지 상자\",\n      \"w_cm\": 45,\n      \"d_cm\": 35,\n      \"h_cm\": 50,\n      \"qty\": 1,\n      \"confidence\": 0.25\n    }\n  ],\n  \"hidden_or_uncertain\": \"A4 등 치수가 확인되는 기준 물체가 없어 모든 치수는 낮은 신뢰도의 추정값이다. 생수 묶음은 보이는 포장 경계를 기준으로 셌으나 뒤쪽과 하단 일부가 가려져 묶음 구분이 불확실하다. 오른쪽 골판지 상자는 화면 밖으로 잘려 전체 크기와 추가 상자 여부를 확인할 수 없다. 왼쪽 가장자리의 검은 물체는 종류와 개수를 판별하기 어려워 제외했다. 보이지 않는 뒤쪽 물품은 추가하지 않았다.\",\n  \"overall_confidence\": 0.4\n}"
+      ],
+      "parsed": {
+        "reference_object": "none",
+        "items": [
+          {
+            "name": "생수병 비닐 묶음",
+            "w_cm": 28,
+            "d_cm": 35,
+            "h_cm": 22,
+            "qty": 19,
+            "confidence": 0.45
+          },
+          {
+            "name": "캔 음료 비닐 묶음",
+            "w_cm": 28,
+            "d_cm": 40,
+            "h_cm": 17,
+            "qty": 1,
+            "confidence": 0.4
+          },
+          {
+            "name": "갈색 골판지 상자",
+            "w_cm": 45,
+            "d_cm": 35,
+            "h_cm": 50,
+            "qty": 1,
+            "confidence": 0.25
+          }
+        ],
+        "hidden_or_uncertain": "A4 등 치수가 확인되는 기준 물체가 없어 모든 치수는 낮은 신뢰도의 추정값이다. 생수 묶음은 보이는 포장 경계를 기준으로 셌으나 뒤쪽과 하단 일부가 가려져 묶음 구분이 불확실하다. 오른쪽 골판지 상자는 화면 밖으로 잘려 전체 크기와 추가 상자 여부를 확인할 수 없다. 왼쪽 가장자리의 검은 물체는 종류와 개수를 판별하기 어려워 제외했다. 보이지 않는 뒤쪽 물품은 추가하지 않았다.",
+        "overall_confidence": 0.4
+      },
+      "error": null
+    }
+  ],
+  "credits": 5,
+  "seconds": 90.9,
+  "error": null
+}

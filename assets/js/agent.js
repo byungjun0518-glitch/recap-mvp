@@ -10,6 +10,11 @@
       if (!data || !(data.run_count > 0) || !Array.isArray(data.recent)) return;
       set(document, 'agent-count', `${data.run_count}회`);
       set(document, 'agent-error', typeof data.mean_cbm_error_pct === 'number' ? `${data.mean_cbm_error_pct.toFixed(1)}%` : '실측 비교 전');
+      const basis = q('agent-basis');
+      if (basis && typeof data.error_basis === 'string' && data.error_basis.trim()) {
+        set(document, 'agent-basis', data.error_basis.trim());
+        basis.hidden = false;
+      }
       q('agent-recent').replaceChildren(...data.recent.slice(0, 3).map((run) => {
         const item = clone('tpl-agent-run');
         set(item, 'run-date', run.run_at ?? '');
