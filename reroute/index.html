@@ -2,13 +2,13 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1A2B25">
-  <meta name="description" content="운송 중 목적지 변경을 검토하는 ReCap 시연 화면입니다.">
+  <meta name="description" content="운송 중인 짐의 현재 위치·도착 예정 시간을 보고 목적지를 바꿔 보는 ReCap 시연 화면입니다.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ReCap Reroute — 목적지 변경">
-  <meta property="og:description" content="운송 중 목적지 변경을 검토하는 ReCap 시연 화면입니다.">
-  <title>ReCap Reroute — 목적지 변경</title>
+  <meta property="og:title" content="ReCap — 배송 현황">
+  <meta property="og:description" content="운송 중인 짐의 현재 위치·도착 예정 시간을 보고 목적지를 바꿔 보는 ReCap 시연 화면입니다.">
+  <title>ReCap — 배송 현황</title>
   <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,19 +23,19 @@
   <script src="../assets/js/data.js" defer></script>
   <script src="../assets/js/reroute.js" defer></script>
 </head>
-<body class="page-reroute context-move">
+<body data-feature="move" class="page-reroute context-move">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="demo-ribbon">데모 모드 · 모든 공간·가격·위치·상태는 예시 또는 시연 응답입니다 · 실제 실행 없음</div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <a class="wordmark" href="../"><img src="../assets/brand/wordmark-move-cap.svg" width="120" height="32" alt="ReCap 홈"></a>
       <span class="header-tagline">Reimagine Capacity.</span>
       <button class="menu-toggle" type="button" data-js="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">☰</button>
       <nav class="primary-nav" id="primary-nav" data-js="primary-nav" aria-label="주 메뉴">
         <a href="../space/">공간 찾기</a>
         <a href="../move/">운송 · Move</a>
         <a href="../dispatch/">배차 요청</a>
-        <a href="../reroute/" aria-current="page">목적지 변경</a>
+        <a href="../reroute/" aria-current="page">배송 현황</a>
         <a class="button button--outline" href="../provider/">공간 등록</a>
       </nav>
     </div>
@@ -43,34 +43,82 @@
   <main id="main">
     <section class="context-head">
       <div class="container">
-        <img src="../assets/brand/wordmark-white.svg" width="120" height="32" alt="recap">
-        <h1>운송 중 목적지 변경을 검토합니다.</h1>
-        <p>인제 → 서울 행사 물품 회수 운송 중, 서울 수령 공간 이용 불가. <span class="badge">시연용 예시</span></p>
+        <img src="../assets/brand/wordmark-white-move.svg" width="120" height="32" alt="recap">
+        <h1>내 짐, 지금 어디쯤 왔을까요.</h1>
+        <p>인제 → 서울 · 행사 물품 회수 운송 <span class="badge">시연용 예시</span></p>
       </div>
     </section>
     <div class="container narrow">
-      <section class="panel" aria-label="경로 요약">
-        <dl class="summary-table"><dt>출발</dt><dd>인제</dd><dt>현재 위치 (예시)</dt><dd>춘천 진입 전</dd><dt>기존 목적지</dt><dd>서울 · 수령 불가</dd></dl>
-        <div class="map-stage map-stage--route"><img src="../assets/img/map-reroute.svg" width="500" height="316" alt="인제에서 춘천·가평·남양주를 지나 서울로 가는 개략 경로"><span class="map-label" style="left:11.3%;top:78.8%">서울</span><span class="map-label" style="left:26.3%;top:70.0%">남양주</span><span class="map-label" style="left:44.4%;top:46.3%">가평</span><span class="map-label" style="left:58.1%;top:40.0%">춘천</span><span class="map-label" style="left:85.6%;top:16.3%">인제</span></div>
-        <p><small>개략 위치 · 실제 도로 경로 아님</small></p>
+      <section class="panel eta-card" aria-labelledby="eta-title">
+        <h2 id="eta-title" class="sr-only">도착 예정 시간과 현재 위치</h2>
+        <div class="eta-head">
+          <div>
+            <p class="eta-label"><span data-js="eta-dest">서울 (기존 목적지)</span> 도착 예정</p>
+            <p class="eta-time"><strong class="numeric" data-js="eta-time">12:30</strong> <span data-js="eta-remain">약 1시간 50분 남음</span></p>
+          </div>
+          <span class="badge">시연 값</span>
+        </div>
+        <dl class="summary-table">
+          <dt>현재 위치</dt><dd>강원 춘천시 부근 <small>(시·군 단위)</small></dd>
+          <dt>남은 거리</dt><dd data-js="eta-distance">약 75 km (개략)</dd>
+          <dt>위치 기준 시각</dt><dd>10:40 (시연)</dd>
+        </dl>
+        <p class="eta-preview" data-js="eta-preview" hidden></p>
+        <div class="map-stage map-stage--route">
+          <img src="../assets/img/map-reroute.svg" width="500" height="316" alt="인제에서 춘천·가평·남양주를 지나 서울로 가는 개략 경로와 현재 위치(춘천 부근)">
+          <svg class="route-progress" viewBox="0 0 500 316" aria-hidden="true"><polyline points="428,51 318,111" fill="none" stroke="#F2A33A" stroke-width="5" stroke-linecap="round"/></svg>
+          <span class="map-label" style="left:11.3%;top:78.8%">서울</span><span class="map-label" style="left:26.3%;top:70.0%">남양주</span><span class="map-label" style="left:44.4%;top:46.3%">가평</span><span class="map-label" style="left:58.1%;top:40.0%">춘천</span><span class="map-label" style="left:85.6%;top:16.3%">인제</span>
+          <span class="truck-marker" style="left:63.6%;top:35.1%"><span class="sr-only">현재 위치</span></span>
+        </div>
+        <p><small>개략 위치 · 실제 도로 경로 아님. 실서비스에서는 기사님 동의를 받아 기사 앱·내비의 위치와 예상 도착 시간을 연동하는 구조를 검토합니다(현재 연동 없음).</small></p>
       </section>
-      <section class="panel" aria-labelledby="cand-title">
-        <div class="panel-heading"><h2 id="cand-title">대체 공간 후보</h2><span class="badge">예시 후보</span></div>
-        <div class="candidate-list" data-js="reroute-candidates"></div>
+
+      <section class="panel" aria-labelledby="track-title">
+        <div class="panel-heading"><h2 id="track-title">배송 단계</h2><span class="badge">예시 기록</span></div>
+        <ol class="track-list">
+          <li data-state="done"><span class="track-time numeric">08:10</span><div><b>강원 인제군</b><p>상차 완료 · 행사 물품 회수</p></div></li>
+          <li data-state="done"><span class="track-time numeric">09:20</span><div><b>강원 인제군 → 춘천시 방면</b><p>이동 중</p></div></li>
+          <li data-state="current" aria-current="step"><span class="track-time numeric">10:40</span><div><b>강원 춘천시 부근</b><p>현재 위치 · 춘천 진입 전</p></div></li>
+          <li data-state="todo"><span class="track-time">예정</span><div><b>경기 가평군 · 남양주시</b><p>통과 예정</p></div></li>
+          <li data-state="todo"><span class="track-time numeric" data-js="track-arrive">12:30</span><div><b data-js="track-dest">서울 (기존 목적지)</b><p data-js="track-dest-note">도착 예정</p></div></li>
+        </ol>
+        <div class="alert-box" role="note">
+          <p><b>10:32 · 서울 수령 공간 이용 불가 알림</b><br>받을 곳이 사라졌습니다. 기사님이 이동하는 동안 대체 수령지를 정할 수 있습니다.</p>
+          <a class="button" href="#change-title">목적지 변경하기</a>
+        </div>
       </section>
+
+      <section class="panel" aria-labelledby="change-title">
+        <div class="panel-heading"><h2 id="change-title" tabindex="-1">목적지 변경</h2><span class="badge">예시 후보</span></div>
+        <div class="segmented" role="group" aria-label="변경 방법">
+          <button type="button" data-js="dest-mode" data-mode="list" aria-pressed="true">ReCap 등록 공간</button>
+          <button type="button" data-js="dest-mode" data-mode="custom" aria-pressed="false">직접 입력</button>
+        </div>
+        <div data-js="dest-list-panel">
+          <p><small>동선 위·가까운 순 · 도착 예정은 현재 위치 기준 시연 가정</small></p>
+          <div class="candidate-list" data-js="reroute-candidates"></div>
+        </div>
+        <form class="custom-dest" data-js="dest-custom-panel" hidden>
+          <div class="field"><label for="custom-dest">새 수령지 (시·군·구 + 장소명)</label><input id="custom-dest" type="text" data-js="custom-dest" maxlength="60" placeholder="예: 경기 구리시 ○○물류센터" autocomplete="off"></div>
+          <p><small>입력값은 이 화면에만 쓰이고 저장·전송되지 않습니다. 개인 이름·전화번호는 적지 마세요. 도착 예정 시간은 운송사가 경로를 확인한 뒤 표시됩니다.</small></p>
+          <div class="field-error" data-js="custom-error" role="alert" hidden></div>
+          <button class="button" type="submit" data-js="custom-apply">이 장소로 변경 검토</button>
+        </form>
+      </section>
+
       <section class="panel" aria-labelledby="approval-title">
         <h2 id="approval-title">확인 주체별 상태</h2>
         <div data-js="approval-statuses"></div>
-        <div class="field"><label for="driver-message">기사 안내 초안 (발송 안 됨 · 직접 수정 가능)</label><textarea id="driver-message" rows="3">목적지 변경을 검토 중입니다. 양측 확인 후 안내해 주세요.</textarea></div>
+        <div class="field"><label for="driver-message">기사 안내 초안 (발송 안 됨 · 직접 수정 가능)</label><textarea id="driver-message" data-js="driver-message" rows="3">목적지 변경을 검토 중입니다. 양측 확인 후 안내해 주세요.</textarea></div>
         <p><small>한쪽 승인만으로 목적지가 바뀌지 않습니다.</small></p>
         <div data-js="reroute-final"></div>
       </section>
       <aside class="demo-control" data-js="demo-control" aria-labelledby="control-title">
         <h2 id="control-title">시연 컨트롤 (상대방 응답 가정)</h2>
-        <p><small>실제 서비스에서는 공급자와 운송사가 각자 응답합니다. 아래 버튼은 그 응답을 가정해 화면을 바꿉니다.</small></p>
+        <p><small>실제 서비스에서는 수령지(공간 공급자)와 운송사가 각자 응답합니다. 아래 버튼은 그 응답을 가정해 화면을 바꿉니다.</small></p>
         <div class="actions">
-          <button class="button button--outline" type="button" data-js="demo-response" data-response="space" data-value="승인">공간 공급자 승인</button>
-          <button class="button button--outline" type="button" data-js="demo-response" data-response="space" data-value="거절">공간 공급자 거절</button>
+          <button class="button button--outline" type="button" data-js="demo-response" data-response="space" data-value="승인">수령지 승인</button>
+          <button class="button button--outline" type="button" data-js="demo-response" data-response="space" data-value="거절">수령지 거절</button>
           <button class="button button--outline" type="button" data-js="demo-response" data-response="carrier" data-value="승인">운송사 승인</button>
           <button class="button button--outline" type="button" data-js="demo-response" data-response="carrier" data-value="거절">운송사 거절</button>
         </div>
@@ -80,7 +128,7 @@
     <template data-js="tpl-candidate-card">
       <article class="candidate-card">
         <img data-js="candidate-image" src="" width="1200" height="900" alt="">
-        <div><h3 data-js="candidate-name"></h3><p data-js="candidate-meta"></p><button class="button button--outline" type="button" data-js="candidate-select">후보 선택</button></div>
+        <div><h3 data-js="candidate-name"></h3><p data-js="candidate-meta"></p><p class="candidate-eta" data-js="candidate-eta"></p><button class="button button--outline" type="button" data-js="candidate-select">후보 선택</button></div>
       </article>
     </template>
     <template data-js="tpl-approval">
@@ -96,7 +144,7 @@
     </template>
     <template data-js="tpl-final-ready">
       <div class="final-review">
-        <p><b>최종 검토 가능 (시연)</b> · <span data-js="final-space"></span> 선택 · 공급자·운송사 확인 완료(시연)</p>
+        <p><b>최종 검토 가능 (시연)</b> · <span data-js="final-space"></span> 선택 · 수령지·운송사 확인 완료(시연)</p>
         <label class="check"><input type="checkbox" data-js="user-confirm"> 목적지·조건·기사 안내 초안을 직접 확인했습니다.</label>
         <button class="button button--block" type="button" data-js="finalize" disabled>변경 검토 완료 (시연)</button>
         <p data-js="reroute-result" aria-live="polite"></p>
@@ -105,11 +153,18 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <a href="../"><img src="../assets/brand/wordmark-move-cap.svg" width="120" height="32" alt="ReCap 홈"></a>
       <p>남는 역량, 새로운 가치.</p>
       <nav aria-label="바닥글 메뉴"><a href="../space/">공간 찾기</a><a href="../move/">Move 계산</a><a href="../provider/">공간 등록</a></nav>
       <small>© ReCap</small>
     </div>
   </footer>
+  <nav class="tab-bar" data-js="tab-bar" aria-label="하단 메뉴">
+    <a class="tab-bar__item" href="../space/" data-group="space"><span class="tab-bar__icon" data-icon="warehouse" aria-hidden="true"></span><span>공간 찾기</span></a>
+    <a class="tab-bar__item" href="../move/" data-group="move"><span class="tab-bar__icon" data-icon="box" aria-hidden="true"></span><span>Move</span></a>
+    <a class="tab-bar__item" href="../dispatch/" data-group="move"><span class="tab-bar__icon" data-icon="truck" aria-hidden="true"></span><span>배차 요청</span></a>
+    <a class="tab-bar__item" href="../reroute/" data-group="move" aria-current="page"><span class="tab-bar__icon" data-icon="route" aria-hidden="true"></span><span>배송 현황</span></a>
+    <a class="tab-bar__item" href="../provider/" data-group="space"><span class="tab-bar__icon" data-icon="plus-square" aria-hidden="true"></span><span>공간 등록</span></a>
+  </nav>
 </body>
 </html>

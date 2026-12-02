@@ -104,3 +104,32 @@ input::placeholder, textarea::placeholder { color: #7C8781; }
 a.button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .field-error, .inline-status { overflow-wrap: anywhere; }
 input[aria-invalid="true"] { border: 2px solid var(--rc-color-danger) !important; background: var(--rc-color-danger-bg); }
+
+/* 12/2 수정: 입력칸 크기 통일 (Safari·iOS에서 select·date가 다른 높이로 그려지는 문제) */
+select { -webkit-appearance: none; appearance: none; height: 3.25rem; padding-right: 2.4rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23335C4B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .8rem center; background-size: 1.1rem; }
+input[type="date"], input[type="number"], input[type="text"] { height: 3.25rem; }
+input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; text-align: left; line-height: 1.2; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+input[type="date"]::-webkit-datetime-edit { padding: 0; }
+
+/* 12/2 수정: 기능별 워드마크 (cap 색상) — 공간 찾기·공간 등록 = 그린, 운송·배차·배송 현황 = 앰버 */
+body[data-feature="move"] .primary-nav a[aria-current="page"] { color: var(--rc-color-move-accent); }
+
+/* 12/2 수정: 모바일 하단 탭 바 (1023px 이하). 아래로 스크롤하면 숨고, 위로 올리면 다시 나타납니다. */
+.tab-bar { display: none; }
+@media (max-width: 1023px) {
+  .menu-toggle, .primary-nav, .primary-nav[data-open] { display: none !important; }
+  body { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+  .tab-bar { position: fixed; z-index: 40; left: .6rem; right: .6rem; bottom: calc(.5rem + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .15rem; padding: .35rem; border: 1px solid rgb(26 43 37 / 10%); border-radius: 1.6rem; background: rgb(255 255 255 / 86%); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); box-shadow: 0 10px 30px rgb(26 43 37 / 16%); transition: transform .28s ease, opacity .28s ease; }
+  .tab-bar[data-hidden] { transform: translateY(calc(100% + 1.2rem + env(safe-area-inset-bottom))); opacity: 0; pointer-events: none; }
+  .tab-bar__item { min-height: 3.4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; border-radius: 1.25rem; color: #4A5650; font-size: .68rem; font-weight: 700; line-height: 1.1; text-decoration: none; text-align: center; white-space: nowrap; }
+  .tab-bar__icon { width: 1.45rem; height: 1.45rem; background: currentColor; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .tab-bar__icon[data-icon="warehouse"] { -webkit-mask-image: url("../icons/warehouse.svg"); mask-image: url("../icons/warehouse.svg"); }
+  .tab-bar__icon[data-icon="box"] { -webkit-mask-image: url("../icons/box.svg"); mask-image: url("../icons/box.svg"); }
+  .tab-bar__icon[data-icon="truck"] { -webkit-mask-image: url("../icons/truck.svg"); mask-image: url("../icons/truck.svg"); }
+  .tab-bar__icon[data-icon="route"] { -webkit-mask-image: url("../icons/route.svg"); mask-image: url("../icons/route.svg"); }
+  .tab-bar__icon[data-icon="plus-square"] { -webkit-mask-image: url("../icons/plus-square.svg"); mask-image: url("../icons/plus-square.svg"); }
+  .tab-bar__item[aria-current="page"][data-group="space"] { color: var(--rc-color-brand-700); background: var(--rc-color-brand-100); }
+  .tab-bar__item[aria-current="page"][data-group="move"] { color: var(--rc-color-move-accent); background: var(--rc-color-move-accent-bg); }
+}
+@media (max-width: 359px) { .tab-bar__item { font-size: .6rem; } }

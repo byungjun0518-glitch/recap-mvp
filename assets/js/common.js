@@ -31,3 +31,25 @@
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
 })();
+
+// 12/2 수정: 모바일 하단 탭 바 — 아래로 스크롤하거나 입력칸을 쓰는 동안 숨기고, 위로 올리거나 맨 위·맨 아래에 닿으면 다시 보입니다.
+(() => {
+  'use strict';
+  const bar = document.querySelector('[data-js="tab-bar"]');
+  if (!bar) return;
+  let lastY = window.scrollY;
+  let typing = false;
+  const show = (visible) => bar.toggleAttribute('data-hidden', !visible);
+  const isField = (el) => el && el.matches?.('input:not([type="checkbox"]):not([type="radio"]), select, textarea');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 8;
+    if (typing) { lastY = y; return; }
+    if (y < 80 || atBottom) show(true);
+    else if (y > lastY + 6) show(false);
+    else if (y < lastY - 6) show(true);
+    lastY = y;
+  }, { passive: true });
+  document.addEventListener('focusin', (event) => { if (isField(event.target)) { typing = true; show(false); } });
+  document.addEventListener('focusout', (event) => { if (isField(event.target)) { typing = false; } });
+})();

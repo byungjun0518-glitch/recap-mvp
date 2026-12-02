@@ -86,3 +86,39 @@
 /* main에서 병합: 시연 컨트롤 패널 */
 .demo-control { border: 2px dashed var(--rc-color-border-strong); background: var(--rc-color-surface-subtle); border-radius: var(--rc-radius-lg); padding: var(--rc-space-4); }
 .demo-control h2 { font-size: var(--rc-text-lg); }
+
+/* 12/2 수정: 배송 현황 (현재 위치·도착 예정·배송 단계·목적지 변경 방식) */
+.page-reroute .eta-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.page-reroute .eta-label { margin: 0; color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); font-weight: 700; }
+.page-reroute .eta-time { margin: .1rem 0 .9rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; }
+.page-reroute .eta-time strong { color: var(--rc-color-brand-950); font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1; letter-spacing: -.03em; }
+.page-reroute .eta-time span { color: var(--rc-color-move-accent); font-weight: 800; }
+.page-reroute .eta-preview { padding: .7rem .9rem; border-left: 4px solid var(--rc-move-fill); border-radius: var(--rc-radius-sm); background: #FFF8ED; font-size: var(--rc-text-sm); font-weight: 600; }
+.page-reroute .map-stage--route { position: relative; }
+.page-reroute .route-progress { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.page-reroute .truck-marker { position: absolute; z-index: 3; width: 1.7rem; height: 1.7rem; transform: translate(-50%, -50%); border: 3px solid #fff; border-radius: 50%; background: var(--rc-move-fill); box-shadow: 0 0 0 6px rgb(242 163 58 / 28%), 0 3px 10px rgb(26 43 37 / 25%); }
+.page-reroute .truck-marker::after { content: ""; position: absolute; inset: 4px; background: var(--rc-color-brand-950); -webkit-mask: url("../../icons/truck.svg") center / contain no-repeat; mask: url("../../icons/truck.svg") center / contain no-repeat; }
+@media (prefers-reduced-motion: no-preference) { .page-reroute .truck-marker { animation: rc-pulse 2s ease-in-out infinite; } }
+@keyframes rc-pulse { 50% { box-shadow: 0 0 0 11px rgb(242 163 58 / 12%), 0 3px 10px rgb(26 43 37 / 25%); } }
+.page-reroute .track-list { margin: .5rem 0 1rem; padding: 0; list-style: none; }
+.page-reroute .track-list li { position: relative; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: .9rem; padding: 0 0 1rem 1.4rem; }
+.page-reroute .track-list li::before { content: ""; position: absolute; left: .3rem; top: .35rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--rc-color-border-strong); }
+.page-reroute .track-list li:not(:last-child)::after { content: ""; position: absolute; left: .6rem; top: 1.15rem; bottom: .15rem; width: 2px; background: var(--rc-color-border); }
+.page-reroute .track-list li[data-state="done"]::before { background: var(--rc-color-brand-700); }
+.page-reroute .track-list li[data-state="done"]::after { background: var(--rc-color-brand-300); }
+.page-reroute .track-list li[data-state="current"]::before { left: .1rem; top: .15rem; width: 1.1rem; height: 1.1rem; background: var(--rc-move-fill); box-shadow: 0 0 0 4px rgb(242 163 58 / 25%); }
+.page-reroute .track-list li[data-state="todo"] { color: var(--rc-color-text-muted); }
+.page-reroute .track-list p { margin: 0; font-size: var(--rc-text-sm); color: var(--rc-color-text-muted); }
+.page-reroute .track-time { font-size: var(--rc-text-sm); font-weight: 700; }
+.page-reroute .alert-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .9rem 1rem; border: 1px solid #F1C5C1; border-radius: var(--rc-radius-md); background: var(--rc-color-danger-bg); }
+.page-reroute .alert-box p { margin: 0; }
+.page-reroute .segmented { display: inline-grid; grid-template-columns: 1fr 1fr; gap: .25rem; margin-bottom: .9rem; padding: .25rem; border-radius: var(--rc-radius-pill); background: var(--rc-color-surface-subtle); border: 1px solid var(--rc-color-border); }
+.page-reroute .segmented button { min-height: 44px; padding: .4rem 1rem; border: 0; border-radius: var(--rc-radius-pill); background: transparent; color: var(--rc-color-text-muted); font-weight: 700; cursor: pointer; }
+.page-reroute .segmented button[aria-pressed="true"] { background: var(--rc-move-fill); color: var(--rc-color-brand-950); }
+.page-reroute .candidate-eta { color: var(--rc-color-move-accent) !important; font-weight: 700; }
+.page-reroute .custom-dest { display: grid; gap: .5rem; }
+.page-reroute .custom-dest .button { justify-self: start; border-color: var(--rc-move-fill); background: var(--rc-move-fill); color: var(--rc-color-brand-950); }
+@media (max-width: 767px) {
+  .page-reroute .segmented { display: grid; }
+  .page-reroute .alert-box .button, .page-reroute .custom-dest .button { width: 100%; }
+}

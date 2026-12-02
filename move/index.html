@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1A2B25">
   <meta name="description" content="상자 규격으로 CBM·무게와 차종 후보를 계산하는 ReCap 시연 화면입니다.">
   <meta property="og:type" content="website">
@@ -23,19 +23,19 @@
   <script src="../assets/js/data.js" defer></script>
   <script src="../assets/js/move.js" defer></script>
 </head>
-<body class="page-move context-move">
+<body data-feature="move" class="page-move context-move">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="demo-ribbon">데모 모드 · 모든 공간·가격·위치·상태는 예시 또는 시연 응답입니다 · 실제 실행 없음</div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <a class="wordmark" href="../"><img src="../assets/brand/wordmark-move-cap.svg" width="120" height="32" alt="ReCap 홈"></a>
       <span class="header-tagline">Reimagine Capacity.</span>
       <button class="menu-toggle" type="button" data-js="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">☰</button>
       <nav class="primary-nav" id="primary-nav" data-js="primary-nav" aria-label="주 메뉴">
         <a href="../space/">공간 찾기</a>
         <a href="../move/" aria-current="page">운송 · Move</a>
         <a href="../dispatch/">배차 요청</a>
-        <a href="../reroute/">목적지 변경</a>
+        <a href="../reroute/">배송 현황</a>
         <a class="button button--outline" href="../provider/">공간 등록</a>
       </nav>
     </div>
@@ -43,7 +43,7 @@
   <main id="main">
     <section class="context-head">
       <div class="container">
-        <img src="../assets/brand/wordmark-white.svg" width="120" height="32" alt="recap">
+        <img src="../assets/brand/wordmark-white-move.svg" width="120" height="32" alt="recap">
         <p class="context-tagline">Easy call. Easy move.</p>
         <h1>짐의 수치를 입력하면, 부피와 차종 후보를 계산합니다.</h1>
         <p>아래 예시 값은 자유롭게 수정할 수 있습니다.</p>
@@ -116,11 +116,18 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="../"><img src="../assets/brand/wordmark-green.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <a href="../"><img src="../assets/brand/wordmark-move-cap.svg" width="120" height="32" alt="ReCap 홈"></a>
       <p>남는 역량, 새로운 가치.</p>
       <nav aria-label="바닥글 메뉴"><a href="../space/">공간 찾기</a><a href="../move/">Move 계산</a><a href="../provider/">공간 등록</a></nav>
       <small>© ReCap</small>
     </div>
   </footer>
+  <nav class="tab-bar" data-js="tab-bar" aria-label="하단 메뉴">
+    <a class="tab-bar__item" href="../space/" data-group="space"><span class="tab-bar__icon" data-icon="warehouse" aria-hidden="true"></span><span>공간 찾기</span></a>
+    <a class="tab-bar__item" href="../move/" data-group="move" aria-current="page"><span class="tab-bar__icon" data-icon="box" aria-hidden="true"></span><span>Move</span></a>
+    <a class="tab-bar__item" href="../dispatch/" data-group="move"><span class="tab-bar__icon" data-icon="truck" aria-hidden="true"></span><span>배차 요청</span></a>
+    <a class="tab-bar__item" href="../reroute/" data-group="move"><span class="tab-bar__icon" data-icon="route" aria-hidden="true"></span><span>배송 현황</span></a>
+    <a class="tab-bar__item" href="../provider/" data-group="space"><span class="tab-bar__icon" data-icon="plus-square" aria-hidden="true"></span><span>공간 등록</span></a>
+  </nav>
 </body>
 </html>

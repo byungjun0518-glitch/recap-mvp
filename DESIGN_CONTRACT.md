@@ -41,6 +41,11 @@
 | `hidden`, `disabled` | 오류·결과 영역, `finalize` 등 |
 | `style.left/top` | `map-pin` |
 
+## 12/2 추가 (병준 실기기 확인 반영)
+- **워드마크 cap 색상:** 공간 찾기·공간 등록·홈 = `wordmark-space.svg`(cap 그린 #335C4B) / 운송·배차 요청·배송 현황 = `wordmark-move-cap.svg`(cap 앰버 #F2A33A). 어두운 배경은 `wordmark-white-space.svg`(cap #9DB5A8)·`wordmark-white-move.svg`. `body[data-feature="space|move"]`로 기능 구분.
+- **하단 탭 바:** 1023px 이하에서 `[data-js="tab-bar"]`가 햄버거 메뉴를 대신합니다. 아래로 스크롤·입력 중이면 `data-hidden`이 붙어 숨고, 위로 스크롤·맨 위·맨 아래에서 보입니다. 아이콘은 `.tab-bar__icon[data-icon]` + CSS mask(색은 currentColor). 6개 페이지에 같은 마크업.
+- **Reroute = "배송 현황":** URL `/reroute/`는 유지. 메뉴 이름만 "배송 현황".
+
 ## data-js 목록
 | 페이지 | data-js | 역할 | 안에 있어야 함 / 비고 |
 |---|---|---|---|
@@ -73,6 +78,12 @@
 | 배차 | `dispatch-origin`, `dispatch-destination`, `dispatch-date`, `dispatch-cargo`, `dispatch-size`, `dispatch-note` | 입력 | |
 | 배차 | `dispatch-summary` | 초안 영역 (`tabindex="-1"`) | `sum-route`, `sum-date`, `sum-cargo`, `sum-note`, `sum-ru` |
 | Reroute | `reroute-candidates`, `approval-statuses`, `reroute-final` | 자리 | |
+| Reroute | `eta-dest`, `eta-time`, `eta-remain`, `eta-distance`, `eta-preview` | 도착 예정 카드(시연 값) | |
+| Reroute | `track-arrive`, `track-dest`, `track-dest-note` | 배송 단계 마지막 줄 | |
+| Reroute | `dest-mode` (`data-mode="list/custom"`, `aria-pressed`) | 등록 공간/직접 입력 전환 | |
+| Reroute | `dest-list-panel`, `dest-custom-panel`(`<form>`), `custom-dest`, `custom-error`, `custom-apply` | 목적지 변경 방식 | |
+| Reroute | `candidate-eta` | 후보별 거리·도착 예정 | `tpl-candidate-card` 안 |
+| 공통 | `tab-bar` | 모바일 하단 탭 | |
 | Reroute | `tpl-candidate-card` | 후보 템플릿 | `candidate-image`, `candidate-name`, `candidate-meta`, `candidate-select` |
 | Reroute | `tpl-approval` | 상태 줄 템플릿 | `approval-name`, `approval-pill`, `approval-note` |
 | Reroute | `demo-control`, `demo-response` | 시연 컨트롤 패널과 버튼 | `data-response`, `data-value`. 사용자 버튼과 구분되게 디자인 |

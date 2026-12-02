@@ -25,7 +25,7 @@
 .page-space .page-head{padding-top:clamp(1.75rem,3.5vw,3rem)}
 .page-space .page-head h1{max-width:54rem;margin-bottom:.55rem;color:var(--rc-color-brand-950);font-size:clamp(2rem,4vw,3.25rem)}
 .page-space .page-head>p{color:var(--rc-color-text-muted)}
-.page-space .search-bar{grid-template-columns:1.05fr 1fr 1fr 1.15fr auto;gap:.75rem;padding:1rem;box-shadow:var(--rc-shadow-card)}
+.page-space .search-bar{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr) auto;gap:.75rem;padding:1rem;box-shadow:var(--rc-shadow-card)}
 .page-space .search-bar .field label{display:flex;align-items:center;gap:.35rem;font-size:.78rem}
 .page-space .search-bar .icon{width:19px;height:19px}
 .page-space .search-bar .button{min-width:11.5rem;white-space:nowrap}
@@ -55,7 +55,7 @@
 .page-space .confirm-dialog h2{font-size:var(--rc-heading-md)}
 @media(max-width:1023px){.page-space .search-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.page-space .search-bar .button{grid-column:1/-1}.page-space .space-layout{grid-template-columns:minmax(0,1fr) minmax(260px,.85fr)}.page-space .listing-card{grid-template-columns:1fr}.page-space .listing-card>img{height:auto;min-height:0;aspect-ratio:1.7}}
 @media(max-width:767px){
- .page-space .page-head{padding-top:1.5rem}.page-space .search-bar{grid-template-columns:1fr 1fr;gap:.7rem;padding:.85rem}
+ .page-space .page-head{padding-top:1.5rem}.page-space .search-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem;padding:.85rem}
  .page-space .search-bar .field:first-child,.page-space .search-bar .field:nth-child(4),.page-space .search-bar .button{grid-column:1/-1}
  .page-space .space-layout{grid-template-columns:1fr}.page-space .map-panel{position:static;grid-row:1}
  .page-space .map-stage{max-width:min(100%,360px)}
@@ -65,3 +65,10 @@
  .page-space .confirm-dialog .actions{flex-direction:column-reverse}
 }
 @media(max-width:380px){.page-space .listing-card{grid-template-columns:1fr}.page-space .listing-card>img{width:100%;height:auto;aspect-ratio:1.7}}
+
+/* 12/2 수정: 검색 칸 정렬 — 라벨 한 줄, 입력칸 같은 높이, 날짜 칸이 패널 밖으로 넘치지 않게 */
+.page-space .search-bar .field{min-width:0}
+.page-space .search-bar .field label{min-height:1.5rem;white-space:nowrap}
+.page-space .search-bar input,.page-space .search-bar select{height:3.25rem;min-height:3.25rem}
+.page-space .search-bar .button{height:3.25rem;min-height:3.25rem}
+@media(max-width:767px){.page-space .search-bar input[type="date"]{font-size:.95rem;padding-inline:.65rem}}
