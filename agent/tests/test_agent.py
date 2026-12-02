@@ -477,6 +477,18 @@ class Eval(unittest.TestCase):
         rows = recap_eval.evaluate([{"run_id": "r1", "mode": "real", "cbm_final": "0.238"}], [{"run_id": "r1", "true_cbm": "0.2279"}], d)
         self.assertEqual(f'{rows[0]["error_pct"]:.1f}', "4.3")           # log.csv 반올림값(0.238)이면 4.4 가 됨
 
+    def test_recent_excludes_defective_reuse_demo(self):
+        d = Path(tempfile.mkdtemp())
+        log = []
+        for rid, prov, mode in (("r1", "manus", "real"), ("r2", "manus", "real"), ("r3", "reuse", "real"), ("r4", "manus", "demo"), ("r5", "manus", "real")):
+            (d / rid).mkdir()
+            (d / rid / "result.json").write_text(json.dumps({"cbm_final": 0.5, "recommended": "1톤", "flags": [], "items": [
+                {"name": "x", "w_cm": 1, "d_cm": 1, "h_cm": 1, "qty": 1, "confidence": 0.5}]}), encoding="utf-8")
+            log.append({"run_id": rid, "run_at": "t", "mode": mode, "provider": prov, "status": "완료", "box_count": "1"})
+        truth = [{"run_id": "r5", "condition": "A4없음+실측1개(결함)"}]
+        got = recap_eval.recent_from_log(log, truth, d)
+        self.assertEqual(len(got), 2)                                     # r1, r2 만: r3 reuse, r4 demo, r5 결함 제외
+
     def test_condition_groups_and_site_basis(self):
         log = [{"run_id": "a", "mode": "real", "cbm_final": "1.1"}, {"run_id": "b", "mode": "real", "cbm_final": "1.3"},
                {"run_id": "c", "mode": "real", "cbm_final": "3.0"}]

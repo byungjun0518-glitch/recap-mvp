@@ -15,6 +15,25 @@ BASIS_CONDITION = "A4있음"      # 사이트의 평균 오차는 A4 기준 촬�
 DEFECT_MARK = "(결함)"          # 실험 결함 행은 표에는 남기고 요약에서는 뺀다
 
 
+def recent_from_log(log_rows, truth_rows, runs_dir, limit=3):
+    """사이트 '최근 결과': 실제 Manus 실행 중 최신 limit건. 재계산(reuse)·데모·중단·'(결함)' 조건 실행은 뺀다."""
+    defective = {r["run_id"].strip() for r in truth_rows if DEFECT_MARK in (r.get("condition") or "")}
+    picked = [r for r in log_rows if r.get("mode") == "real" and r.get("provider") != "reuse"
+              and r.get("status") in ("완료", "확인 필요") and r["run_id"] not in defective]
+    out = []
+    for r in sorted(picked, key=lambda r: r["run_id"], reverse=True)[:limit]:
+        try:
+            res = json.loads((Path(runs_dir) / r["run_id"] / "result.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        out.append({"run_at": r["run_at"], "box_count": int(r["box_count"]), "cbm": round(res["cbm_final"], 2),
+                    "vehicle": res.get("recommended") or "복수 차량·확인 필요",
+                    "status": "사람 확인 필요" if res.get("flags") else "초안 저장",
+                    "boxes": [{"name": i["name"], "length_cm": i["w_cm"], "width_cm": i["d_cm"], "height_cm": i["h_cm"], "qty": i["qty"],
+                               "kg_each": None, "confidence": i.get("confidence")} for i in res.get("items", [])]})
+    return out
+
+
 def by_condition(rows):
     out = {}
     for r in rows:
@@ -61,7 +80,9 @@ def main(argv=None):
     if not Path(args.log).is_file():
         print("runs/log.csv 가 없습니다. 먼저 에이전트를 실행하세요.")
         return 1
-    rows = evaluate(read_csv(args.log), read_csv(args.truth) if Path(args.truth).is_file() else [], Path(args.log).parent)
+    log_rows = read_csv(args.log)
+    truth_rows = read_csv(args.truth) if Path(args.truth).is_file() else []
+    rows = evaluate(log_rows, truth_rows, Path(args.log).parent)
     if not rows:
         print("합칠 행이 없습니다. ground_truth.csv 에 'run_id,true_cbm' 을 입력했는지 확인하세요(데모 실행은 제외).")
         return 1
@@ -84,6 +105,7 @@ def main(argv=None):
         else:
             data["mean_cbm_error_pct"] = None
             data.pop("error_basis", None)
+        data["recent"] = recent_from_log(log_rows, truth_rows, Path(args.log).parent)
         p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("agent-results.json 갱신: mean_cbm_error_pct=%s (%s)" % (data["mean_cbm_error_pct"], data.get("error_basis", "A4있음 행 없음")))
     return 0
