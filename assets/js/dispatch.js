@@ -8,6 +8,7 @@
   const hasMove = Number.isFinite(move?.cbm) && Number.isFinite(move?.kg);
   const space = load('flowSpace');
   const hasSpace = !!space?.name;
+  if (hasMove) set(document, 'dispatch-title', 'Move 계산값으로 요청 초안을 채웠습니다.');
   if (hasMove || hasSpace) {
     q('flow-panel').hidden = false;
     qa('flow-step').forEach((item) => {
@@ -81,7 +82,7 @@
     if (!origin || !destination) return;
     set(document, 'sum-route', `${origin} → ${destination}`);
     set(document, 'sum-date', q('dispatch-date').value ? q('dispatch-date').value.replace('T', ' ') : '미정');
-    set(document, 'sum-cargo', `${q('dispatch-cargo').value} · ${q('dispatch-size').value}`);
+    set(document, 'sum-cargo', `${q('dispatch-cargo').value} · ${hasMove && q('dispatch-size').value === '모름' ? 'Move 계산값 있음' : q('dispatch-size').value}`);
     set(document, 'sum-note', q('dispatch-note').value || '없음');
     const [cbm, kg, pallets] = ['dispatch-cbm', 'dispatch-kg', 'dispatch-pallets'].map(num);
     const parts = [cbm !== null && `${cbm.toFixed(2)} CBM`, kg !== null && `${fmt(kg)} kg`, pallets !== null && `${pallets}팔레트`,
