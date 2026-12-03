@@ -9,6 +9,12 @@
   const dialog = q('confirm-dialog');
   let pending = false;
   let palletCbm = null; // units.json을 읽은 뒤에만 검색합니다.
+  // Move 계산값이 있을 때만 배차 요청 버튼과 안내를 보여 줍니다(두 곳이 같은 조건을 씁니다).
+  const fromMove = () => {
+    const cbm = Number(new URLSearchParams(location.search).get('cbm'));
+    const move = load('move');
+    return Number.isFinite(cbm) && cbm > 0 && !!move && Number.isFinite(move.cbm) && Number.isFinite(move.kg);
+  };
 
   const iso = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const today = new Date();
@@ -104,7 +110,11 @@
       set(card, 'card-total', `₩${fmt(total)}`);
       set(card, 'card-basis', `${pallets}팔레트×${days}일 가정 · 실제 견적 아님`);
       q('card-open', card).dataset.space = space.id;
+      const withMove = fromMove();
       q('card-dispatch', card).dataset.space = space.id;
+      q('card-dispatch', card).hidden = !withMove;
+      // Move 없이 온 경우 예약 요청이 하나뿐인 채운 버튼, Move를 거쳤으면 배차 요청이 채운 버튼
+      q('card-open', card).classList.toggle('button--outline', withMove);
       return card;
     }));
     q('map-pins').replaceChildren(...found.map((space) => {
@@ -190,7 +200,7 @@
     palletCbm = units.pallet_cbm;
     set(document, 'pallet-basis', `팔레트 수 = CBM ÷ ${palletCbm} (가정) 올림`);
     const move = load('move');
-    if (passed > 0 && move && Number.isFinite(move.kg)) {
+    if (fromMove()) {
       const flow = q('space-flow');
       flow.hidden = false;
       flow.textContent = `Move 계산값: ${Number(move.cbm).toFixed(2)} CBM · ${fmt(move.kg)} kg → 필요 ${palletsFor(passed)}팔레트. 공간을 고르면 배차 요청서로 이어집니다.`;
