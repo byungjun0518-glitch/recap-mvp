@@ -105,7 +105,7 @@
 { "run_count": 0, "mean_cbm_error_pct": null,
   "recent": [ { "run_at": "2026-12-02 14:00", "box_count": 0, "cbm": 0.0, "vehicle": "", "status": "" } ] }
 ```
-`recent`는 최신 실행이 앞입니다. Move의 '사진으로 시작'은 `recent` 항목의 선택 필드 `boxes`를 읽습니다.
+`recent`는 최신 실행이 앞입니다. Move의 '사진으로 시작'은 선택 필드 `example_run`(README 3절 예시 실행: `run_id`·`run_at`·`basis`·`error_pct`·`boxes`)이 있으면 그것을, 없으면 `recent` 항목의 선택 필드 `boxes`를 읽습니다. `kg_each`가 `null`이면 상자당 10kg로 가정하고 '가정 10kg · 확인 필요'로 표시합니다. 선택 필드 `error_basis`(예: "A4 기준 촬영 n=7")는 홈의 평균 오차 아래에 작게 표시됩니다.
 
 ```json
 "boxes": [ { "name": "", "length_cm": 0, "width_cm": 0, "height_cm": 0, "qty": 0, "kg_each": null, "confidence": 0.0 } ]

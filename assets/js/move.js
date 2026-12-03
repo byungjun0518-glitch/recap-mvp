@@ -13,16 +13,17 @@
     ? stored.map((box) => box.map((value) => value ?? NaN))
     : DEFAULTS.map((box) => [...box]);
   let calculation = null;
-  // 칸별 값의 출처: { ai: true, confidence } = AI 추정, { ai: false } = 사용자 확인, null = 표시 없음
+  // 칸별 값의 출처: { ai: true, confidence } = AI 추정, { assumed: true } = 가정값(에이전트와 같은 상자당 10kg), { ai: false } = 사용자 확인, null = 표시 없음
+  const ASSUMED_KG = 10;
   const storedSources = load('boxSources');
   let sources = boxes.map((box, row) => storedSources?.[row] ?? box.map(() => null));
   const persist = () => { save('boxes', boxes); save('boxSources', sources); };
-  const hasAI = () => sources.some((row) => row.some((source) => source?.ai));
+  const hasAI = () => sources.some((row) => row.some((source) => source?.ai || source?.assumed));
   const showSource = (badge, source) => {
     badge.hidden = !source;
     if (!source) return;
-    badge.dataset.source = source.ai ? 'ai' : 'user';
-    badge.textContent = !source.ai ? '사용자 확인'
+    badge.dataset.source = source.assumed ? 'assumed' : source.ai ? 'ai' : 'user';
+    badge.textContent = source.assumed ? `가정 ${ASSUMED_KG}kg · 확인 필요` : !source.ai ? '사용자 확인'
       : `AI 추정 · 신뢰도 ${Number.isFinite(source.confidence) ? `${Math.round(source.confidence * 100)}%` : '미기록'}`;
   };
 
@@ -188,26 +189,57 @@
     location.href = '../dispatch/';
   });
 
-  // '사진으로 시작': 에이전트가 남긴 가장 최근 실행의 상자 규격을 불러옵니다. 사이트는 사진을 받지 않습니다.
+  // '사진으로 시작': README 3절 예시 실행(agent-results.json 의 example_run)을 불러옵니다. 없으면 가장 최근 실행을 씁니다.
+  // 사이트는 사진을 받지 않습니다. 무게를 모르면(kg_each 없음) 에이전트와 같이 상자당 10kg로 가정하고 '확인 필요'로 표시합니다.
   const BOX_KEYS = ['name', 'length_cm', 'width_cm', 'height_cm', 'qty', 'kg_each'];
+  const hasBoxes = (item) => Array.isArray(item?.boxes) && item.boxes.length;
+  const shortTime = (text) => {
+    const match = /(\d{4})-(\d{1,2})-(\d{1,2}) (\d{1,2}:\d{2})/.exec(String(text ?? ''));
+    return match ? `${Number(match[2])}/${Number(match[3])} ${match[4]}` : '';
+  };
   q('photo-start').addEventListener('click', async () => {
     q('photo-empty').hidden = true;
     let run;
+    let example = false;
     try {
       const response = await fetch('../assets/agent-results.json', { cache: 'no-store' });
       const data = response.ok ? await response.json() : null;
-      run = data?.recent?.find((item) => Array.isArray(item?.boxes) && item.boxes.length);
+      if (hasBoxes(data?.example_run)) { run = data.example_run; example = true; }
+      else run = data?.recent?.find(hasBoxes);
     } catch { run = null; }
     if (!run) { q('photo-empty').hidden = false; set(document, 'photo-status', ''); return; }
-    boxes = run.boxes.map((box, index) => BOX_KEYS.map((key, column) => (column === 0
-      ? String(box[key] || `상자 ${index + 1}`)
-      : (typeof box[key] === 'number' && Number.isFinite(box[key]) ? box[key] : NaN))));
-    sources = run.boxes.map((box) => BOX_KEYS.map((key) => (box[key] === undefined || box[key] === null || box[key] === ''
-      ? null : { ai: true, confidence: box.confidence })));
+    let assumed = false;
+    boxes = run.boxes.map((box, index) => BOX_KEYS.map((key, column) => {
+      if (column === 0) return String(box[key] || `상자 ${index + 1}`);
+      if (typeof box[key] === 'number' && Number.isFinite(box[key])) return box[key];
+      if (column === 5) { assumed = true; return ASSUMED_KG; }
+      return NaN;
+    }));
+    sources = run.boxes.map((box) => BOX_KEYS.map((key, column) => {
+      const known = !(box[key] === undefined || box[key] === null || box[key] === '');
+      if (column === 5 && !known) return { assumed: true };
+      return known ? { ai: true, confidence: box.confidence } : null;
+    }));
     renderRows();
     q('calc-error').hidden = true;
     changed();
-    set(document, 'photo-status', `${run.run_at ?? '최근'} 에이전트 실행 결과를 채웠습니다. 값을 확인·수정한 뒤 계산해 주세요.`);
+    const time = shortTime(run.run_at);
+    const weight = assumed ? ` 무게는 상자당 ${ASSUMED_KG}kg 가정입니다.` : '';
+    set(document, 'photo-status', example
+      ? `예시 실행(${[time, run.basis, Number.isFinite(run.error_pct) ? `실측 대비 오차 ${run.error_pct}%` : ''].filter(Boolean).join(', ')}) 결과를 채웠습니다.${weight} 확인·수정 후 계산해 주세요.`
+      : `${time || '최근'} 에이전트 실행 결과를 채웠습니다.${weight} 확인·수정 후 계산해 주세요.`);
+  });
+
+  // '예시값으로 되돌리기': 기본 예시값(4.40 CBM·552 kg)으로 돌리고 세션 저장값·배지를 지웁니다.
+  q('photo-reset').addEventListener('click', () => {
+    boxes = DEFAULTS.map((box) => [...box]);
+    sources = boxes.map((box) => box.map(() => null));
+    ['boxes', 'boxSources', 'move', 'dispatchRU'].forEach(drop);
+    renderRows();
+    q('calc-error').hidden = true;
+    q('photo-empty').hidden = true;
+    set(document, 'photo-status', '예시값으로 되돌렸습니다.');
+    calculate();
   });
 
   renderRows();
