@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="../assets/css/pages/reroute.css">
   <script src="../assets/js/config.js" defer></script>
   <script src="../assets/js/common.js" defer></script>
+  <script src="../assets/js/handoff.js" defer></script>
   <script src="../assets/js/data.js" defer></script>
   <script src="../assets/js/reroute.js" defer></script>
 </head>
@@ -136,6 +137,10 @@
       <div class="approval-item">
         <div><b data-js="approval-name"></b><small data-js="approval-note"></small></div>
         <span class="badge" data-js="approval-pill"></span>
+        <details class="approval-handoff" data-js="approval-handoff" hidden>
+          <summary>공유될 입고 준비서 보기</summary>
+          <div data-js="approval-handoff-body"></div>
+        </details>
       </div>
     </template>
     <template data-js="tpl-final-pending">

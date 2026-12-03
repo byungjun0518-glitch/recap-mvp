@@ -14,6 +14,7 @@
   let customName = '';
   let approvals = { space: '대기', carrier: '대기' };
   let finalized = null; // 변경 완료된 목적지 정보
+  let units = null;
 
   const clock = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
   const remain = (min) => (min >= 60 ? `약 ${Math.floor(min / 60)}시간${min % 60 ? ` ${min % 60}분` : ''} 남음` : `약 ${min}분 남음`);
@@ -51,6 +52,43 @@
     }
   }
 
+  // 공간 공급자 행 아래에 공유될 입고 준비서를 보여 줍니다(ReCap 등록 공간 후보일 때만).
+  const isoDay = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  function buildHandoff() {
+    if (selected === 'custom') return null;
+    const space = spaces.find((item) => item.id === selected);
+    const route = ROUTE[space.id];
+    const move = window.ReCap.load('move');
+    const hasMove = Number.isFinite(move?.cbm) && Number.isFinite(move?.kg);
+    const day = isoDay(new Date());
+    return window.ReCap.handoff.build({
+      source: '목적지 변경',
+      space: { name: space.name, region: space.region },
+      period: { from: day, to: '', days: null },
+      pallets: hasMove && Number.isFinite(units?.pallet_cbm) ? Math.ceil(move.cbm / units.pallet_cbm) : 4,
+      cargo: { item: '박스·행사 물품', pallets: hasMove && Number.isFinite(units?.pallet_cbm) ? Math.ceil(move.cbm / units.pallet_cbm) : 4 },
+      move: hasMove ? move : null,
+      origin: hasMove ? undefined : 'demo',
+      inbound: { date: `${day} ${clock(BASE_MIN + route.min)}`, method: 'ReCap 배차', unloading: '공급자 확인 요청' },
+      dispatch: { vehicle: hasMove ? move.vehicle || '' : '' },
+      eta: `${clock(BASE_MIN + route.min)} (현재 위치 기준 시연 가정)`,
+      reason: '기존 서울 수령 공간 이용 불가(10:32 알림)로 목적지 변경 검토'
+    });
+  }
+  function attachHandoff(row, key) {
+    const details = q('approval-handoff', row);
+    if (key !== 'space') return;
+    if (selected === 'custom') {
+      const note = document.createElement('p');
+      note.className = 'handoff-none';
+      note.textContent = 'ReCap 등록 공간이 아니어서 공급자 공유 없음';
+      details.replaceWith(note);
+      return;
+    }
+    details.hidden = false;
+    window.ReCap.handoff.render(buildHandoff(), q('approval-handoff-body', details));
+  }
+
   function render() {
     q('reroute-candidates').replaceChildren(...candidates.map((space) => {
       const card = clone('tpl-candidate-card');
@@ -74,6 +112,7 @@
       set(row, 'approval-note', notes[key]);
       set(row, 'approval-pill', approvals[key]);
       q('approval-pill', row).dataset.state = approvals[key];
+      attachHandoff(row, key);
       return row;
     }));
     const approved = approvals.space === '승인' && approvals.carrier === '승인';
@@ -138,8 +177,9 @@
   q('reroute-final').addEventListener('click', (event) => {
     if (!closest(event.target, 'finalize')) return;
     finalized = target();
+    if (selected !== 'custom') window.ReCap.handoff.save(buildHandoff());
     renderEta();
     set(document, 'reroute-result', `최종 검토 완료 (시연) · 배송 현황의 목적지를 ${finalized.name}(으)로 표시합니다. 실제 목적지 변경·예약·운송사 요청·기사 메시지 발송 없음`);
   });
-  window.ReCap.units.then(render, render);
+  window.ReCap.units.then((value) => { units = value; render(); }, render);
 })();

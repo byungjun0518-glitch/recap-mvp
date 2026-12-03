@@ -37,6 +37,43 @@
     }
   }
 
+  // 공간 찾기에서 고른 ReCap 등록 공간이 도착지일 때만 공급자용 입고 준비서를 만듭니다.
+  function shareToProvider({ destination, cbm, kg, pallets }) {
+    const wrap = q('handoff-wrap');
+    const note = q('handoff-note');
+    wrap.hidden = true;
+    note.hidden = false;
+    const sameSpace = hasSpace && destination === `${space.name}(${space.region})`;
+    if (!sameSpace) {
+      note.textContent = 'ReCap 등록 공간이 아니어서 공급자 공유 없음 (직접 입력한 도착지는 운송 요청서 초안으로만 쓰입니다).';
+      return;
+    }
+    const date = q('dispatch-date').value;
+    const unchanged = hasMove && cbm !== null && cbm.toFixed(2) === Number(move.cbm).toFixed(2) && kg === Math.round(move.kg);
+    const input = {
+      source: '배차 요청',
+      space: { name: space.name, region: space.region },
+      period: { from: space.from || '', to: space.to || '', days: space.days },
+      pallets,
+      cargo: { item: q('dispatch-cargo').value, pallets, cbm, kg },
+      move: unchanged ? move : null,
+      inbound: { date, method: 'ReCap 배차', unloading: '공급자 확인 요청' },
+      dispatch: { vehicle: q('dispatch-vehicle').value.trim() },
+      eta: date ? `희망 일시 ${date.replace('T', ' ')} 기준 · 운송사 경로 확인 후 확정` : '',
+      note: q('dispatch-note').value
+    };
+    try {
+      const handoff = window.ReCap.handoff.build(input);
+      window.ReCap.handoff.save(handoff);
+      window.ReCap.handoff.render(handoff, q('handoff-view'));
+      wrap.hidden = false;
+      note.textContent = `입고 준비서 ${handoff.id}를 만들었습니다(시연). 공급자 화면의 '받은 예약 요청'에서 볼 수 있습니다. 실제 전송 없음.`;
+    } catch (error) {
+      if (!error.errors) throw error;
+      note.textContent = `입고 준비서를 만들려면 ${Object.values(error.errors).join(' ')}`;
+    }
+  }
+
   q('dispatch-form').addEventListener('submit', (event) => {
     event.preventDefault();
     const origin = q('dispatch-origin').value.trim();
@@ -51,6 +88,7 @@
       q('dispatch-vehicle').value.trim() && `추천 ${q('dispatch-vehicle').value.trim()}`].filter(Boolean);
     set(document, 'sum-ru', parts.length ? `${parts.join(' · ')} (시연)` : '미입력');
     const summary = q('dispatch-summary');
+    shareToProvider({ origin, destination, cbm, kg, pallets });
     summary.hidden = false;
     summary.focus();
   });

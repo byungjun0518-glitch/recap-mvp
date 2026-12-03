@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="../assets/css/pages/space.css">
   <script src="../assets/js/config.js" defer></script>
   <script src="../assets/js/common.js" defer></script>
+  <script src="../assets/js/handoff.js" defer></script>
   <script src="../assets/js/data.js" defer></script>
   <script src="../assets/js/space.js" defer></script>
 </head>
@@ -115,15 +116,37 @@
         <h3>보관 조건(예시)</h3>
         <dl class="summary-table"><dt>화물보험 여부</dt><dd data-js="detail-insurance"></dd><dt>책임 한도</dt><dd>금액 미정 · 계약 전 서면 확정</dd><dt>입출고 사진 기록</dt><dd>입고·출고 때 사진과 수량 확인</dd><dt>취소 기한</dt><dd>입고 3일 전까지</dd></dl>
         <p>요청 후 공급자 확인이 필요합니다. 예약·결제·외부 전송은 실행되지 않습니다.</p>
+        <form class="handoff-form" data-js="handoff-form" novalidate>
+          <h3>보관할 물건 정보 (공급자에게 전달)</h3>
+          <p class="field-hint">공급자가 입고를 준비하는 데 쓰는 정보입니다. 이름·전화번호·상세 주소는 적지 않습니다. <span class="badge" data-js="hf-origin" hidden>Move 계산값</span></p>
+          <div class="form-grid">
+            <div class="field"><label for="hf-item">품목 (필수)</label><select id="hf-item" data-js="hf-item" aria-describedby="hf-item-error"><option value="">선택해 주세요</option><option>박스·행사 물품</option><option>의류·원단</option><option>식품·소비재</option><option>전자제품</option><option>장비·기계·자재</option><option>기타</option></select><p class="field-error" id="hf-item-error" data-js="hf-item-error" role="alert" hidden></p></div>
+            <div class="field"><label for="hf-date">입고 예정일 (필수)</label><input id="hf-date" data-js="hf-date" type="date" aria-describedby="hf-date-error"><p class="field-error" id="hf-date-error" data-js="hf-date-error" role="alert" hidden></p></div>
+            <div class="field"><label for="hf-pallets">수량 · 팔레트 (필수: 팔레트 또는 상자)</label><input id="hf-pallets" data-js="hf-pallets" type="number" min="0" step="1" inputmode="numeric" aria-describedby="hf-qty-error"></div>
+            <div class="field"><label for="hf-boxes">수량 · 상자</label><input id="hf-boxes" data-js="hf-boxes" type="number" min="0" step="1" inputmode="numeric" aria-describedby="hf-qty-error"></div>
+            <p class="field-error full-width" id="hf-qty-error" data-js="hf-qty-error" role="alert" hidden></p>
+            <div class="field"><label for="hf-method">입고 방법 (필수)</label><select id="hf-method" data-js="hf-method" aria-describedby="hf-method-error"><option value="">선택해 주세요</option><option>직접 운반</option><option>택배·화물 도착</option><option>ReCap 배차</option><option>미정</option></select><p class="field-error" id="hf-method-error" data-js="hf-method-error" role="alert" hidden></p></div>
+            <div class="field"><label for="hf-unloading">하역 도움 (선택)</label><select id="hf-unloading" data-js="hf-unloading"><option>공급자 확인 요청</option><option>지게차 필요</option><option>수작업 가능</option></select></div>
+            <div class="field"><label for="hf-cbm">대략 부피 CBM (선택)</label><input id="hf-cbm" data-js="hf-cbm" type="number" min="0" step="0.01"></div>
+            <div class="field"><label for="hf-kg">대략 무게 kg (선택)</label><input id="hf-kg" data-js="hf-kg" type="number" min="0" step="1"></div>
+            <fieldset class="field full-width"><legend>보관 조건 (선택 · 상온이 기본)</legend>
+              <div class="chip-row"><label class="check"><input type="checkbox" data-js="hf-storage" value="적재 단수 제한"> 적재 단수 제한</label><label class="check"><input type="checkbox" data-js="hf-storage" value="파손 주의"> 파손 주의</label><label class="check"><input type="checkbox" data-js="hf-storage" value="습기 주의"> 습기 주의</label></div>
+            </fieldset>
+            <div class="field"><label for="hf-outbound">출고 계획 (선택)</label><select id="hf-outbound" data-js="hf-outbound"><option>미정</option><option>한 번에 전량</option><option>여러 번 나눠</option></select></div>
+            <div class="field full-width"><label for="hf-note">메모 (선택 · 200자 이내 · 개인정보 쓰지 않기)</label><textarea id="hf-note" data-js="hf-note" rows="2" maxlength="200" aria-describedby="hf-note-error"></textarea><p class="field-error" id="hf-note-error" data-js="hf-note-error" role="alert" hidden></p></div>
+          </div>
+        </form>
         <button class="button" type="button" data-js="detail-review">예약 요청 내용 검토</button>
         <p class="inline-status" data-js="book-status" aria-live="polite"></p>
+        <a class="text-link" href="../provider/" data-js="book-provider-link" hidden>공급자 화면에서 받은 요청 보기 →</a>
       </div>
     </template>
     <dialog class="confirm-dialog" data-js="confirm-dialog" aria-labelledby="dialog-title">
       <form method="dialog">
-        <h2 id="dialog-title">공간 요청 내용을 확인해 주세요.</h2>
+        <h2 id="dialog-title">공급자에게 이렇게 전달됩니다</h2>
         <p><b data-js="dialog-space"></b></p>
         <p data-js="dialog-terms"></p>
+        <div data-js="dialog-preview"></div>
         <p>공급자 검토 대기 상태만 시연합니다. 실제 예약·결제·전송은 없습니다.</p>
         <div class="actions"><button class="button button--outline" value="cancel">돌아가기</button><button class="button" value="confirm">시연 요청 확인</button></div>
       </form>

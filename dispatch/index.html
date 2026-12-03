@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="../assets/css/pages/dispatch.css">
   <script src="../assets/js/config.js" defer></script>
   <script src="../assets/js/common.js" defer></script>
+  <script src="../assets/js/handoff.js" defer></script>
   <script src="../assets/js/data.js" defer></script>
   <script src="../assets/js/dispatch.js" defer></script>
 </head>
@@ -75,6 +76,11 @@
       <section class="panel" data-js="dispatch-summary" tabindex="-1" hidden>
         <h2>요청서 초안 · 미전송</h2>
         <dl class="summary-table"><dt>출발 → 도착</dt><dd data-js="sum-route"></dd><dt>희망 일시</dt><dd data-js="sum-date"></dd><dt>짐 종류·규모</dt><dd data-js="sum-cargo"></dd><dt>추가 조건</dt><dd data-js="sum-note"></dd><dt>짐 정보 (CBM·kg·팔레트·차종)</dt><dd data-js="sum-ru"></dd><dt>운임·전송</dt><dd>미확정 · 실제 운송사 전송 없음</dd></dl>
+        <div class="handoff-wrap" data-js="handoff-wrap" hidden>
+          <h3>공간 공급자에게 공유될 입고 준비서</h3>
+          <div class="handoff-list" data-js="handoff-view"></div>
+        </div>
+        <p class="inline-status" data-js="handoff-note" hidden></p>
         
       </section>
     </div>

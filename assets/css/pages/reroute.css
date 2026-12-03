@@ -34,6 +34,13 @@
 .page-reroute .approval-item b { display: block; }
 .page-reroute .approval-item small { display: block; color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); }
 .page-reroute .approval-item .badge { justify-self: end; white-space: nowrap; }
+.page-reroute .approval-item { grid-template-areas: "text badge" "extra extra"; }
+.page-reroute .approval-item > div:first-child { grid-area: text; }
+.page-reroute .approval-item > .badge { grid-area: badge; }
+.page-reroute .approval-item > details, .page-reroute .approval-item > .handoff-none { grid-area: extra; }
+.page-reroute .approval-handoff summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--rc-color-brand-700); font-weight: 700; font-size: var(--rc-text-sm); }
+.page-reroute .approval-handoff[open] > div { margin-top: .25rem; }
+.page-reroute .handoff-none { margin: 0; color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); }
 .page-reroute .approval-form-field { margin-top: 1.25rem; }
 .page-reroute .field-hint { margin: .35rem 0 0; color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); }
 .page-reroute [data-js="approval-pill"][data-state="대기"] { background: var(--rc-color-warning-bg); border-color: #F1D2AA; color: var(--rc-color-warning); }

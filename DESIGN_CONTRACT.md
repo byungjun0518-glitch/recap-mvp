@@ -120,3 +120,9 @@
 ## 12/3 흐름 연결(Move → 공간 → 배차 요청)
 - 세션 키: `move`(계산값+추천 차종), `flowSpace`(선택 공간 가명·시·도·이용기간·팔레트). `예시값으로 되돌리기`는 둘 다 지운다. 외부 전송 없음.
 - 새 `data-js`: `next-hint`, `card-dispatch`, `space-pallets`, `space-flow`, `move-link`(Space) / `flow-panel`, `flow-step`, `flow-note`, `load-info`, `load-badge`, `dispatch-cbm`, `dispatch-kg`, `dispatch-pallets`, `dispatch-vehicle`(배차 요청). Manus는 이 이름을 바꾸거나 지우지 않는다.
+
+## 12/4 입고 준비서(공급자 공유) · 배송 현황 확인 주체 카드
+- 새 공통 모듈 `assets/js/handoff.js`(`window.ReCap.handoff`: build·validate·save·list·render). 카드 마크업은 JS가 만들며 클래스는 `.handoff-card`, `.handoff-head`, `.handoff-section`, `.handoff-checks`, `.handoff-foot`, `.handoff-origin`.
+- 새 `data-js`: 공간(`hf-item`, `hf-date`, `hf-pallets`, `hf-boxes`, `hf-method`, `hf-unloading`, `hf-cbm`, `hf-kg`, `hf-storage`, `hf-outbound`, `hf-note`, `hf-*-error`, `hf-origin`, `handoff-form`, `dialog-preview`, `book-provider-link`) / 배차(`handoff-wrap`, `handoff-view`, `handoff-note`) / 배송 현황(`approval-handoff`, `approval-handoff-body`) / 공급자(`inbox-list`, `inbox-empty`).
+- 배송 현황: 상태 색은 `.badge[data-js="approval-pill"][data-state]`에만 붙습니다(행 전체에 칠하지 않음). 목록은 `.approval-list`.
+- 공간 카드의 `card-dispatch`는 Move 경로(URL `?cbm=` + 세션 `move`)일 때만 보입니다(`hidden`).

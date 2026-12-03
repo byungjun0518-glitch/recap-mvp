@@ -140,3 +140,29 @@ body[data-feature="move"] .primary-nav a[aria-current="page"] { color: var(--rc-
   .tab-bar__item[aria-current="page"][data-group="move"] { color: var(--rc-color-move-accent); background: var(--rc-color-move-accent-bg); }
 }
 @media (max-width: 359px) { .tab-bar__item { font-size: .6rem; } }
+
+/* 12/4: 입고 준비서(공급자 공유 카드) · 보관할 물건 정보 폼 */
+.handoff-form { margin: var(--rc-space-5) 0 var(--rc-space-4); padding: 1rem; border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); background: var(--rc-color-surface-subtle); }
+.handoff-form h3 { margin-bottom: .25rem; }
+.handoff-form .field-hint { margin: 0 0 1rem; color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); }
+.handoff-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.handoff-form legend { padding: 0; color: #34413A; font-size: var(--rc-text-sm); font-weight: 700; }
+.handoff-form .chip-row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .35rem; }
+.handoff-form .form-grid { margin-bottom: 0; }
+.handoff-form .field-error { margin: .25rem 0 0; padding: .4rem .6rem; font-size: var(--rc-text-sm); }
+.handoff-card { border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); background: #fff; padding: 1rem; text-align: left; }
+.handoff-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; padding-bottom: .75rem; border-bottom: 1px solid var(--rc-color-border); }
+.handoff-status { background: var(--rc-color-warning-bg); border-color: #F1D2AA; color: var(--rc-color-warning); }
+.handoff-section { padding: .75rem 0; border-bottom: 1px solid var(--rc-color-border); }
+.handoff-section:last-of-type { border-bottom: 0; }
+.handoff-section h4 { margin: 0 0 .35rem; font-size: var(--rc-text-sm); color: var(--rc-color-text-muted); }
+.handoff-section .summary-table { margin: 0; }
+.handoff-section dd .tag, .handoff-section dd .badge { margin: 0 .35rem .25rem 0; }
+.handoff-origin { margin-left: .5rem; }
+.handoff-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: .15rem; }
+.handoff-foot { margin: .5rem 0 0; color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); font-weight: 700; }
+.handoff-list { display: grid; gap: var(--rc-space-4); }
+.confirm-dialog { max-height: calc(100dvh - 2rem); overflow: auto; }
+.confirm-dialog:has(.handoff-card) { width: min(44rem, calc(100% - 2rem)); }
+.handoff-origin { display: block; width: fit-content; max-width: 100%; margin: .35rem 0 0; white-space: normal; text-align: left; }
+.handoff-section dd { overflow-wrap: anywhere; }

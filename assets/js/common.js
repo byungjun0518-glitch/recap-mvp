@@ -9,7 +9,12 @@
   const save = (key, value) => { try { sessionStorage.setItem(`recap-${key}`, JSON.stringify(value)); } catch { /* 세션 저장은 선택 기능 */ } };
   const load = (key) => { try { return JSON.parse(sessionStorage.getItem(`recap-${key}`) || 'null'); } catch { return null; } };
   const drop = (key) => { try { sessionStorage.removeItem(`recap-${key}`); } catch { /* 저장소를 사용할 수 없는 환경 */ } };
-  window.ReCap = { q, qa, closest, clone, set, fmt, save, load, drop };
+  // Move를 거쳐 왔는지: URL ?cbm= 값 > 0 이고 세션 move에 숫자 cbm·kg가 있어야 합니다(공간 찾기의 배차 버튼·안내가 같은 조건을 씁니다).
+  const hasMoveFlow = (search, move) => {
+    const cbm = Number(new URLSearchParams(search).get('cbm'));
+    return Number.isFinite(cbm) && cbm > 0 && !!move && Number.isFinite(move.cbm) && Number.isFinite(move.kg);
+  };
+  window.ReCap = { q, qa, closest, clone, set, fmt, save, load, drop, hasMoveFlow };
 
   // 사전신청 링크: 주소가 없으면 비활성 상태로 둡니다.
   qa('form-link').forEach((link) => {

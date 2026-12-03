@@ -8,13 +8,10 @@
   const error = q('space-error');
   const dialog = q('confirm-dialog');
   let pending = false;
+  let pendingHandoff = null;
   let palletCbm = null; // units.json을 읽은 뒤에만 검색합니다.
   // Move 계산값이 있을 때만 배차 요청 버튼과 안내를 보여 줍니다(두 곳이 같은 조건을 씁니다).
-  const fromMove = () => {
-    const cbm = Number(new URLSearchParams(location.search).get('cbm'));
-    const move = load('move');
-    return Number.isFinite(cbm) && cbm > 0 && !!move && Number.isFinite(move.cbm) && Number.isFinite(move.kg);
-  };
+  const fromMove = () => window.ReCap.hasMoveFlow(location.search, load('move'));
 
   const iso = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const today = new Date();
@@ -130,6 +127,69 @@
     arrangePins();
   }
 
+  // ---- 보관할 물건 정보(공급자에게 전달) 폼: 입고 준비서로 이어집니다 ----
+  const FIELD_ERRORS = { item: 'hf-item-error', inboundDate: 'hf-date-error', qty: 'hf-qty-error', inboundMethod: 'hf-method-error', note: 'hf-note-error' };
+  const FIELD_INPUT = { item: 'hf-item', inboundDate: 'hf-date', qty: 'hf-pallets', inboundMethod: 'hf-method', note: 'hf-note' };
+  const moveValues = () => (fromMove() ? load('move') : null);
+
+  function setupHandoffForm(body, space, pallets) {
+    const move = moveValues();
+    q('hf-date', body).value = period().from || '';
+    q('hf-date', body).min = iso(new Date());
+    if (pallets && (move || capacity() || palletInput())) q('hf-pallets', body).value = pallets;
+    if (move) {
+      q('hf-cbm', body).value = Number(move.cbm).toFixed(2);
+      q('hf-kg', body).value = Math.round(move.kg);
+      q('hf-origin', body).hidden = false;
+    }
+    qa('hf-cbm', body).concat(qa('hf-kg', body)).forEach((input) => input.addEventListener('input', () => {
+      // 값을 고치면 더 이상 Move 계산값이 아니라 사용자 입력입니다.
+      const unchanged = move && q('hf-cbm', body).value === Number(move.cbm).toFixed(2) && q('hf-kg', body).value === String(Math.round(move.kg));
+      q('hf-origin', body).hidden = !unchanged;
+    }));
+  }
+
+  function collectHandoff(body, space, quoteInfo) {
+    const move = moveValues();
+    const val = (name) => q(name, body).value.trim();
+    const useMove = !!move && val('hf-cbm') === Number(move.cbm).toFixed(2) && val('hf-kg') === String(Math.round(move.kg));
+    const { from, to, days } = period();
+    return {
+      source: move ? 'Move → 공간' : '공간 찾기',
+      space: { name: space.name, region: space.region },
+      period: { from, to, days },
+      pallets: Number(val('hf-pallets')) || quoteInfo.pallets,
+      cargo: { item: val('hf-item'), pallets: val('hf-pallets'), boxes: val('hf-boxes'), cbm: val('hf-cbm'), kg: val('hf-kg') },
+      move: useMove ? move : null,
+      inbound: { date: val('hf-date'), method: val('hf-method'), unloading: val('hf-unloading') },
+      storage: qa('hf-storage', body).filter((box) => box.checked).map((box) => box.value),
+      outbound: val('hf-outbound'),
+      note: val('hf-note')
+    };
+  }
+
+  function reviewHandoff(body, space, quoteInfo) {
+    const input = collectHandoff(body, space, quoteInfo);
+    const errors = window.ReCap.handoff.validate(input);
+    Object.entries(FIELD_ERRORS).forEach(([key, name]) => {
+      const box = q(name, body);
+      box.hidden = !errors[key];
+      box.textContent = errors[key] || '';
+      const field = q(FIELD_INPUT[key], body);
+      if (errors[key]) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+    });
+    if (errors.qty) q('hf-boxes', body).setAttribute('aria-invalid', 'true'); else q('hf-boxes', body).removeAttribute('aria-invalid');
+    const first = Object.keys(FIELD_INPUT).find((key) => errors[key]);
+    if (first) { q(FIELD_INPUT[first], body).focus(); return; }
+    pendingHandoff = window.ReCap.handoff.build(input);
+    pending = true;
+    set(document, 'dialog-space', `${space.name} · ${space.region}`);
+    set(document, 'dialog-terms', `${quoteInfo.days}일 · 예시 금액 ₩${fmt(quoteInfo.total)} · 아래 입고 준비서가 공급자에게 보이는 형태입니다(시연).`);
+    window.ReCap.handoff.render(pendingHandoff, q('dialog-preview'));
+    dialog.returnValue = '';
+    dialog.showModal();
+  }
+
   function openDetail(id) {
     const space = spaces.find((item) => item.id === id);
     const { pallets, days, total } = quote(space);
@@ -142,13 +202,8 @@
     set(body, 'detail-features', space.features.join(' · '));
     set(body, 'detail-total', `₩${fmt(total)} · ${pallets}팔레트×${days}일 · 실제 견적 아님`);
     set(body, 'detail-insurance', space.features.includes('화물보험') ? '공급자 가입 표시 · 보장 범위는 계약 전 확인' : '미포함 · 필요하면 이용자가 별도 확인');
-    q('detail-review', body).addEventListener('click', () => {
-      pending = true;
-      set(document, 'dialog-space', `${space.name} · ${space.region}`);
-      set(document, 'dialog-terms', `${days}일 · 필요 용량 ${capacity() ? `${capacity().toFixed(2)} CBM` : '미입력'} · 예시 금액 ₩${fmt(total)}`);
-      dialog.returnValue = '';
-      dialog.showModal();
-    });
+    setupHandoffForm(body, space, pallets);
+    q('detail-review', body).addEventListener('click', () => reviewHandoff(body, space, { pallets, days, total }));
     detail.replaceChildren(body);
     detail.hidden = false;
     detail.scrollIntoView({ block: 'nearest' });
@@ -174,8 +229,14 @@
     if (pin) openDetail(pin.dataset.space);
   });
   dialog.addEventListener('close', () => {
-    if (dialog.returnValue === 'confirm' && pending) set(document, 'book-status', '공급자 검토 대기 (시연) · 실제 전송·예약·결제 없음');
+    if (dialog.returnValue === 'confirm' && pending && pendingHandoff) {
+      window.ReCap.handoff.save(pendingHandoff);
+      set(document, 'book-status', `공급자 확인 대기 (시연) · 입고 준비서 ${pendingHandoff.id} 저장 · 실제 전송·예약·결제 없음`);
+      const link = q('book-provider-link');
+      if (link) link.hidden = false;
+    }
     pending = false;
+    pendingHandoff = null;
   });
   qa('filter-chip').forEach((button) => button.addEventListener('click', () => {
     const { filter } = button.dataset;

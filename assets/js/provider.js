@@ -53,4 +53,16 @@
     qa('provider-feature').forEach((input) => { input.checked = saved.features.includes(input.value); });
   }
   show(1, false);
+
+  // 받은 예약 요청(시연): 같은 세션에 저장된 입고 준비서를 최신순으로 보여 줍니다.
+  const inbox = window.ReCap.q('inbox-list');
+  if (inbox && window.ReCap.handoff) {
+    const items = window.ReCap.handoff.list();
+    window.ReCap.q('inbox-empty').hidden = items.length > 0;
+    inbox.replaceChildren(...items.map((item) => {
+      const holder = document.createElement('div');
+      window.ReCap.handoff.render(item, holder);
+      return holder.firstElementChild;
+    }));
+  }
 })();
