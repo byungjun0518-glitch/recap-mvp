@@ -16,7 +16,7 @@
 .page-move .context-head{position:relative;overflow:hidden;background:var(--rc-color-brand-950);border-bottom:5px solid var(--rc-move-fill)}
 .page-move .context-head::after{content:"";position:absolute;right:7%;top:-4rem;width:16rem;height:16rem;border:1px solid rgb(242 163 58 / 24%);border-radius:50%;box-shadow:0 0 0 2.5rem rgb(242 163 58 / 6%),0 0 0 5rem rgb(242 163 58 / 4%);pointer-events:none}
 .page-move .context-head>.container{position:relative;z-index:1}
-.page-move .context-head>.container>img{width:116px;height:32px;object-fit:contain}
+.page-move .context-head>.container>img{width:120px;height:32px;object-fit:contain}
 .page-move .context-head .context-tagline{margin:.45rem 0;color:var(--rc-move-fill);font-size:var(--rc-text-sm);font-weight:700}
 .page-move .context-head h1{font-size:clamp(1.8rem,3.7vw,3rem)}
 .page-move .stepper{margin-top:1.25rem}

@@ -31,3 +31,5 @@ SVG 워드마크·아이콘·지도 및 상자 일러스트는 직접 제작한 
 - Raw GeoJSON source: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson
 
 Jeju lies south of the 34.0-degree-north main-map limit, so its source geometry is shown in a clearly labeled locator inset. The inset is not part of the pin-coordinate projection; the main-map frame and all pin positions remain tied to the specified bounds. The box illustration, wordmarks, favicon and interface icons are hand-authored SVGs.
+
+로고 v2: Manus 제작(2026-12-03), 순수 벡터, 참고 서체 Inter·Pretendard(SIL OFL 1.1)
