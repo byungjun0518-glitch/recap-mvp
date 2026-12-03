@@ -103,7 +103,7 @@
         </div>
         <form class="custom-dest" data-js="dest-custom-panel" hidden>
           <div class="field"><label for="custom-dest">새 수령지 (시·군·구 + 장소명)</label><input id="custom-dest" type="text" data-js="custom-dest" maxlength="60" placeholder="예: 경기 구리시 ○○물류센터" autocomplete="off"></div>
-          <p><small>입력값은 이 화면에만 쓰이고 저장·전송되지 않습니다. 개인 이름·전화번호는 적지 마세요. 도착 예정 시간은 운송사가 경로를 확인한 뒤 표시됩니다.</small></p>
+          <p><small>입력값은 이 화면에만 쓰이고 저장·전송되지 않습니다. 개인 이름·전화번호는 적지 마세요. 도착 예정 시간은 제휴 운송사가 경로를 확인한 뒤 표시됩니다.</small></p>
           <div class="field-error" data-js="custom-error" role="alert" hidden></div>
           <button class="button" type="submit" data-js="custom-apply">이 장소로 변경 검토</button>
         </form>
@@ -117,7 +117,7 @@
       </section>
       <aside class="demo-control" data-js="demo-control" aria-labelledby="control-title">
         <h2 id="control-title">시연 컨트롤 (상대방 응답 가정)</h2>
-        <p><small>실제 서비스에서는 수령지(공간 공급자)와 운송사가 각자 응답합니다. 아래 버튼은 그 응답을 가정해 화면을 바꿉니다.</small></p>
+        <p><small>실제 서비스에서는 수령지(공간 공급자)와 제휴 운송사가 각자 응답합니다. 아래 버튼은 그 응답을 가정해 화면을 바꿉니다.</small></p>
         <div class="actions">
           <button class="button button--outline" type="button" data-js="demo-response" data-response="space" data-value="승인">수령지 승인</button>
           <button class="button button--outline" type="button" data-js="demo-response" data-response="space" data-value="거절">수령지 거절</button>
@@ -151,7 +151,7 @@
     </template>
     <template data-js="tpl-final-ready">
       <div class="final-review">
-        <p><b>최종 검토 가능 (시연)</b> · <span data-js="final-space"></span> 선택 · 수령지·운송사 확인 완료(시연)</p>
+        <p><b>최종 검토 가능 (시연)</b> · <span data-js="final-space"></span> 선택 · 수령지·제휴 운송사 확인 완료(시연)</p>
         <label class="check"><input type="checkbox" data-js="user-confirm"> 목적지·조건·기사 안내 초안을 직접 확인했습니다.</label>
         <button class="button button--block" type="button" data-js="finalize" disabled>변경 검토 완료 (시연)</button>
         <p data-js="reroute-result" aria-live="polite"></p>

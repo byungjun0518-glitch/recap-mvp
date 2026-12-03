@@ -29,8 +29,8 @@
     set(document, 'eta-dest', current.name);
     if (current.min == null) {
       set(document, 'eta-time', '확인 중');
-      set(document, 'eta-remain', '운송사 경로 확인 후 표시');
-      set(document, 'eta-distance', '운송사 확인 후 표시');
+      set(document, 'eta-remain', '제휴 운송사 경로 확인 후 표시');
+      set(document, 'eta-distance', '제휴 운송사 확인 후 표시');
     } else {
       set(document, 'eta-time', clock(BASE_MIN + current.min));
       set(document, 'eta-remain', remain(current.min));
@@ -45,7 +45,7 @@
     if (finalized || (selected === 'custom' && !customName)) { preview.hidden = true; return; }
     preview.hidden = false;
     if (next.min == null) {
-      preview.textContent = `변경 검토 중: ${next.name} · 도착 예정은 운송사 경로 확인 후 표시`;
+      preview.textContent = `변경 검토 중: ${next.name} · 도착 예정은 제휴 운송사 경로 확인 후 표시`;
     } else {
       const diff = ORIGINAL.min - next.min;
       preview.textContent = `변경 시 ${next.name} 도착 예정 ${clock(BASE_MIN + next.min)} (기존보다 ${diff}분 빠름) · 양측 승인 전까지 기존 목적지 유지`;
@@ -179,7 +179,7 @@
     finalized = target();
     if (selected !== 'custom') window.ReCap.handoff.save(buildHandoff());
     renderEta();
-    set(document, 'reroute-result', `최종 검토 완료 (시연) · 배송 현황의 목적지를 ${finalized.name}(으)로 표시합니다. 실제 목적지 변경·예약·운송사 요청·기사 메시지 발송 없음`);
+    set(document, 'reroute-result', `최종 검토 완료 (시연) · 배송 현황의 목적지를 ${finalized.name}(으)로 표시합니다. 실제 목적지 변경·예약·제휴 운송사 요청·기사 메시지 발송 없음`);
   });
   window.ReCap.units.then((value) => { units = value; render(); }, render);
 })();

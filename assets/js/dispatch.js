@@ -59,7 +59,7 @@
       move: unchanged ? move : null,
       inbound: { date, method: 'ReCap 배차', unloading: '공급자 확인 요청' },
       dispatch: { vehicle: q('dispatch-vehicle').value.trim() },
-      eta: date ? `희망 일시 ${date.replace('T', ' ')} 기준 · 운송사 경로 확인 후 확정` : '',
+      eta: date ? `희망 일시 ${date.replace('T', ' ')} 기준 · 제휴 운송사 경로 확인 후 확정` : '',
       note: q('dispatch-note').value
     };
     try {
