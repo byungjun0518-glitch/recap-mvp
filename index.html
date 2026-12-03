@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/brand/v2/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/brand/v2/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/brand/v2/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="preload" as="image" href="assets/img/hero-warehouse.webp" type="image/webp">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
@@ -29,7 +30,7 @@
   <div class="demo-ribbon">데모 모드 · 모든 공간·가격·위치·상태는 예시 또는 시연 응답입니다 · 실제 실행 없음</div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="./"><img src="assets/brand/v2/wordmark-space.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <a class="wordmark" href="./"><img src="assets/brand/v2/wordmark-dark.svg" width="120" height="32" alt="ReCap 홈"></a>
       <span class="header-tagline">Reimagine Capacity.</span>
       <button class="menu-toggle" type="button" data-js="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">☰</button>
       <nav class="primary-nav" id="primary-nav" data-js="primary-nav" aria-label="주 메뉴">
@@ -42,14 +43,18 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">기업의 남는 공간과 물류를 한 번에 연결합니다.</h1>
-        <p><strong>남는 역량, 새로운 가치.</strong></p>
-        <p>행사·팝업·의류 재고의 단기 보관과 회수 운송부터 시작합니다.</p>
-        <div class="actions"><a class="button" href="space/">공간 찾기</a><a class="button button--outline" href="move/">짐 크기 계산하기</a></div>
+    <section class="hero-stage" aria-labelledby="hero-title">
+      <div class="hero container">
+        <img class="hero-logo" src="assets/brand/v2/wordmark-dark.svg" width="320" height="85" alt="recap.">
+        <h1 class="hero-title" id="hero-title">남는 공간을 다시 구상합니다.</h1>
+        <p class="hero-subtitle">짐 사진 한 장으로 부피·차종을 계산하고, 필요한 기간만큼 쓸 공간을 찾습니다.</p>
+        <div class="hero-cards">
+          <a class="hero-card" href="move/"><span class="hero-card__title">짐 크기 계산</span><span class="hero-card__desc">사진·치수 → 차종</span><span class="hero-card__arrow" aria-hidden="true">→</span></a>
+          <a class="hero-card hero-card--amber" href="space/"><span class="hero-card__title">공간 찾기</span><span class="hero-card__desc">팔레트·기간으로</span><span class="hero-card__arrow" aria-hidden="true">→</span></a>
+          <a class="hero-card" href="provider/"><span class="hero-card__title">공간 등록</span><span class="hero-card__desc">남는 공간 수익화</span><span class="hero-card__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-meta">예시 공간 12곳 · Move → Space → 배차 한 흐름</p>
       </div>
-      <div class="hero-media"><img src="assets/img/hero-warehouse.webp" width="2400" height="1200" alt="물류창고와 탑차 예시 이미지"></div>
     </section>
 
     <section class="section container" aria-labelledby="task-title">

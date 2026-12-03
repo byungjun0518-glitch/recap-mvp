@@ -67,3 +67,40 @@
 /* main에서 병합: 에이전트 실행 기록 */
 .agent-list { display: grid; gap: var(--rc-space-2); padding: 0; list-style: none; }
 .agent-run { display: flex; flex-wrap: wrap; gap: var(--rc-space-3); border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-md); padding: var(--rc-space-3); }
+
+/* 12/4 히어로 v2 (보정 지시서 16): 사진 배경이 투명 헤더 뒤까지 이어지는 히어로. 헤더는 <main> 밖에 두고 음수 마진으로 겹칩니다. */
+.page-home .site-header { background: transparent; border-bottom: 0; box-shadow: inset 0 -1px 0 rgb(255 255 255 / 16%); }
+.page-home .header-tagline { display: none; }
+.page-home .primary-nav > a:not(.button) { color: #fff; }
+.page-home .primary-nav > a.button--outline { background: transparent; color: #fff; border-color: rgb(255 255 255 / 48%); }
+.page-home .primary-nav > a:focus-visible, .page-home .wordmark:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.page-home .hero-stage { position: relative; isolation: isolate; overflow: hidden; margin-top: calc(var(--rc-header-height) * -1); padding-top: var(--rc-header-height); background-color: #1A2B25; color: #fff; }
+.page-home .hero-stage::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("../../img/hero-warehouse.webp") 50% 50% / cover no-repeat; transform: scaleX(-1); }
+.page-home .hero-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(26 43 37 / 95%) 0%, rgb(26 43 37 / 84%) 50%, rgb(26 43 37 / 68%) 100%); }
+.page-home .hero { display: block; padding-block: 56px 84px; }
+.page-home .hero-logo { display: block; width: 320px; height: auto; margin-bottom: 39px; filter: none; box-shadow: none; }
+.page-home .hero-title { max-width: none; margin: 0 0 18px; color: #fff; font-size: clamp(2.125rem, 3.2vw, 2.875rem); font-weight: 700; line-height: 1.22; letter-spacing: -.025em; }
+.page-home .hero-subtitle { max-width: 36rem; margin: 0 0 42px; color: #DCE8E1; font-size: 1.1875rem; line-height: 1.58; }
+.page-home .hero-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin-bottom: 42px; }
+.page-home .hero-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 6px 8px; min-height: 112px; padding: 22px 22px 20px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 14px; background: rgb(247 248 244 / 94%); color: #1A2B25; text-decoration: none; }
+.page-home .hero-card__title { color: #1A2B25; font-size: 1.1875rem; font-weight: 700; }
+.page-home .hero-card__desc { color: #58635D; font-size: .90625rem; font-weight: 500; }
+.page-home .hero-card__title { grid-column: 1; }
+.page-home .hero-card__desc { grid-column: 1 / -1; }
+.page-home .hero-card__arrow { grid-column: 2; grid-row: 1; color: #335C4B; font-weight: 700; }
+.page-home .hero-card--amber { border-color: rgb(26 43 37 / 10%); background: #F2A33A; }
+.page-home .hero-card--amber .hero-card__title, .page-home .hero-card--amber .hero-card__desc, .page-home .hero-card--amber .hero-card__arrow { color: #1A2B25; }
+.page-home .hero-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.page-home .hero-meta { margin: 0; color: #DCE8E1; font-size: .90625rem; font-weight: 500; line-height: 1.6; }
+@media (max-width: 1023px) { .page-home .hero { padding-bottom: 108px; } }
+@media (max-width: 767px) {
+  .page-home .hero-stage::before { transform: none; background-position: 22% 50%; }
+  .page-home .hero-stage::after { background: linear-gradient(180deg, rgb(26 43 37 / 95%) 0%, rgb(26 43 37 / 84%) 46%, rgb(26 43 37 / 68%) 100%); }
+  .page-home .hero { padding-block: 30px 108px; }
+  .page-home .hero-logo { width: 240px; margin-bottom: 28px; }
+  .page-home .hero-title { font-size: 1.875rem; line-height: 1.24; }
+  .page-home .hero-subtitle { margin-bottom: 26px; font-size: .9375rem; }
+  .page-home .hero-cards { grid-template-columns: 1fr; gap: 12px; max-width: 100%; margin-bottom: 24px; }
+  .page-home .hero-card { min-height: 82px; padding: 17px 20px; border-radius: 12px; }
+  .page-home .hero-meta { font-size: .8125rem; line-height: 1.65; }
+}
