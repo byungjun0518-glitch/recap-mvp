@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const { q, qa, closest, clone, set, fmt, spaces } = window.ReCap;
+  const { q, qa, closest, clone, set, fmt, save, load, spaces } = window.ReCap;
   const DAY = 86400000;
   const filters = new Set();
   const fromInput = q('space-from');
@@ -24,8 +24,11 @@
   };
   const capacity = () => Number(q('space-cbm').value) || 0;
   const palletsFor = (cbm) => Math.ceil(cbm / palletCbm);
+  // 필요 팔레트: CBM이 있으면 CBM 기준, 없으면 팔레트 수 입력값(경로 3: 규격을 아는 사람)
+  const palletInput = () => { const n = Math.floor(Number(q('space-pallets').value)); return n > 0 ? n : 0; };
+  const neededPallets = () => (capacity() ? palletsFor(capacity()) : palletInput());
   const quote = (space) => {
-    const pallets = capacity() ? palletsFor(capacity()) : 1;
+    const pallets = neededPallets() || 1;
     const { days } = period();
     return { pallets, days, total: space.rate * pallets * days };
   };
@@ -35,15 +38,17 @@
     const region = q('space-region').value;
     const raw = q('space-cbm').value.trim();
     const need = raw === '' ? 0 : Number(raw);
+    const palletRaw = q('space-pallets').value.trim();
     const { from, to, days } = period();
     let message = '';
-    if (!Number.isFinite(need) || need < 0) message = '필요 용량은 0 이상의 숫자로 입력해 주세요. 용량을 모르면 비워 두어도 됩니다.';
+    if (palletRaw !== '' && !(Number(palletRaw) >= 0)) message = '필요 팔레트 수는 0 이상의 숫자로 입력해 주세요.';
+    else if (!Number.isFinite(need) || need < 0) message = '필요 용량은 0 이상의 숫자로 입력해 주세요. 용량을 모르면 비워 두어도 됩니다.';
     else if (days < 1) message = '출고일은 입고일과 같거나 이후여야 합니다.';
     error.hidden = !message;
     error.textContent = message;
     if (message) return null;
     return spaces.filter((space) => (!region || region === space.region)
-      && space.pallets >= (need ? palletsFor(need) : 0)
+      && space.pallets >= (need ? palletsFor(need) : palletInput())
       && (!from || from >= space.from)
       && (!(to || from) || (to || from) <= space.to)
       && [...filters].every((filter) => space.features.includes(filter)));
@@ -99,6 +104,7 @@
       set(card, 'card-total', `₩${fmt(total)}`);
       set(card, 'card-basis', `${pallets}팔레트×${days}일 가정 · 실제 견적 아님`);
       q('card-open', card).dataset.space = space.id;
+      q('card-dispatch', card).dataset.space = space.id;
       return card;
     }));
     q('map-pins').replaceChildren(...found.map((space) => {
@@ -139,9 +145,20 @@
   }
 
   q('space-results').addEventListener('click', (event) => {
+    const request = closest(event.target, 'card-dispatch');
+    if (request) { requestDispatch(request.dataset.space); return; }
     const button = closest(event.target, 'card-open');
     if (button) openDetail(button.dataset.space);
   });
+
+  // 선택한 공간(가명·시·도·이용 기간)을 세션에 저장하고 배차 요청 페이지로 이동합니다. 외부 전송은 없습니다.
+  function requestDispatch(id) {
+    const space = spaces.find((item) => item.id === id);
+    const { from, to, days } = period();
+    save('flowSpace', { id: space.id, name: space.name, region: space.region, from, to, days,
+      pallets: neededPallets() || null, cbm: capacity() || null });
+    location.href = '../dispatch/';
+  }
   q('map-pins').addEventListener('click', (event) => {
     const pin = closest(event.target, 'map-pin');
     if (pin) openDetail(pin.dataset.space);
@@ -165,11 +182,19 @@
     q('space-cbm').value = passed.toFixed(2);
     q('space-passed').hidden = false;
   }
+  // 팔레트 칸을 비우면 전체 목록으로 되돌립니다.
+  q('space-pallets').addEventListener('input', () => { if (q('space-pallets').value.trim() === '') render(); });
   new ResizeObserver(arrangePins).observe(q('map-pins').parentElement);
   document.fonts?.ready.then(arrangePins); // 웹폰트가 늦게 오면 핀 너비가 달라집니다.
   window.ReCap.units.then((units) => {
     palletCbm = units.pallet_cbm;
     set(document, 'pallet-basis', `팔레트 수 = CBM ÷ ${palletCbm} (가정) 올림`);
+    const move = load('move');
+    if (passed > 0 && move && Number.isFinite(move.kg)) {
+      const flow = q('space-flow');
+      flow.hidden = false;
+      flow.textContent = `Move 계산값: ${Number(move.cbm).toFixed(2)} CBM · ${fmt(move.kg)} kg → 필요 ${palletsFor(passed)}팔레트. 공간을 고르면 배차 요청서로 이어집니다.`;
+    }
     render();
   }).catch(() => {
     error.hidden = false;

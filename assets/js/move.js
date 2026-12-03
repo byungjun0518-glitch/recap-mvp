@@ -51,9 +51,16 @@
     }));
   }
 
+  // 계산 전에는 다음 행동 두 버튼을 막고 안내합니다.
+  const setNext = (ready) => {
+    ['move-to-space', 'to-dispatch'].forEach((name) => { q(name).disabled = !ready; });
+    q('next-hint').hidden = ready;
+  };
+
   function clearResult(message) {
     calculation = null;
-    drop('dispatchRU');
+    ['dispatchRU', 'move'].forEach(drop);
+    setNext(false);
     set(document, 'total-cbm', '—');
     set(document, 'total-kg', '—');
     set(document, 'load-summary', message);
@@ -80,6 +87,8 @@
     const shown = volumeFit < 0 ? options.slice(-2)
       : options.slice(volumeFit, Math.max(bothFit, volumeFit + 1) + 1);
     const best = bothFit < 0 ? null : options[bothFit];
+    calculation.vehicle = best ? best.name : null;   // 추천 차종(배차 요청서로 이어짐)
+    save('move', calculation);
     q('vehicle-empty').hidden = true;
     q('vehicle-list').replaceChildren(...shown.map((vehicle) => {
       const card = clone('tpl-vehicle-card');
@@ -139,6 +148,7 @@
     set(document, 'load-summary', `${boxes.length}종 · ${fmt(count)}개 · ${hasAI() ? 'AI 추정값 포함 · 확인 필요' : '사용자 입력 시연값'}`);
     renderVehicles();
     setStep(2);
+    setNext(true);
     save('move', calculation);
   }
 
@@ -177,6 +187,8 @@
   q('efficiency').addEventListener('change', renderVehicles);
   q('move-to-space').addEventListener('click', () => {
     if (!calculation) { status('먼저 짐 규격을 계산해 주세요.'); return; }
+    save('move', calculation);
+    drop('flowSpace');   // 새 짐으로 공간을 다시 고릅니다
     location.href = `../space/?cbm=${calculation.cbm.toFixed(2)}`;
   });
   q('save-move').addEventListener('click', () => {
@@ -185,7 +197,10 @@
     status('계산 결과를 이 브라우저 세션에 저장했습니다. 외부 전송은 없습니다.');
   });
   q('to-dispatch').addEventListener('click', () => {
-    calculation ? save('dispatchRU', calculation) : drop('dispatchRU');
+    if (!calculation) { status('먼저 짐 규격을 계산해 주세요.'); return; }
+    save('move', calculation);
+    save('dispatchRU', calculation);
+    drop('flowSpace');   // 목적지는 요청서에서 직접 입력합니다
     location.href = '../dispatch/';
   });
 
@@ -234,14 +249,16 @@
   q('photo-reset').addEventListener('click', () => {
     boxes = DEFAULTS.map((box) => [...box]);
     sources = boxes.map((box) => box.map(() => null));
-    ['boxes', 'boxSources', 'move', 'dispatchRU'].forEach(drop);
+    ['boxes', 'boxSources', 'move', 'dispatchRU', 'flowSpace'].forEach(drop);
     renderRows();
     q('calc-error').hidden = true;
     q('photo-empty').hidden = true;
     set(document, 'photo-status', '예시값으로 되돌렸습니다.');
     calculate();
+    ['move', 'dispatchRU'].forEach(drop);   // 되돌린 뒤에는 공간·배차로 넘어가는 값도 비웁니다(버튼을 누를 때 다시 저장)
   });
 
   renderRows();
   setStep(1);
+  setNext(false);
 })();

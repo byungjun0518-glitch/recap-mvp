@@ -51,9 +51,11 @@
         <div class="field"><label for="space-from"><img class="icon" src="../assets/icons/calendar.svg" width="24" height="24" alt=""> 입고일</label><input id="space-from" data-js="space-from" type="date"></div>
         <div class="field"><label for="space-to"><img class="icon" src="../assets/icons/calendar.svg" width="24" height="24" alt=""> 출고일</label><input id="space-to" data-js="space-to" type="date"></div>
         <div class="field"><label for="space-cbm"><img class="icon" src="../assets/icons/box.svg" width="24" height="24" alt=""> 필요 용량 (CBM, 선택)</label><input id="space-cbm" data-js="space-cbm" type="number" min="0" step="0.01" placeholder="몰라도 검색 가능"></div>
+        <div class="field"><label for="space-pallets"><img class="icon" src="../assets/icons/box.svg" width="24" height="24" alt=""> 또는 필요 팔레트 수 (선택)</label><input id="space-pallets" data-js="space-pallets" type="number" min="0" step="1" inputmode="numeric" placeholder="규격을 안다면 팔레트 수로"></div>
         <button class="button" type="submit">공간 검색</button>
       </form>
-      <p class="move-hint">용량을 모르세요? <a class="text-link" href="../move/">Move로 계산 →</a></p>
+      <p class="move-hint">짐 정보 칸이 비어 있으면 팔레트 수로 검색합니다(필요 용량 CBM이 있으면 CBM이 우선). 용량을 모르세요? <a class="text-link" data-js="move-link" href="../move/">Move로 정확히 계산하기 →</a></p>
+      <p class="inline-status" data-js="space-flow" hidden></p>
       <p><small data-js="pallet-basis"></small></p>
       <div class="field-error" data-js="space-error" role="alert" hidden></div>
       <div class="chip-row" role="group" aria-label="공간 설비 필터">
@@ -93,7 +95,10 @@
           <p data-js="card-period"></p>
           <ul class="tag-list" data-js="card-features"></ul>
           <p>기간 총액(예시) <strong class="price numeric" data-js="card-total"></strong><br><small data-js="card-basis"></small></p>
-          <button class="button button--outline" type="button" data-js="card-open">상세와 요청 검토</button>
+          <div class="button-row">
+            <button class="button" type="button" data-js="card-dispatch">이 공간으로 배차 요청</button>
+            <button class="button button--outline" type="button" data-js="card-open">상세와 요청 검토</button>
+          </div>
         </div>
       </article>
     </template>

@@ -116,3 +116,7 @@
 `pallet_cbm`(1.452, 가정)은 사이트와 `agent/`가 함께 씁니다. 팔레트 수 = CBM ÷ `pallet_cbm` 올림.
 
 위 `recent` 항목은 형식 설명용입니다. `run_count`가 0이면 화면은 "실행 기록 준비 중"입니다.
+
+## 12/3 흐름 연결(Move → 공간 → 배차 요청)
+- 세션 키: `move`(계산값+추천 차종), `flowSpace`(선택 공간 가명·시·도·이용기간·팔레트). `예시값으로 되돌리기`는 둘 다 지운다. 외부 전송 없음.
+- 새 `data-js`: `next-hint`, `card-dispatch`, `space-pallets`, `space-flow`, `move-link`(Space) / `flow-panel`, `flow-step`, `flow-note`, `load-info`, `load-badge`, `dispatch-cbm`, `dispatch-kg`, `dispatch-pallets`, `dispatch-vehicle`(배차 요청). Manus는 이 이름을 바꾸거나 지우지 않는다.

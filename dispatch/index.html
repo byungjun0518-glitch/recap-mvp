@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../assets/css/pages/dispatch.css">
   <script src="../assets/js/config.js" defer></script>
   <script src="../assets/js/common.js" defer></script>
+  <script src="../assets/js/data.js" defer></script>
   <script src="../assets/js/dispatch.js" defer></script>
 </head>
 <body data-feature="move" class="page-dispatch context-move">
@@ -47,10 +48,23 @@
       </div>
     </section>
     <div class="container narrow">
+      <div data-js="flow-panel" hidden>
+        <ol class="stepper" aria-label="진행 단계"><li data-js="flow-step" data-step="1">Move 계산</li><li data-js="flow-step" data-step="2">공간 선택</li><li data-js="flow-step" data-step="3">배차 요청</li></ol>
+        <p class="inline-status" data-js="flow-note">앞 단계에서 이어진 값을 채웠습니다. 각 값은 아래에서 고칠 수 있습니다.</p>
+      </div>
       <form class="panel form-grid" data-js="dispatch-form">
         <div class="field"><label for="dispatch-origin">출발 지역</label><input id="dispatch-origin" data-js="dispatch-origin" placeholder="예: 서울 성동" required></div>
         <div class="field"><label for="dispatch-destination">도착 지역</label><input id="dispatch-destination" data-js="dispatch-destination" placeholder="예: 강원 춘천" required></div>
         <div class="field"><label for="dispatch-date">희망 일시</label><input id="dispatch-date" data-js="dispatch-date" type="datetime-local"></div>
+        <fieldset class="full-width load-info" data-js="load-info" hidden>
+          <legend>짐 정보 <span class="badge" data-js="load-badge">사용자 확인</span></legend>
+          <div class="form-grid">
+            <div class="field"><label for="dispatch-cbm">부피 (CBM)</label><input id="dispatch-cbm" data-js="dispatch-cbm" type="number" min="0" step="0.01" inputmode="decimal"></div>
+            <div class="field"><label for="dispatch-kg">무게 (kg)</label><input id="dispatch-kg" data-js="dispatch-kg" type="number" min="0" step="1" inputmode="numeric"></div>
+            <div class="field"><label for="dispatch-pallets">필요 팔레트</label><input id="dispatch-pallets" data-js="dispatch-pallets" type="number" min="0" step="1" inputmode="numeric"></div>
+            <div class="field"><label for="dispatch-vehicle">추천 차종</label><input id="dispatch-vehicle" data-js="dispatch-vehicle" type="text"></div>
+          </div>
+        </fieldset>
         <div class="field"><label for="dispatch-cargo">짐 종류</label><select id="dispatch-cargo" data-js="dispatch-cargo"><option>박스·행사 물품</option><option>의류·원단</option><option>장비·기계</option><option>기타</option></select></div>
         <div class="field"><label for="dispatch-size">대략 규모</label><select id="dispatch-size" data-js="dispatch-size"><option>모름</option><option>소량</option><option>중간</option><option>대량</option></select></div>
         <div class="field"><label for="dispatch-note">추가 조건 (선택)</label><input id="dispatch-note" data-js="dispatch-note" placeholder="상하차·파손 주의 등"></div>
@@ -58,7 +72,7 @@
       </form>
       <section class="panel" data-js="dispatch-summary" tabindex="-1" hidden>
         <h2>요청서 초안 · 미전송</h2>
-        <dl class="summary-table"><dt>출발 → 도착</dt><dd data-js="sum-route"></dd><dt>희망 일시</dt><dd data-js="sum-date"></dd><dt>짐 종류·규모</dt><dd data-js="sum-cargo"></dd><dt>추가 조건</dt><dd data-js="sum-note"></dd><dt>Move 계산값 (RU)</dt><dd data-js="sum-ru"></dd><dt>운임·전송</dt><dd>미확정 · 실제 운송사 전송 없음</dd></dl>
+        <dl class="summary-table"><dt>출발 → 도착</dt><dd data-js="sum-route"></dd><dt>희망 일시</dt><dd data-js="sum-date"></dd><dt>짐 종류·규모</dt><dd data-js="sum-cargo"></dd><dt>추가 조건</dt><dd data-js="sum-note"></dd><dt>짐 정보 (CBM·kg·팔레트·차종)</dt><dd data-js="sum-ru"></dd><dt>운임·전송</dt><dd>미확정 · 실제 운송사 전송 없음</dd></dl>
         
       </section>
     </div>
