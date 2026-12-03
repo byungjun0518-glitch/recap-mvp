@@ -67,12 +67,13 @@
     }));
     const spaceLabel = selected === 'custom' ? '수령지(직접 입력) 담당' : '공간 공급자';
     const labels = { space: spaceLabel, carrier: '운송사 경로·운임' };
+    const notes = { space: selected === 'custom' ? '수령 가능 여부 확인' : '입고 가능 시간·하역 준비 확인', carrier: '경로·추가 운임 확인' };
     q('approval-statuses').replaceChildren(...Object.keys(labels).map((key) => {
       const row = clone('tpl-approval');
       set(row, 'approval-name', labels[key]);
-      set(row, 'approval-note', `응답 상태: ${approvals[key]} (시연)`);
+      set(row, 'approval-note', notes[key]);
       set(row, 'approval-pill', approvals[key]);
-      row.dataset.state = approvals[key];
+      q('approval-pill', row).dataset.state = approvals[key];
       return row;
     }));
     const approved = approvals.space === '승인' && approvals.carrier === '승인';

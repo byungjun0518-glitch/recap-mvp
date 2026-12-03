@@ -109,10 +109,9 @@
       </section>
 
       <section class="panel" aria-labelledby="approval-title">
-        <h2 id="approval-title">확인 주체별 상태</h2>
-        <div data-js="approval-statuses"></div>
-        <div class="field"><label for="driver-message">기사 안내 초안 (발송 안 됨 · 직접 수정 가능)</label><textarea id="driver-message" data-js="driver-message" rows="3">목적지 변경을 검토 중입니다. 양측 확인 후 안내해 주세요.</textarea></div>
-        <p><small>한쪽 승인만으로 목적지가 바뀌지 않습니다.</small></p>
+        <div class="panel-heading approval-head"><h2 id="approval-title">확인 주체별 상태</h2><span class="badge">시연</span></div>
+        <div class="approval-list" data-js="approval-statuses"></div>
+        <div class="field approval-form-field"><label for="driver-message">기사 안내 초안 (발송 안 됨 · 직접 수정 가능)</label><textarea id="driver-message" data-js="driver-message" rows="3" aria-describedby="driver-hint">목적지 변경을 검토 중입니다. 양측 확인 후 안내해 주세요.</textarea><p class="field-hint" id="driver-hint">한쪽 승인만으로 목적지가 바뀌지 않습니다.</p></div>
         <div data-js="reroute-final"></div>
       </section>
       <aside class="demo-control" data-js="demo-control" aria-labelledby="control-title">
@@ -135,7 +134,8 @@
     </template>
     <template data-js="tpl-approval">
       <div class="approval-item">
-        <p><b data-js="approval-name"></b> <span class="badge" data-js="approval-pill"></span><br><small data-js="approval-note"></small></p>
+        <div><b data-js="approval-name"></b><small data-js="approval-note"></small></div>
+        <span class="badge" data-js="approval-pill"></span>
       </div>
     </template>
     <template data-js="tpl-final-pending">
