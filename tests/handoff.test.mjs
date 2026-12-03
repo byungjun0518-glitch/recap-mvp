@@ -91,3 +91,19 @@ test('공간 카드 배차 버튼 조건: URL cbm과 세션 move 숫자가 모�
   assert.equal(R.hasMoveFlow('?cbm=4.40', { cbm: 4.4 }), false);
   assert.equal(R.hasMoveFlow('?cbm=4.40', move), true);
 });
+
+test('입고 준비서 입고 행: 배차·목적지 변경 경로에만 제휴 운송사 문구', () => {
+  const { R, store } = load();
+  const make = () => { const n = { children: [], className: '', textContent: '', append(...c) { this.children.push(...c); }, replaceChildren(...c) { this.children = c; } }; return n; };
+  const ctxDoc = { createElement: make };
+  const text = (n) => (typeof n === 'string' ? n : [n.textContent, ...(n.children || []).map(text)].join(' '));
+  const src = read('assets/js/handoff.js');
+  const win = { ReCap: { save: R.save, load: R.load } };
+  vm.runInContext(src, vm.createContext({ window: win, document: ctxDoc, console }));
+  const render = (source) => { const target = make(); win.ReCap.handoff.render(win.ReCap.handoff.build({ ...base(), source }, NOW), target); return text(target); };
+  assert.ok(render('배차 요청').includes('ReCap 제휴 운송사 (시연)'));
+  assert.ok(render('목적지 변경').includes('ReCap 제휴 운송사 (시연)'));
+  assert.ok(!render('공간 찾기').includes('제휴 운송사'));
+  assert.ok(!render('Move → 공간').includes('제휴 운송사'));
+  assert.ok(store.size >= 0);
+});

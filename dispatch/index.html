@@ -71,11 +71,12 @@
         <div class="field"><label for="dispatch-cargo">짐 종류</label><select id="dispatch-cargo" data-js="dispatch-cargo"><option>박스·행사 물품</option><option>의류·원단</option><option>장비·기계</option><option>기타</option></select></div>
         <div class="field"><label for="dispatch-size">대략 규모</label><select id="dispatch-size" data-js="dispatch-size"><option>모름</option><option>소량</option><option>중간</option><option>대량</option></select></div>
         <div class="field"><label for="dispatch-note">추가 조건 (선택)</label><input id="dispatch-note" data-js="dispatch-note" placeholder="상하차·파손 주의 등"></div>
+        <p class="move-hint full-width" data-js="carrier-note"><small>배차는 ReCap 제휴 운송사(화물운송 허가 보유)가 진행합니다 · 시연</small></p>
         <div class="full-width"><button class="button button--block" type="submit">요청서 초안 검토</button></div>
       </form>
       <section class="panel" data-js="dispatch-summary" tabindex="-1" hidden>
         <h2>요청서 초안 · 미전송</h2>
-        <dl class="summary-table"><dt>출발 → 도착</dt><dd data-js="sum-route"></dd><dt>희망 일시</dt><dd data-js="sum-date"></dd><dt>짐 종류·규모</dt><dd data-js="sum-cargo"></dd><dt>추가 조건</dt><dd data-js="sum-note"></dd><dt>짐 정보 (CBM·kg·팔레트·차종)</dt><dd data-js="sum-ru"></dd><dt>운임·전송</dt><dd>미확정 · 실제 운송사 전송 없음</dd></dl>
+        <dl class="summary-table"><dt>출발 → 도착</dt><dd data-js="sum-route"></dd><dt>희망 일시</dt><dd data-js="sum-date"></dd><dt>짐 종류·규모</dt><dd data-js="sum-cargo"></dd><dt>추가 조건</dt><dd data-js="sum-note"></dd><dt>짐 정보 (CBM·kg·팔레트·차종)</dt><dd data-js="sum-ru"></dd><dt>상태</dt><dd>제휴 운송사 확인 대기 (시연)</dd><dt>운임·전송</dt><dd>미확정 · 실제 운송사 전송 없음</dd></dl>
         <div class="handoff-wrap" data-js="handoff-wrap" hidden>
           <h3>공간 공급자에게 공유될 입고 준비서</h3>
           <div class="handoff-list" data-js="handoff-view"></div>

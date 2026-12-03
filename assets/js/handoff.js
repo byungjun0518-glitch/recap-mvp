@@ -15,6 +15,7 @@
   const ORIGIN_MOVE = 'Move 계산(사진 분석 추정, 실측 확인 필요)';
   const ORIGIN_DEMO = '시연 예시 값';
   const STATUS = '공급자 확인 대기 (시연)';
+  const CARRIER = 'ReCap 제휴 운송사 (시연)';
   const CHECKLIST = ['입고 시간 가능', '하역 장비 준비', '적재 위치 확보', '보관 조건 수용'];
   // 메모에 연락처가 섞여 들어오는 것을 막습니다.
   const PERSONAL = /(\d{2,3}[-.\s]?\d{3,4}[-.\s]?\d{4})|([\w.+-]+@[\w-]+\.[\w.]+)/;
@@ -137,6 +138,7 @@
     section('입고',
       row('예정 일시', i.date.replace('T', ' ')),
       row('방법', i.method),
+      ...(handoff.source === '배차 요청' || handoff.source === '목적지 변경' ? [row('운송', CARRIER)] : []),
       ...(i.vehicle ? [row('차종', i.vehicle)] : []),
       ...(i.eta ? [row('도착 예정', i.eta)] : []),
       row('하역 도움', i.unloading));
