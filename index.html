@@ -125,9 +125,9 @@
       <h2 id="pricing-title">이용 방식</h2>
       <p>아래는 서비스 계획입니다. 이 시연에서는 결제가 일어나지 않습니다.</p>
       <div class="how-grid">
-        <article><h3>무료</h3><p>Move(사진·치수로 부피·차종 확인)와 공간 검색.</p></article>
-        <article><h3>유료 (예정)</h3><p>공간 예약 수수료.</p><p>실제 배차 연결 시 제휴 운송사와 수익 분배 — 관련 허가·제휴 구조 확정 후 시행.</p></article>
-        <article><h3>광고 (예정)</h3><p><span class="badge">광고</span> 라벨을 붙이고 기본 순위와 분리해 보여 줍니다.</p></article>
+        <article><h3>무료 · Move</h3><p>사진·치수로 부피·팔레트·차종 계산, 공간 검색</p></article>
+        <article><h3>유료(가정) · 공간 예약 수수료</h3><p>예약 금액의 10%(가정, 파일럿에서 검증).</p><p>사전신청 이용자 중 회사 물류비로 처리한 응답 37.3%(28/75)</p></article>
+        <article><h3>운송</h3><p>배차는 화물운송 허가를 가진 제휴 운송사가 진행(1곳 + 예비 1곳 계획).</p><p>운송 수익 방식은 법률 확인 후 결정</p></article>
       </div>
     </section>
 
@@ -137,7 +137,7 @@
       <p>짐 사진을 분석해 부피와 차종을 계산하는 명령줄 에이전트의 실행 결과입니다.</p>
       <p class="empty-state" data-js="agent-empty">실행 기록 준비 중</p>
       <div data-js="agent-body" hidden>
-        <dl class="summary-table"><dt>실행 수</dt><dd class="numeric" data-js="agent-count"></dd><dt>평균 CBM 오차</dt><dd class="numeric" data-js="agent-error"></dd></dl>
+        <dl class="summary-table"><dt>실행 수</dt><dd><span class="numeric" data-js="agent-count"></span><small class="agent-count-note" data-js="agent-count-note">(정확도 실험 13 + 실측 보정 2) · 통신 오류 중단 2회·저장 응답 재계산 3회 제외</small></dd><dt>평균 CBM 오차</dt><dd class="numeric" data-js="agent-error"></dd></dl>
         <p class="agent-basis" data-js="agent-basis" hidden></p>
         <h3>최근 결과</h3>
         <ul class="agent-list" data-js="agent-recent"></ul>

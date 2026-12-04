@@ -16,10 +16,10 @@
     set(document, 'preview-industrial', q('provider-industrial').value);
     set(document, 'preview-features', features().join(' · ') || '미입력');
     const pallets = Number(q('provider-pallet').value);
-    const { ratePerPalletDay: rate, activeDaysPerMonth: days } = providerExample;
+    const { ratePerPalletDay: rate, utilization, daysPerMonth: days } = providerExample;
     const ready = pallets > 0;
-    set(document, 'preview-income', ready ? `₩${fmt(rate * pallets * days)}` : '팔레트 칸을 입력하면 계산합니다');
-    set(document, 'preview-formula', `₩${fmt(rate)}(예시 단가, 팔레트·일) × ${ready ? `${fmt(pallets)}팔레트` : '팔레트 수'} × ${days}일(가동일 가정)`);
+    set(document, 'preview-income', ready ? `₩${fmt(Math.round(pallets * utilization * rate * days))}` : '팔레트 칸을 입력하면 계산합니다');
+    set(document, 'preview-formula', `공간 1곳 월 총 예약금액(가정): ${ready ? `${fmt(pallets)}팔레트` : '팔레트 수'} × 가동률 ${Math.round(utilization * 100)}% × ${fmt(rate)}원 × ${days}일`);
   }
 
   function show(step, focus = true) {

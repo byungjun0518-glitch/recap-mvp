@@ -15,8 +15,8 @@ window.ReCap.spaces = [
   { id: 'k', name: '경기 제조 공장 여유 공간 K', region: '경기', area: 150, pallets: 52, rate: 2000, features: ['지게차', '도크', '온습도 관리'], from: '2026-11-01', to: '2027-03-31', image: 'space-05.webp', map: { x: 38.6, y: 28.4, side: 'bottom-right' } },
   { id: 'l', name: '전북 이커머스 대형 여유 구역 L', region: '전북', area: 160, pallets: 56, rate: 2000, features: ['지게차', '도크', 'CCTV'], from: '2026-11-01', to: '2027-02-28', image: 'space-06.webp', map: { x: 33.0, y: 62.5, side: 'top' } }
 ];
-// 공급자 예상 수익 산식의 예시 값(시연 가정). 시장 요율이 아닙니다.
-window.ReCap.providerExample = { ratePerPalletDay: 2000, activeDaysPerMonth: 20 };
+// 공급자 월 총 예약금액 산식의 예시 값(시연 가정). 시장 요율이 아닙니다.
+window.ReCap.providerExample = { ratePerPalletDay: 2200, utilization: 0.5, daysPerMonth: 30 };   // 15팔레트 × 50% × 2,200원 × 30일 = ₩495,000
 window.ReCap.vehicles = [
   { name: '1톤', length: 2.83, width: 1.67, height: 1.81, source: '제원 참고 예시', image: 'truck-1t.png' },
   { name: '2.5톤', length: 4.3, width: 1.9, height: 1.9, source: '시연 가정', image: 'truck-2_5t.png' },

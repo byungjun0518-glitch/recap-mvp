@@ -97,11 +97,13 @@
             <h2>등록 미리보기 · 실제 게시되지 않음</h2>
             <dl class="summary-table"><dt>자원</dt><dd data-js="preview-type"></dd><dt>지역·면적</dt><dd data-js="preview-location"></dd><dt>팔레트</dt><dd data-js="preview-pallet"></dd><dt>가용 기간</dt><dd data-js="preview-availability"></dd><dt>산업단지</dt><dd data-js="preview-industrial"></dd><dt>설비</dt><dd data-js="preview-features"></dd><dt>상태</dt><dd>검토 대기 (시연)</dd></dl>
             <div class="income" aria-labelledby="income-title">
-              <h3 id="income-title">예상 월 수익(시연 가정)</h3>
+              <h3 id="income-title">공간 1곳 월 총 예약금액(가정)</h3>
               <p><b class="income-total numeric" data-js="preview-income"></b></p>
               <p class="numeric" data-js="preview-formula"></p>
-              <p><small>산식: 예시 단가 × 팔레트 × 가동일. 시장 요율이 아니며 수수료·비용 차감 전이고 수익을 보장하지 않습니다.</small></p>
+              <p><small>산식: 예시 단가 × 팔레트 × 가동률 × 일수. 시장 요율이 아니며 수수료·비용 차감 전이고 수익을 보장하지 않습니다.</small></p>
             </div>
+            <div class="actions"><a class="button button--outline" data-js="form-link" data-form="FORM_SUPPLIER_URL" target="_blank" rel="noopener noreferrer">유휴 자원 공급자 사전신청</a></div>
+            <p data-js="form-pending" hidden><small>신청 폼 링크 준비 중입니다.</small></p>
           </section>
           <div class="actions"><button class="button button--outline" type="button" data-js="wizard-prev">이전</button><button class="button" type="submit" data-js="wizard-next">계속 →</button></div>
         </form>
