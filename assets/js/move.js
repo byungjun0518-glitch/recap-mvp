@@ -127,6 +127,11 @@
     return bad;
   }
 
+  // 입력 출처: photo = 사진 분석(에이전트) 값이 남아 있음 / example = 기본 예시값 그대로 / manual = 사용자가 직접 입력·수정
+  const sameAsDefaults = () => boxes.length === DEFAULTS.length
+    && boxes.every((box, row) => box.every((value, column) => value === DEFAULTS[row][column]));
+  const detectInputSource = () => (hasAI() ? 'photo' : sameAsDefaults() ? 'example' : 'manual');
+
   function calculate() {
     const bad = markInvalid();
     const error = q('calc-error');
@@ -141,7 +146,7 @@
     const cbm = boxes.reduce((sum, box) => sum + box[1] * box[2] * box[3] * box[4] / 1_000_000, 0);
     const kg = boxes.reduce((sum, box) => sum + box[4] * box[5], 0);
     const count = boxes.reduce((sum, box) => sum + box[4], 0);
-    calculation = { cbm, kg, count, boxes: boxes.map((box) => [...box]) };
+    calculation = { cbm, kg, count, boxes: boxes.map((box) => [...box]), inputSource: detectInputSource() };
     error.hidden = true;
     set(document, 'total-cbm', cbm.toFixed(2));
     set(document, 'total-kg', fmt(kg));

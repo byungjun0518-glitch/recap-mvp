@@ -12,7 +12,12 @@
   const STORAGE_CHIPS = ['적재 단수 제한', '파손 주의', '습기 주의'];
   const OUTBOUND = ['한 번에 전량', '여러 번 나눠', '미정'];
   const ORIGIN_USER = '사용자 입력';
-  const ORIGIN_MOVE = 'Move 계산(사진 분석 추정, 실측 확인 필요)';
+  const ORIGIN_MOVE = 'Move 계산(사진 분석 추정, 실측 확인 필요)';     // inputSource = photo
+  const ORIGIN_MOVE_MANUAL = 'Move 계산(직접 입력 치수)';             // inputSource = manual
+  const ORIGIN_MOVE_EXAMPLE = 'Move 계산(예시 입력)';                  // inputSource = example
+  const ORIGIN_MOVE_UNKNOWN = 'Move 계산(입력 출처 미기록)';            // 출처 기록이 없는 이전 세션 값
+  const MOVE_ORIGINS = { photo: ORIGIN_MOVE, manual: ORIGIN_MOVE_MANUAL, example: ORIGIN_MOVE_EXAMPLE };
+  const moveOrigin = (move) => MOVE_ORIGINS[move?.inputSource] || ORIGIN_MOVE_UNKNOWN;
   const ORIGIN_DEMO = '시연 예시 값';
   const STATUS = '공급자 확인 대기 (시연)';
   const CARRIER = 'ReCap 제휴 운송사 (시연)';
@@ -53,9 +58,10 @@
     const cargo = input.cargo;
     const move = input.move || null;
     const fromMove = !!(move && Number.isFinite(Number(move.cbm)));
-    const origin = input.origin === 'demo' ? ORIGIN_DEMO : fromMove && input.useMove !== false ? ORIGIN_MOVE : ORIGIN_USER;
-    const cbm = fromMove && origin === ORIGIN_MOVE ? positive(move.cbm) : positive(cargo.cbm);
-    const kg = fromMove && origin === ORIGIN_MOVE ? positive(move.kg) : positive(cargo.kg);
+    const useMove = input.origin !== 'demo' && fromMove && input.useMove !== false;
+    const origin = input.origin === 'demo' ? ORIGIN_DEMO : useMove ? moveOrigin(move) : ORIGIN_USER;
+    const cbm = useMove ? positive(move.cbm) : positive(cargo.cbm);
+    const kg = useMove ? positive(move.kg) : positive(cargo.kg);
     const seq = (loadAll().reduce((max, item) => {
       const m = /^RC-\d{6}-(\d{3})$/.exec(item.id || '');
       return m ? Math.max(max, Number(m[1])) : max;
@@ -170,6 +176,6 @@
 
   R.handoff = {
     build, validate, save, list, render,
-    SOURCES, INBOUND_METHODS, UNLOADING, STORAGE_CHIPS, OUTBOUND, ORIGIN_USER, ORIGIN_MOVE, ORIGIN_DEMO, MAX_NOTE
+    SOURCES, INBOUND_METHODS, UNLOADING, STORAGE_CHIPS, OUTBOUND, ORIGIN_USER, ORIGIN_MOVE, ORIGIN_MOVE_MANUAL, ORIGIN_MOVE_EXAMPLE, ORIGIN_MOVE_UNKNOWN, ORIGIN_DEMO, MAX_NOTE
   };
 })();

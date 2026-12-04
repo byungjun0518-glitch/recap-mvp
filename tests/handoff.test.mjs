@@ -49,7 +49,7 @@ test('id 형식·상태·Move 출처 표시·사용자 입력 구분', () => {
   assert.equal(plain.status, '공급자 확인 대기 (시연)');
   assert.equal(plain.cargo.origin, '사용자 입력');
   assert.equal(plain.cargo.cbm, 1.2);
-  const moved = R.handoff.build({ ...base(), source: 'Move → 공간', move: { cbm: 4.4, kg: 552, vehicle: '1톤' } }, NOW);
+  const moved = R.handoff.build({ ...base(), source: 'Move → 공간', move: { cbm: 4.4, kg: 552, vehicle: '1톤', inputSource: 'photo' } }, NOW);
   assert.equal(moved.cargo.origin, 'Move 계산(사진 분석 추정, 실측 확인 필요)');
   assert.equal(moved.cargo.cbm, 4.4);
   assert.equal(moved.cargo.kg, 552);
@@ -106,4 +106,23 @@ test('입고 준비서 입고 행: 배차·목적지 변경 경로에만 제휴 
   assert.ok(!render('공간 찾기').includes('제휴 운송사'));
   assert.ok(!render('Move → 공간').includes('제휴 운송사'));
   assert.ok(store.size >= 0);
+});
+
+test('Move 값 출처 배지: inputSource별 문구 3종(photo·manual·example)과 출처 미기록', () => {
+  const { R } = load();
+  const origin = (inputSource) => R.handoff.build({ ...base(), source: 'Move → 공간', move: { cbm: 4.4, kg: 552, ...(inputSource ? { inputSource } : {}) } }, NOW).cargo.origin;
+  assert.equal(origin('photo'), 'Move 계산(사진 분석 추정, 실측 확인 필요)');
+  assert.equal(origin('manual'), 'Move 계산(직접 입력 치수)');
+  assert.equal(origin('example'), 'Move 계산(예시 입력)');
+  assert.equal(origin(undefined), 'Move 계산(입력 출처 미기록)');
+  assert.equal(origin('unknown-value'), 'Move 계산(입력 출처 미기록)');
+});
+
+test('Move 값을 쓰지 않으면(수정함) 사용자 입력, 데모 값은 시연 예시 값', () => {
+  const { R } = load();
+  const edited = R.handoff.build({ ...base(), source: 'Move → 공간', move: { cbm: 4.4, kg: 552, inputSource: 'photo' }, useMove: false, cargo: { item: '박스·행사 물품', pallets: 2, cbm: 1.1, kg: 30 } }, NOW);
+  assert.equal(edited.cargo.origin, '사용자 입력');
+  assert.equal(edited.cargo.cbm, 1.1);
+  const demo = R.handoff.build({ ...base(), source: '목적지 변경', origin: 'demo', move: { cbm: 4.4, kg: 552, inputSource: 'example' } }, NOW);
+  assert.equal(demo.cargo.origin, '시연 예시 값');
 });
