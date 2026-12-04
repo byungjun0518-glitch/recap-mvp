@@ -89,6 +89,7 @@
       q('dispatch-vehicle').value.trim() && `추천 ${q('dispatch-vehicle').value.trim()}`].filter(Boolean);
     set(document, 'sum-ru', parts.length ? `${parts.join(' · ')} (시연)` : '미입력');
     const summary = q('dispatch-summary');
+    set(document, 'pallet-note', `${pallets !== null ? `${pallets}팔레트` : '팔레트 수'}는 보관 칸 환산값입니다. 팔레트째 운송하면 바닥 배치·겹침·실중량을 제휴 운송사가 확인한 뒤 차종을 확정합니다.`);
     shareToProvider({ origin, destination, cbm, kg, pallets });
     summary.hidden = false;
     summary.focus();

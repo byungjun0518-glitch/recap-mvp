@@ -57,8 +57,20 @@
     q('next-hint').hidden = ready;
   };
 
+  // 결과 영역 안내 1줄: 팔레트 수는 보관 칸 환산값일 뿐, 운송 차종은 제휴 운송사가 확정합니다.
+  function showPalletNote() {
+    const note = q('pallet-note');
+    if (!note) return;
+    window.ReCap.units.then((units) => {
+      if (!calculation) return;
+      note.textContent = `${Math.ceil(calculation.cbm / units.pallet_cbm)}팔레트는 보관 칸 환산값입니다. 팔레트째 운송하면 바닥 배치·겹침·실중량을 제휴 운송사가 확인한 뒤 차종을 확정합니다.`;
+      note.hidden = false;
+    }).catch(() => {});
+  }
+
   function clearResult(message) {
     calculation = null;
+    if (q('pallet-note')) q('pallet-note').hidden = true;
     ['dispatchRU', 'move'].forEach(drop);
     setNext(false);
     set(document, 'total-cbm', '—');
@@ -152,6 +164,7 @@
     set(document, 'total-kg', fmt(kg));
     set(document, 'load-summary', `${boxes.length}종 · ${fmt(count)}개 · ${hasAI() ? 'AI 추정값 포함 · 확인 필요' : '사용자 입력 시연값'}`);
     renderVehicles();
+    showPalletNote();
     setStep(2);
     setNext(true);
     save('move', calculation);
