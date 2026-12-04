@@ -188,6 +188,9 @@
     window.ReCap.handoff.render(pendingHandoff, q('dialog-preview'));
     dialog.returnValue = '';
     dialog.showModal();
+    // showModal()이 첫 입력칸(미리보기 아래쪽)으로 포커스를 옮기며 스크롤하는 것을 막고, 제목부터 보이게 합니다.
+    dialog.scrollTop = 0;
+    q('dialog-title').focus({ preventScroll: true });
   }
 
   function openDetail(id) {
