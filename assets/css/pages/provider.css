@@ -14,7 +14,7 @@
 /* Round 2a visual layer */
 .page-provider .site-header{display:none}
 .page-provider .work-bar{padding-block:0}.page-provider .work-bar-inner{min-height:4rem}
-.page-provider .work-bar-inner>img{width:120px;flex:0 0 120px;height:32px;object-fit:contain}
+.page-provider .work-bar-inner>.rc-wordmark{width:120px;flex:0 0 120px;height:32px}
 .page-provider .work-bar .button{min-height:40px;border-color:rgb(255 255 255 / 45%);background:transparent;color:#fff}
 .page-provider .work-bar .button:hover{background:rgb(255 255 255 / 10%)}
 .page-provider [data-js="provider-save-status"]{min-height:1.5rem;margin-bottom:0;color:#D8E7DE;font-size:var(--rc-text-xs)}

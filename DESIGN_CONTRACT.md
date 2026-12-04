@@ -126,3 +126,8 @@
 - 새 `data-js`: 공간(`hf-item`, `hf-date`, `hf-pallets`, `hf-boxes`, `hf-method`, `hf-unloading`, `hf-cbm`, `hf-kg`, `hf-storage`, `hf-outbound`, `hf-note`, `hf-*-error`, `hf-origin`, `handoff-form`, `dialog-preview`, `book-provider-link`) / 배차(`handoff-wrap`, `handoff-view`, `handoff-note`) / 배송 현황(`approval-handoff`, `approval-handoff-body`) / 공급자(`inbox-list`, `inbox-empty`).
 - 배송 현황: 상태 색은 `.badge[data-js="approval-pill"][data-state]`에만 붙습니다(행 전체에 칠하지 않음). 목록은 `.approval-list`.
 - 공간 카드의 `card-dispatch`는 Move 경로(URL `?cbm=` + 세션 `move`)일 때만 보입니다(`hidden`).
+
+## 12/5 워드마크 한 컴포넌트·파비콘
+- 워드마크는 각 페이지 `<body>` 첫머리의 `<symbol id="rc-wordmark">`(스프라이트)를 `<svg class="rc-wordmark [rc-wordmark--on-dark]"><use href="#rc-wordmark"/></svg>`로 불러 씁니다. 헤더·히어로·푸터가 모두 같은 도형입니다(기존 `wordmark-*.svg` 파일은 롤백용으로 남기고 참조하지 않음).
+- 색은 `tokens.css`의 `--rc-wordmark-*` 변수만 씁니다: cap·마침표 = `--rc-wordmark-cap`(= `--rc-move-fill` 앰버), re = 흰 바탕 잉크 / 어두운 바탕 흰색, 사각형 4개 로고마크 색은 기존 값 그대로. 로고 가이드(`brand/v2/LOGO_GUIDE_v2.md`)의 Space cap 그린·Move cap 고대비 갈색 규정과 달라진 점은 병준 결정(12/5)입니다.
+- 파비콘: `assets/brand/favicon.svg`(32×32, 투명, 다크 모드 색 포함), `favicon-32.png`, `apple-touch-icon.png`(180×180 흰 배경). 7개 페이지 `<head>`에서 `?v=2`로 불러 캐시를 피합니다.

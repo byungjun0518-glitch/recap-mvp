@@ -54,7 +54,7 @@
 @media (max-width: 767px) {
   .page-reroute .context-head h1 { font-size: 1.75rem; }
   .page-reroute .candidate-list { grid-template-columns: 1fr; }
-  .page-reroute .context-head>.container>img { display: none; }
+  .page-reroute .context-head>.container>.rc-wordmark { display: none; }
   .page-reroute .candidate-card { display: grid; grid-template-columns: 112px minmax(0,1fr); align-items: stretch; }
   .page-reroute .candidate-card img { height: 100%; min-height: 150px; aspect-ratio: auto; }
   .page-reroute .candidate-card > div { padding: .75rem; }

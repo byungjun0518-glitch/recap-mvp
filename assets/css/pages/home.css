@@ -78,7 +78,7 @@
 .page-home .hero-stage::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("../../img/hero-warehouse.webp") 50% 50% / cover no-repeat; transform: scaleX(-1); }
 .page-home .hero-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(26 43 37 / 95%) 0%, rgb(26 43 37 / 84%) 50%, rgb(26 43 37 / 68%) 100%); }
 .page-home .hero { display: block; padding-block: 56px 84px; }
-.page-home .hero-logo { display: block; width: 320px; height: auto; margin-bottom: 39px; filter: none; box-shadow: none; }
+.page-home .hero-logo { display: block; width: 320px; height: auto; aspect-ratio: 210 / 56; margin-bottom: 39px; filter: none; box-shadow: none; }
 .page-home .hero-title { max-width: none; margin: 0 0 18px; color: #fff; font-size: clamp(2.125rem, 3.2vw, 2.875rem); font-weight: 700; line-height: 1.22; letter-spacing: -.025em; }
 .page-home .hero-subtitle { max-width: 36rem; margin: 0 0 42px; color: #DCE8E1; font-size: 1.1875rem; line-height: 1.58; }
 .page-home .hero-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin-bottom: 42px; }

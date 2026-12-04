@@ -24,7 +24,15 @@ fieldset { min-width: 0; margin: 0; }
 .site-header { position: relative; z-index: 20; background: var(--rc-color-surface); border-bottom: 1px solid var(--rc-color-border); }
 .header-inner { min-height: var(--rc-header-height); display: flex; align-items: center; gap: var(--rc-space-4); }
 .wordmark { display: inline-flex; align-items: center; flex: 0 0 auto; min-height: 56px; }
-.wordmark img { display: block; width: 120px; height: 32px; object-fit: contain; }
+.wordmark .rc-wordmark { display: block; width: 120px; height: 32px; }
+/* 워드마크 한 컴포넌트: 각 페이지 상단 <symbol id="rc-wordmark"> 를 <use> 로 불러 씁니다. 색은 tokens.css 변수만 씁니다. */
+.rc-wordmark { --wm-re: var(--rc-wordmark-re-on-light); --wm-sq: var(--rc-wordmark-mark-on-light); --wm-sq4: var(--rc-wordmark-mark4-on-light); display: block; }
+.rc-wordmark--on-dark { --wm-re: var(--rc-wordmark-re-on-dark); --wm-sq: var(--rc-wordmark-mark-on-dark); --wm-sq4: var(--rc-wordmark-mark4-on-dark); }
+.rc-wm-sq { fill: var(--wm-sq); }
+.rc-wm-sq4 { fill: var(--wm-sq4); }
+.rc-wm-accent { fill: var(--rc-move-fill); }
+.rc-wm-re { fill: var(--wm-re); }
+.rc-wm-cap, .rc-wm-dot { fill: var(--rc-wordmark-cap); }
 .header-tagline { color: var(--rc-color-text-muted); font-size: var(--rc-text-sm); border-left: 1px solid var(--rc-color-border); padding-left: var(--rc-space-4); }
 .primary-nav { margin-left: auto; display: flex; align-items: center; gap: clamp(.7rem, 1.5vw, 1.5rem); }
 /* main에서 병합. 버튼 높이는 Manus 값을 유지합니다. */
@@ -36,7 +44,7 @@ fieldset { min-width: 0; margin: 0; }
 .menu-toggle { display: none; margin-left: auto; width: 44px; height: 44px; border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-sm); background: var(--rc-color-surface); color: var(--rc-color-brand-950); font-size: 1.3rem; }
 .site-footer { margin-top: var(--rc-space-16); border-top: 1px solid var(--rc-color-border); background: #F2F5F3; }
 .footer-inner { padding-block: var(--rc-space-8); display: flex; flex-direction: column; align-items: flex-start; gap: var(--rc-space-3); font-size: var(--rc-text-sm); }
-.footer-inner > a img { width: 120px; height: 32px; object-fit: contain; }
+.footer-inner > a .rc-wordmark { width: 120px; height: 32px; }
 .footer-inner nav { display: flex; flex-wrap: wrap; gap: var(--rc-space-4); }
 .footer-inner nav a { min-height: 44px; display: inline-flex; align-items: center; }
 .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: var(--rc-space-2); padding: .7rem 1.15rem; border: 1px solid var(--rc-color-brand-700); border-radius: 10px; background: var(--rc-color-brand-700); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
@@ -76,7 +84,7 @@ input::placeholder, textarea::placeholder { color: #7C8781; }
 .context-head h1 { max-width: 52rem; margin: .5rem 0 .65rem; font-size: clamp(1.65rem, 3vw, 2.6rem); }
 .context-head p { max-width: 56rem; margin-bottom: 0; color: #DFE9E3; }
 .context-head .badge { background: rgb(255 255 255 / 12%); color: #fff; border-color: rgb(255 255 255 / 32%); }
-.context-head > .container > img { display: block; width: 120px; height: 32px; object-fit: contain; margin-bottom: .5rem; }
+.context-head > .container > .rc-wordmark { display: block; width: 120px; height: 32px; margin-bottom: .5rem; }
 .stepper { display: flex; flex-wrap: wrap; gap: var(--rc-space-2); padding: 0; margin: 0 0 var(--rc-space-6); list-style: none; font-size: var(--rc-text-sm); }
 .stepper li { padding: .45rem .9rem; border: 1px solid var(--rc-color-border); border-radius: var(--rc-radius-pill); background: #fff; color: var(--rc-color-text-muted); font-weight: 700; }
 .stepper li[data-state="current"] { border-color: var(--rc-move-fill); background: var(--rc-move-fill); color: var(--rc-color-brand-950); }

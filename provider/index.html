@@ -9,9 +9,9 @@
   <meta property="og:title" content="ReCap 공급자 — 공간 등록 미리보기">
   <meta property="og:description" content="실제 게시되지 않는 공간 등록 미리보기입니다.">
   <title>ReCap 공급자 — 공간 등록 미리보기</title>
-  <link rel="icon" href="../assets/brand/v2/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/brand/v2/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="../assets/brand/v2/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon-32.png?v=2" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
@@ -26,11 +26,12 @@
   <script src="../assets/js/provider.js" defer></script>
 </head>
 <body data-feature="space" class="page-provider">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="rc-wordmark" viewBox="0 0 210 56"><g transform="translate(5 7.5) scale(0.625)"><rect class="rc-wm-sq" x="6.5" y="6.5" width="20.5" height="20.5" rx="4.2"/><rect class="rc-wm-sq" x="32" y="6.5" width="20.5" height="20.5" rx="4.2"/><rect class="rc-wm-sq" x="6.5" y="32" width="20.5" height="20.5" rx="4.2"/><rect class="rc-wm-sq4" x="32" y="32" width="20.5" height="20.5" rx="4.2"/><g transform="translate(44.5 44.5) rotate(-22)"><rect class="rc-wm-accent" x="-9.7" y="-9.7" width="19.4" height="19.4" rx="3.9"/></g></g><path class="rc-wm-re" d="M56 41V17.2h7.4v4.1c1.7-3.0 4.6-4.6 8.6-4.6v7.4c-5.2-.3-8.4 2.1-8.4 7.4V41H56Z M75.2 29.1c0-7.4 5.3-12.7 13.0-12.7 7.8 0 12.7 5.3 12.4 13.9H82.8c.5 3.6 2.9 5.8 6.4 5.8 2.5 0 4.3-1.0 5.3-2.7h7.7c-1.5 5.4-6.5 8.7-13.2 8.7-8.4 0-13.8-5.1-13.8-13.0Zm7.8-3.2h9.5c-.4-2.8-2.1-4.3-4.7-4.3-2.5 0-4.2 1.5-4.8 4.3Z"/><path class="rc-wm-cap" d="M104.2 29.1c0-7.6 5.3-12.7 13.2-12.7 6.8 0 11.3 3.4 12.2 9.1h-7.8c-.6-2.2-2.0-3.4-4.3-3.4-3.1 0-5.1 2.6-5.1 7.0s2.0 7.0 5.1 7.0c2.3 0 3.8-1.2 4.4-3.5h7.8c-.9 5.8-5.4 9.3-12.4 9.3-7.9 0-13.1-5.0-13.1-12.8Z M132.0 29.1c0-7.5 4.4-12.7 10.9-12.7 3.4 0 6.1 1.5 7.5 4.0v-3.2h7.6V41h-7.6v-3.3c-1.5 2.7-4.2 4.1-7.6 4.1-6.4 0-10.8-5.1-10.8-12.7Zm7.8 0c0 4.2 2.0 6.8 5.2 6.8 3.2 0 5.2-2.6 5.2-6.8 0-4.1-2.0-6.7-5.2-6.7-3.2 0-5.2 2.6-5.2 6.7Z M163.2 49.0V17.2h7.6v3.3c1.5-2.7 4.2-4.1 7.6-4.1 6.4 0 10.8 5.1 10.8 12.7s-4.4 12.7-10.8 12.7c-3.4 0-6.1-1.4-7.6-4.1V49.0h-7.6Zm7.6-19.9c0 4.2 2.0 6.8 5.2 6.8 3.2 0 5.2-2.6 5.2-6.8 0-4.1-2.0-6.7-5.2-6.7-3.2 0-5.2 2.6-5.2 6.7Z"/><rect class="rc-wm-dot" x="194.2" y="33.0" width="8.0" height="8.0" rx="1.8"/></symbol></svg>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="demo-ribbon">데모 모드 · 모든 공간·가격·위치·상태는 예시 또는 시연 응답입니다 · 실제 실행 없음</div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="../"><img src="../assets/brand/v2/wordmark-space.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <a class="wordmark" href="../" aria-label="ReCap 홈"><svg class="rc-wordmark" viewBox="0 0 210 56" width="120" height="32" aria-hidden="true" focusable="false"><use href="#rc-wordmark"/></svg></a>
       <span class="header-tagline">Reimagine Capacity.</span>
       <button class="menu-toggle" type="button" data-js="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">☰</button>
       <nav class="primary-nav" id="primary-nav" data-js="primary-nav" aria-label="주 메뉴">
@@ -45,7 +46,7 @@
   <main id="main">
     <div class="work-bar">
       <div class="container work-bar-inner">
-        <img src="../assets/brand/v2/wordmark-white-space.svg" width="120" height="32" alt="recap">
+        <svg class="rc-wordmark rc-wordmark--on-dark" viewBox="0 0 210 56" width="120" height="32" role="img" aria-label="recap"><use href="#rc-wordmark"/></svg>
         <div class="actions"><button class="button button--outline" type="button" data-js="provider-save">임시 저장</button><a class="button button--outline" href="../">나가기</a></div>
       </div>
       <p class="container" data-js="provider-save-status" aria-live="polite"></p>
@@ -118,7 +119,7 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="../"><img src="../assets/brand/v2/wordmark-space.svg" width="120" height="32" alt="ReCap 홈"></a>
+      <a href="../" aria-label="ReCap 홈"><svg class="rc-wordmark" viewBox="0 0 210 56" width="120" height="32" aria-hidden="true" focusable="false"><use href="#rc-wordmark"/></svg></a>
       <p>남는 역량, 새로운 가치.</p>
       <nav aria-label="바닥글 메뉴"><a href="../space/">공간 찾기</a><a href="../move/">Move 계산</a><a href="../provider/">공간 등록</a><a href="https://github.com/byungjun0518-glitch/recap-mvp/blob/main/README.md" target="_blank" rel="noopener noreferrer">시스템 설명서(README)</a></nav>
       <small>© ReCap</small>

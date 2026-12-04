@@ -25,6 +25,14 @@
   --rc-color-move-accent: #9A4C0A;
   --rc-color-move-accent-bg: #FFF1E4;
   --rc-move-fill: #F2A33A;
+  /* 워드마크(recap.) 색: 모든 페이지 공통. cap·마침표는 앰버 토큰 하나, re는 배경에 맞춰 잉크/흰색만 다름. 로고마크(사각형 4개) 색은 기존 값 그대로 */
+  --rc-wordmark-cap: var(--rc-move-fill);
+  --rc-wordmark-re-on-light: var(--rc-color-brand-950);
+  --rc-wordmark-re-on-dark: var(--rc-color-surface);
+  --rc-wordmark-mark-on-light: var(--rc-color-brand-700);
+  --rc-wordmark-mark4-on-light: #DCE8E1;
+  --rc-wordmark-mark-on-dark: var(--rc-color-brand-100);
+  --rc-wordmark-mark4-on-dark: #2B463B;
   --rc-font-sans: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --rc-text-xs: .75rem;
   --rc-text-sm: .875rem;
